@@ -1,0 +1,74 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your booking helper is a workflow (its steps are fixed in code): a model reads the request, code checks the calendar, and a model words the reply. Which change would turn it into an agent?",
+      "options": [
+        {"id": "a", "text": "Let the model choose each next tool and when to finish"},
+        {"id": "b", "text": "Give the model a longer prompt describing every booking rule"},
+        {"id": "c", "text": "Add a fixed step where code also checks the training record"},
+        {"id": "d", "text": "Have code repeat the reply step until it passes a format check"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Here are four separate designs for a makerspace helper.\n1. A model labels the request \"manual\" or \"booking\", and code runs the matching fixed steps.\n2. A model reads a student's project idea, then decides which manuals to open next and when it knows enough.\n3. Code runs search, then summarize, then a format check, retrying the summary at most twice.\n4. Code always runs the same three tool calls, but a model writes each call's search words.\nWhich of these designs are workflows?",
+      "options": [
+        {"id": "a", "text": "1 and 3 only"},
+        {"id": "b", "text": "2 and 4 only"},
+        {"id": "c", "text": "1, 3 and 4 only"},
+        {"id": "d", "text": "1, 2 and 3 only"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your Python program loops at most eight times: it sends the history to the model, runs whatever tool the model requests, and exits early on a final answer. Which description fits this system, and why?",
+      "options": [
+        {"id": "a", "text": "Workflow, because the loop and its limit are written in code"},
+        {"id": "b", "text": "Agent, because the model picks the tools and can choose to finish"},
+        {"id": "c", "text": "Workflow, because the Python program is what runs each tool"},
+        {"id": "d", "text": "Agent, because any program that calls a model in a loop is one"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team lists four makerspace jobs that all use a model. Judging by whether the steps can be written down before the job starts, which one most needs an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Sorting each student email into five types, then drafting that type's reply"},
+        {"id": "b", "text": "Summarizing each machine manual, then checking and translating the summary"},
+        {"id": "c", "text": "Checking training and the slot, then booking or explaining the refusal"},
+        {"id": "d", "text": "Tracking down an unfamiliar fault in a student's robot project"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A booking needs three tools. Your workflow calls the model once to read the request, runs all three tools in code, then calls it once to reply. An agent version requests one tool per model call, then makes one more call to reply. Each call costs 0.4 cents. Over 1,000 bookings, how many dollars does the workflow save?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every tool return at the makerspace takes the same steps: find the loan, mark it returned, send a receipt. Judging by predictability and cost, which design and reason should your team choose?",
+      "options": [
+        {"id": "a", "text": "An agent, since it can change its steps if a lookup fails"},
+        {"id": "b", "text": "An agent, since a step limit makes its cost as low as code"},
+        {"id": "c", "text": "A workflow, since code can set the order and failure handling"},
+        {"id": "d", "text": "A workflow, since steps fixed in code mean no lookup can fail"}
+      ]
+    }
+  ]
+}

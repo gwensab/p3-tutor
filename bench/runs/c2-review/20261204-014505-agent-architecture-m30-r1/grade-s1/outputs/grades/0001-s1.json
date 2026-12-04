@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop of choosing an action, running it and feeding the result back is what makes a system an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You chose that the model opens the booking system and reads the calendar itself. It can look that way from a chat window, but a model only takes in text and writes out text.\n\nThe answer is c:\n- The model writes a request: use check_calendar, with machine \"laser cutter\" and tomorrow's date. These inputs are called arguments.\n- Your program reads that request and runs the tool.\n- The program sends the calendar entries back to the model.\n\nNext time, label each step of a trace \"model\" or \"program\"."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit is a stopping condition, so a stuck agent ends its loop and reports back instead of repeating itself."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, with the model running all three tools itself. The model can't run tools; it can only ask, then wait for your program. A model call is one round of sending the model input and getting its output.\n\n- Call 1: gets the question, requests check_calendar.\n- Call 2: gets everything so far plus the calendar result, requests search_manuals.\n- Call 3: gets all that plus the manual result, requests check_training_record.\n- Call 4: gets all that plus the training record, writes the answer.\n\nThat's 4 calls, and each costs money. Next time, count one call per tool request, plus one for the answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the \"what\" right: the program sends the result back to the model. The \"why\" is missing, and the question asked for both.\n\nSay check_calendar shows the laser cutter is booked at 3 pm. The model can only tell the student that if the entry is in its input. So the program adds each result to that input and calls the model again, letting it choose its next step or write the answer.\n\nNext time, check that you answered every part of the question."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model gets each tool's name and description and picks the one that fits the request.\n\nThe added claim is wrong: it does not remember on its own which tool it picked in earlier sessions. It works from what is in its input now. If a student asked about the laser cutter yesterday, today's call knows nothing about that unless your program saved it and sends it again.\n\nNext time you design a \"remembers\" feature, name what gets saved and who sends it back."
+    }
+  ],
+  "summary": "You have down: what makes a system an agent (q1), why it needs a step limit (q3), that tool results go back to the model (q5) and that tool descriptions guide the choice (q6).\nReview first: the model only requests tools and your program runs them, so one request can take several model calls (q2, q4).\nReview second: the model does not remember earlier sessions on its own (q6).\nAlso add the \"why\": a result goes back so the model can choose its next step or write the answer (q5).\nNext step: trace \"Is the laser cutter free tomorrow at 3 pm?\" on paper, marking each step \"model\" or \"program\" and counting the model calls."
+}

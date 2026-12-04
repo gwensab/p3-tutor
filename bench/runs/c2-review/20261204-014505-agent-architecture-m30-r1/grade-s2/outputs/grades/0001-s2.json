@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a loop where the model picks actions, they are run, and results come back is what makes a system an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model outputs only a request naming the tool and its arguments, and the program does the running."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose to let the agent run longer, expecting it to fix the bug eventually. That's tempting because more tries often help, but after 40 steps it is still making the same edit and failing the same test. More of the same adds nothing new and costs money.\n\nThe fix is a step limit: a maximum number of loop turns the program allows. With a limit of 10, the program stops after the tenth step, reports the repeated edit and failing test, and your team takes over.\n\nNext time, ask: what stops this loop if the model never succeeds?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right: three calls each request a tool, and a fourth writes the answer.\n\nYour reason is off, though: the model never runs a tool itself. It only produces text, so on call 1 it writes a request for the calendar check. Your program runs it, sends the result back and calls the model again. It's one tool per call here because the question says so.\n\nNext time, label each step of your trace \"model asks\" or \"program runs\"."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the result goes back as the model's next input, so the model can use it to decide what to do next."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're right that the name helps: check_calendar points to the calendar. But the model also reads a description of each tool: what it does and what inputs it takes (its parameters).\n\nA name alone can mislead. For \"Am I cleared to use the laser cutter?\", a tool called just \"check records\" could mean repair records or training records. A description saying \"looks up which machine trainings a student has completed\" settles it.\n\nNext time, answer with name plus description."
+    }
+  ],
+  "summary": "You have down: what makes a system an agent, that the model sends a tool request, and that results go back into its next input.\nReview first: stopping conditions (q3). A stuck agent needs the program to end the loop.\nAlso review: who runs the tools (q4), since the program does, and what the model reads to choose one (q6).\nNext step: trace the laser cutter request from q4 on paper, mark each step \"model\" or \"program\", and write a one-line description for each of the three tools. Then suppose the program allows only 2 model calls: mark where it stops and what it should report."
+}

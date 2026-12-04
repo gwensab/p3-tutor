@@ -13,22 +13,24 @@ The question under each heading is there to get you started; delete it when you 
 Start with a concrete example, then give the general idea.
 Define each new term the first time it appears.
 
+I like things explained with a concrete example step by step explanations that walk through the process of why certain decisions are made so that i can clearly solidify concepts. I like to see diagrams, code, and math when relavant.
+
 ## Examples I relate to
 
-<!-- Your major, your hobbies, your job, sports, games, cooking: whatever makes an example click for you. -->
-Everyday situations, and simple engineering examples.
+Major: Computer Science - Robotics and Intelligent Systems. 
+Hobbies: Skiing, hiking, crafting, reading. 
+Job: Classroom IT Support and Software Engineering Intern.
+Sports: soccer, volleyball, tennis, skiing.
+
 
 ## How long and how dense
 
-<!-- Short and dense, or roomy with more worked examples? Bullet points or paragraphs? -->
-Short paragraphs in plain language, one idea at a time, with a worked example for anything new.
+Short paragraphs is plain language, with bullet points to spread things out.
 
 ## How I like feedback
 
-<!-- Blunt or gentle? Just the fix, or the reasoning too? How much praise? -->
 Tell me plainly what was right and what was wrong, why, and what to do next.
 
 ## How I like to be talked to
 
-<!-- Casual or formal? Questions back to make me think, or straight answers? -->
 Friendly and direct, without filler or flattery.

@@ -1,0 +1,123 @@
+{
+  "duration_api_ms": 96101,
+  "stop_reason": "end_turn",
+  "session_id": "f664dc42-7afc-403f-9ebb-3e03d4f5cfd7",
+  "total_cost_usd": 0.37415770000000004,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 35091,
+    "cache_read_input_tokens": 418787,
+    "output_tokens": 7847,
+    "output_tokens_details": {
+      "thinking_tokens": 982
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35091,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 635,
+        "cache_read_input_tokens": 47790,
+        "cache_creation_input_tokens": 2781,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2781
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 14210,
+      "cacheReadInputTokens": 447947,
+      "cacheCreationInputTokens": 53825,
+      "webSearchRequests": 0,
+      "costUSD": 0.37415770000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4934,
+      "cacheCreationEphemeral5mInputTokens": 18734,
+      "cacheCreationEphemeral1hInputTokens": 35091,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 24,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded `s1`, Riley's first attempt at quiz 0001, and saved it to `grades/0001-s1.json` with feedback on all six answers.\n\n| Item | Topic | Verdict | Misconception |\n|---|---|---|---|\n| q1 | What makes a system an agent | Correct | none |\n| q2 | What the model outputs when using a tool | Wrong | M4 (model runs tools itself) |\n| q3 | Safeguard for a stuck agent | Correct | none |\n| q4 | Number of model calls | Wrong | M4 |\n| q5 | What happens to a tool result | Partial (the \"why\" is missing) | none |\n| q6 | How the model picks a tool | Partial | M3 (automatic memory) |\n\n**Summary**\n- **You have down:** what makes a system an agent, why it needs a step limit, that tool results go back to the model, and that tool descriptions guide the choice.\n- **Review first (q2, q4):** the model only *requests* tools and your program runs them, so one question can take several model calls.\n- **Review second (q6):** the model doesn't remember earlier sessions on its own.\n- **Also (q5):** a result goes back so the model can choose its next step or write the answer.\n\n**Next step:** trace \"Is the laser cutter free tomorrow at 3 pm?\" on paper. Mark each step \"model\" or \"program\", then count the model calls.\n\n**Review and records**\n- The draft went through two reviews, and both agreed with every verdict and misconception. I fixed what they raised about the explanations and summary; the second round of fixes wasn't reviewed again.\n- I added a learning record (`learning-records/0003-model-requests-program-runs-tools.md`), updated `NOTES.md` and logged the reviews in `review-records/0001-s1-grade.md`.\n- `submissions/s2.json`, your later attempt from memory, is still ungraded. I can grade it next to see what has changed.",
+  "ttft_ms": 890,
+  "type": "result",
+  "duration_ms": 97444,
+  "uuid": "bf6bba6c-2c47-4dd9-86d1-f579600f775a",
+  "ttft_stream_ms": 746,
+  "time_to_request_ms": 261,
+  "first_content_frame_ms": 747,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 32,
+      "outputTokens": 14210,
+      "cacheReadInputTokens": 447947,
+      "cacheCreationInputTokens": 53825,
+      "webSearchRequests": 0,
+      "costUSD": 0.37415770000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 4934,
+      "cacheCreationEphemeral5mInputTokens": 18734,
+      "cacheCreationEphemeral1hInputTokens": 35091,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-10T23:03:23.446Z",
+  "written_at": "2026-12-04T02:00:10.045Z"
+}

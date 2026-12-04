@@ -1,0 +1,165 @@
+{
+  "duration_api_ms": 212998,
+  "stop_reason": "end_turn",
+  "session_id": "d9197aa0-60fe-4d00-8774-aadd9c124608",
+  "total_cost_usd": 0.6442612700000001,
+  "usage": {
+    "input_tokens": 26,
+    "cache_creation_input_tokens": 50798,
+    "cache_read_input_tokens": 520156,
+    "output_tokens": 17494,
+    "output_tokens_details": {
+      "thinking_tokens": 4159
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 50798,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 403,
+        "cache_read_input_tokens": 62285,
+        "cache_creation_input_tokens": 3707,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3707
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 44,
+      "outputTokens": 28299,
+      "cacheReadInputTokens": 602997,
+      "cacheCreationInputTokens": 84214,
+      "webSearchRequests": 0,
+      "costUSD": 0.6301097,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9798,
+      "cacheCreationEphemeral5mInputTokens": 33416,
+      "cacheCreationEphemeral1hInputTokens": 50798,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13259,
+      "outputTokens": 3255,
+      "cacheReadInputTokens": 5767,
+      "cacheCreationInputTokens": 9124,
+      "webSearchRequests": 1,
+      "costUSD": 0.014151569999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 730,
+      "cacheCreationEphemeral5mInputTokens": 9124,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_019DBi6DHpPcX258uNa2Qzti",
+      "tool_input": {
+        "command": "cat > drafts/0002-quiz.json <<'EOF'\n{\n  \"id\": \"0002\",\n  \"objective\": \"O4\",\n  \"title\": \"Workflows or agents: who decides the next step?\",\n  \"items\": [\n    {\n      \"id\": \"q1\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"Your booking helper is a workflow (its steps are fixed in code): a model reads the request, code checks the calendar, and a model words the reply. Which change would turn it into an agent?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"Let the model choose each next tool and when to finish\"},\n        {\"id\": \"b\", \"text\": \"Give the model a longer prompt describing every booking rule\"},\n        {\"id\": \"c\", \"text\": \"Add a fixed step where code also checks the training record\"},\n        {\"id\": \"d\", \"text\": \"Have code repeat the reply step until it passes a format check\"}\n      ]\n    },\n    {\n      \"id\": \"q2\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"Here are four separate designs for a makerspace helper.\\n1. A model labels the request \\\"manual\\\" or \\\"booking\\\", and code runs the matching fixed steps.\\n2. A model reads a student's project idea, then decides which manuals to open next and when it knows enough.\\n3. Code runs search, then summarize, then a format check, retrying the summary at most twice.\\n4. Code always runs the same three tool calls, but a model writes each call's search words.\\nWhich of these designs are workflows?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"1 and 3 only\"},\n        {\"id\": \"b\", \"text\": \"2 and 4 only\"},\n        {\"id\": \"c\", \"text\": \"1, 3 and 4 only\"},\n        {\"id\": \"d\", \"text\": \"1, 2 and 3 only\"}\n      ]\n    },\n    {\n      \"id\": \"q3\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"Your Python program loops at most eight times: it sends the history to the model, runs whatever tool the model requests, and exits early on a final answer. Which description fits this system, and why?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"Workflow, because the loop and its limit are written in code\"},\n        {\"id\": \"b\", \"text\": \"Agent, because the model picks the tools and can choose to finish\"},\n        {\"id\": \"c\", \"text\": \"Workflow, because the Python program is what runs each tool\"},\n        {\"id\": \"d\", \"text\": \"Agent, because any program that calls a model in a loop is one\"}\n      ]\n    },\n    {\n      \"id\": \"q4\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"Your team lists four makerspace jobs that all use a model. Judging by whether the steps can be written down before the job starts, which one most needs an agent rather than a fixed workflow?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"Sorting each student email into five types, then drafting that type's reply\"},\n        {\"id\": \"b\", \"text\": \"Summarizing each machine manual, then checking and translating the summary\"},\n        {\"id\": \"c\", \"text\": \"Checking training and the slot, then booking or explaining the refusal\"},\n        {\"id\": \"d\", \"text\": \"Tracking down an unfamiliar fault in a student's robot project\"}\n      ]\n    },\n    {\n      \"id\": \"q5\",\n      \"type\": \"numeric\",\n      \"objective\": \"O4\",\n      \"stem\": \"A booking needs three tools. Your workflow calls the model once to read the request, runs all three tools in code, then calls it once to reply. An agent version requests one tool per model call, then makes one more call to reply. Each call costs 0.4 cents. Over 1,000 bookings, how many dollars does the workflow save?\",\n      \"unit\": \"dollars\"\n    },\n    {\n      \"id\": \"q6\",\n      \"type\": \"mcq\",\n      \"objective\": \"O4\",\n      \"stem\": \"Every tool return at the makerspace takes the same steps: find the loan, mark it returned, send a receipt. Judging by predictability and cost, which design and reason should your team choose?\",\n      \"options\": [\n        {\"id\": \"a\", \"text\": \"An agent, since it can change its steps if a lookup fails\"},\n        {\"id\": \"b\", \"text\": \"An agent, since a step limit makes its cost as low as code\"},\n        {\"id\": \"c\", \"text\": \"A workflow, since code can set the order and failure handling\"},\n        {\"id\": \"d\", \"text\": \"A workflow, since steps fixed in code mean no lookup can fail\"}\n      ]\n    }\n  ]\n}\nEOF\ncat > drafts/0002-key.json <<'EOF'\n{\n  \"id\": \"0002\",\n  \"items\": [\n    {\n      \"id\": \"q1\",\n      \"answer\": \"a\",\n      \"rationale\": \"It becomes an agent when the model, not the code, chooses the next step and when to finish. Another fixed step or a code-controlled retry loop leaves the code in charge, and a longer prompt changes what the model is told, not who owns the control flow.\",\n      \"distractors\": {\"b\": \"M1\"}\n    },\n    {\n      \"id\": \"q2\",\n      \"answer\": \"c\",\n      \"rationale\": \"1 is a workflow: the model only picks a label, and code defines both routes. 2 is not: the model chooses each next step and when to stop, so it is an agent. 3 is a workflow: the retry loop and its limit are written in code. 4 is a workflow: the model fills in search words but does not choose which calls happen or in what order.\"\n    },\n    {\n      \"id\": \"q3\",\n      \"answer\": \"b\",\n      \"rationale\": \"The model chooses which tool runs next and may finish early, so within the code's limit it owns the control flow: an agent. A loop or limit written in code (a) and the program running the tools (c) are true of agents too, and a loop alone (d) does not make an agent, since code can decide every step inside one.\"\n    },\n    {\n      \"id\": \"q4\",\n      \"answer\": \"d\",\n      \"rationale\": \"With an unfamiliar fault, what to check next depends on what each check reveals, so the steps cannot be listed in advance. The other three jobs use a model, and some branch, but all their steps and branches can be written down beforehand.\"\n    },\n    {\n      \"id\": \"q5\",\n      \"answer\": 8,\n      \"tolerance\": 0.01,\n      \"rationale\": \"The workflow makes 2 model calls and the agent 3 + 1 = 4, so the workflow saves 2 x 0.4 cents x 1,000 = 800 cents = 8 dollars, taking each call to cost the same. An answer of 800 is in cents; 16 is the agent's whole cost.\"\n    },\n    {\n      \"id\": \"q6\",\n      \"answer\": \"c\",\n      \"rationale\": \"The steps are known and always the same, so code can fix their order and handle failures predictably without paying for a model to choose them. An agent's adapting (a) is not needed here and makes the path less predictable, a step limit caps cost but does not make it as low as code (b), and fixed steps can still hit a failed lookup (d).\"\n    }\n  ]\n}\nEOF",
+        "description": "Rewrite revised quiz and key drafts"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 29,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The quiz, key and review record are saved; I'm now giving you the summary.\n\n**Quiz 0002, \"Workflows or agents: who decides the next step?\", is ready** in `quizzes/0002.json`. It has six questions on O4: five multiple choice (one asks you to judge several statements) and one numeric.\n\nIt covers:\n- telling workflows and agents apart by who decides the next step\n- deciding when a fixed workflow is the better choice, including predictability and model cost\n\n**This quiz is ahead of your lessons.** There's no lesson on O4 yet, and your notes say you haven't met workflows versus agents. Treat it as a first try, or ask me for a lesson first. I based it on Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).\n\nThe draft went through two reviews. I revised it after the second without another review, and kept some overlap between questions 1 and 3 because both test the core idea. Details are in `review-records/0002-quiz.md`.\n\nYour two attempts at quiz 0001 still haven't been graded, so ask me to grade them when you like.",
+  "ttft_ms": 874,
+  "type": "result",
+  "duration_ms": 214945,
+  "uuid": "7d21d7dd-e3ea-4865-bc00-b8d2d57ee624",
+  "ttft_stream_ms": 688,
+  "time_to_request_ms": 216,
+  "first_content_frame_ms": 688,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 44,
+      "outputTokens": 28299,
+      "cacheReadInputTokens": 602997,
+      "cacheCreationInputTokens": 84214,
+      "webSearchRequests": 0,
+      "costUSD": 0.6301097,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9798,
+      "cacheCreationEphemeral5mInputTokens": 33416,
+      "cacheCreationEphemeral1hInputTokens": 50798,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13259,
+      "outputTokens": 3255,
+      "cacheReadInputTokens": 5767,
+      "cacheCreationInputTokens": 9124,
+      "webSearchRequests": 1,
+      "costUSD": 0.014151569999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 730,
+      "cacheCreationEphemeral5mInputTokens": 9124,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-10T23:03:23.446Z",
+  "written_at": "2026-12-04T01:58:30.913Z"
+}

@@ -44,7 +44,7 @@ When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes
 5. **Worked example, then practice:** a worked example step by step, then a similar task for the learner with the steps faded, and the solution on demand.
 6. **Summary:** the key ideas in three to five lines, and a prompt to explain the main idea in their own words before moving on.
 7. **Go further:** the primary source, the single most high-quality, high-trust resource you found, to read or watch next; two to four other sources you cited; and a community where they can test the skill (see Wisdom below).
-8. **Closing:** a reminder that they can ask you follow-up questions in the chat about anything unclear, and that a short quiz on this lesson is ready when they are.
+8. **Closing:** a reminder that they can ask you follow-up questions in the chat about anything unclear, and that they can ask for a quiz on this lesson.
 
 ## Knowledge and skills
 
@@ -52,7 +52,7 @@ When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes
 - Then make the skill stick with effortful practice: recall, worked examples followed by faded ones, and applying the idea to a new case.
 - Every practice question gets feedback at once: why the right answer is right, and why each tempting wrong answer is wrong.
 - For a multiple-choice question, give every option the same number of words (and characters, if possible), vary which position holds the right one, and never give it away by formatting or order.
-- The lesson's practice questions are never the quiz items: the quiz checks what the practice built, so it needs fresh questions.
+- Never reuse an item from an existing quiz as a practice question.
 - For a skill done away from the screen, such as a yoga pose, a recipe or a lab procedure, guide the learner through the real steps and tell them how to tell whether they did each one right.
 
 ## Design
@@ -106,5 +106,5 @@ Check the lesson once against this list, and fix anything that fails:
 - No stylesheet, script, font or image comes from the web.
 - The length is near the budget, judging by your section plan.
 - Every external link came from this session's search results or fetched pages.
-- The practice questions are not the quiz items, and the lesson gives away no quiz answer.
+- No practice question repeats an existing quiz item, and the lesson gives away no quiz answer.
 - The lesson opens with the win and closes with the primary source and the reminder to ask you questions.

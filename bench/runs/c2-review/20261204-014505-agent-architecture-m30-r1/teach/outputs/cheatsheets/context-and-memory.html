@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --accent: #9a4517; --rule: #e4dfd4; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --accent: #eaa77a; --rule: #36332e; } }
+    body { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem; background: var(--bg); color: var(--text); font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; }
+    h2 { font-size: 1.15rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    a { color: var(--accent); }
+    @media print { :root { --bg: #fff; --text: #000; --accent: #000; --rule: #ccc; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+  <h2>Where does it go?</h2>
+  <table>
+    <tr><th>Information</th><th>Home</th></tr>
+    <tr><td>Small, needed every call (rules)</td><td>System prompt (enforce safety rules in code too)</td></tr>
+    <tr><td>Changes often or must be authoritative (calendar, training)</td><td>Look up with a tool</td></tr>
+    <tr><td>Soft facts for later sessions (preferences)</td><td>Saved notes, loaded at session start</td></tr>
+    <tr><td>Big, only parts relevant (manuals)</td><td>Retrieval</td></tr>
+    <tr><td>This conversation</td><td>Message list, compacted when large</td></tr>
+  </table>
+  <h2>Between steps</h2>
+  <p>The model keeps nothing between calls. Your program appends each reply and tool result, then resends the history.</p>
+  <p><strong>Cost</strong> = total input tokens × input price + total output tokens × output price. Input is summed over <em>every</em> call.</p>
+  <h2>Shrinking the history (compaction)</h2>
+  <ul>
+    <li>First clear what you can fetch again (old tool results).</li>
+    <li>Then summarize what you cannot fetch again.</li>
+    <li>Keep decisions and limits exact.</li>
+  </ul>
+  <h2>Retrieval</h2>
+  <p>Chunk → index → search → add the top few, labelled with source.</p>
+  <ul>
+    <li>Keyword search: exact codes and names.</li>
+    <li>Embedding search: same meaning, different words.</li>
+    <li>Keep machine name and headings with each chunk; keep procedures whole.</li>
+    <li>Test the search on real student questions.</li>
+  </ul>
+</body>
+</html>

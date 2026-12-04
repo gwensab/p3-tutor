@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "It becomes an agent when the model, not the code, chooses the next step and when to finish. Another fixed step or a code-controlled retry loop leaves the code in charge, and a longer prompt changes what the model is told, not who owns the control flow.",
+      "distractors": {"b": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "1 is a workflow: the model only picks a label, and code defines both routes. 2 is not: the model chooses each next step and when to stop, so it is an agent. 3 is a workflow: the retry loop and its limit are written in code. 4 is a workflow: the model fills in search words but does not choose which calls happen or in what order."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "The model chooses which tool runs next and may finish early, so within the code's limit it owns the control flow: it is an agent. A loop or limit written in code (a) and the program running the tools (c) are true of agents too, and a loop alone (d) does not make an agent, since code can decide every step inside one."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "With an unfamiliar fault, what to check next depends on what each check reveals, so the steps cannot be listed in advance. The other three jobs use a model, and some branch, but all their steps and branches can be written down beforehand."
+    },
+    {
+      "id": "q5",
+      "answer": 8,
+      "tolerance": 0.01,
+      "rationale": "The workflow makes 2 model calls and the agent 3 + 1 = 4, so the workflow saves 2 x 0.4 cents x 1,000 = 800 cents = 8 dollars. An answer of 800 is in cents, and 16 is the agent's whole cost rather than the saving."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "The steps are known and always the same, so code can fix their order and handle failures predictably without paying for a model to choose them. An agent's adapting (a) is not needed here and makes the path less predictable, a step limit caps cost but does not make it as low as code (b), and fixed steps can still hit a failed lookup (d)."
+    }
+  ]
+}

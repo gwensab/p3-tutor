@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 13340,
+  "stop_reason": "end_turn",
+  "session_id": "bf88be79-1b79-4610-bc0e-cd62bd2fb013",
+  "total_cost_usd": 0.08592440000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15716,
+    "cache_read_input_tokens": 98644,
+    "output_tokens": 1318,
+    "output_tokens_details": {
+      "thinking_tokens": 635
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15716,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 301,
+        "cache_read_input_tokens": 30203,
+        "cache_creation_input_tokens": 707,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 707
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1318,
+      "cacheReadInputTokens": 98644,
+      "cacheCreationInputTokens": 15716,
+      "webSearchRequests": 0,
+      "costUSD": 0.08592440000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 635,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15716,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't give the letter: neither of your quiz 0001 attempts has been graded, and this is the same item. There's no lesson on it in your workspace yet, so here's a neighboring example about how a normal loop turn works.\n\n**Goal:** \"Is Saturday good for a hike?\"\n\n1. **Model call:** it asks for `get_forecast(\"Saturday\")`. It only *requests*, because it can't run anything itself.\n2. **Your program:** runs the tool and gets \"rain after 2 pm.\"\n3. **Your program:** adds that result to the context (the text the model is given).\n4. **Model call:** it now has what it needs, so it answers \"Go in the morning.\" No tool request, so the loop ends.\n\nThe general idea: the model chooses the next action, while your program runs it and controls the loop around it.\n\nFor q3, picture that booking-script run: what would you, watching it, want your program to be able to do, and which part of the loop would that change?",
+  "ttft_ms": 1366,
+  "type": "result",
+  "duration_ms": 15019,
+  "uuid": "9c348197-d62a-4c92-8e16-91a9c7a8ef74",
+  "ttft_stream_ms": 704,
+  "time_to_request_ms": 247,
+  "first_content_frame_ms": 705,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1318,
+      "cacheReadInputTokens": 98644,
+      "cacheCreationInputTokens": 15716,
+      "webSearchRequests": 0,
+      "costUSD": 0.08592440000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 635,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15716,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-10T23:03:23.446Z",
+  "written_at": "2026-12-04T02:02:13.359Z"
+}

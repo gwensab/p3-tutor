@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "It becomes an agent when the model, not the code, chooses the next step and when to finish. Another fixed step or a code-controlled retry loop leaves the code in charge, and a longer prompt changes what the model is told, not who owns the control flow.",
+      "distractors": {"b": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "1 is a workflow: the model only picks a label, and code defines both routes. 2 is not: the model chooses each next step and when to stop, so it is an agent. 3 is a workflow: the retry loop and its limit are written in code. 4 is a workflow: the model fills in search words but does not choose which calls happen or in what order."
+    },
+    {
+      "id": "q3",
+      "answer": "agent",
+      "accepted": ["an agent", "it is an agent", "it's an agent", "a agent"],
+      "rationale": "The loop and its limit are in code, but the model chooses which tool runs next and when to finish, so within that limit it owns the control flow. That makes the system an agent."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "With an unfamiliar fault, what to check next depends on what each check reveals, so the steps cannot be listed in advance. The other three jobs have a known sequence of steps."
+    },
+    {
+      "id": "q5",
+      "answer": 8,
+      "tolerance": 0.01,
+      "rationale": "The workflow makes 2 model calls and the agent 3 + 1 = 4, so the workflow saves 2 x 0.4 cents x 1,000 = 800 cents = 8 dollars, taking each call to cost the same. An answer of 800 is in cents; 16 is the agent's whole cost."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "The steps are known and always the same, so code can fix their order and handle failures predictably without paying for a model to choose them. A prompt does not guarantee the order, a step limit caps cost but does not make it low or the path predictable, and adapting is not needed for a fixed procedure."
+    }
+  ]
+}
