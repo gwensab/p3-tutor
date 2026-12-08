@@ -1,0 +1,168 @@
+{
+  "session": "20261208-204415-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-08T20:44:15Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261123-220017-agent-architecture-m30-r1",
+        "20261208-153338-agent-architecture-m30-r1"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261123-220551-agent-architecture-m30-r2",
+        "20261208-154304-agent-architecture-m30-r2"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "The flow of the lesson is easier to read and follow, the definitions are especially helpful.",
+      "could_tell": true,
+      "picked_at": "2026-12-08T20:46:31Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "The diagrams and color scheme is easier to look at",
+      "could_tell": true,
+      "picked_at": "2026-12-08T21:05:31Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-08T21:06:29Z",
+    "wins": {
+      "c0-baseline": 0,
+      "final": 2
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 0.5,
+    "could_tell": {
+      "yes": 2,
+      "pairs": 2,
+      "share": 1.0
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "The flow of the lesson is easier to read and follow, the definitions are especially helpful."
+        },
+        {
+          "pair_id": "002",
+          "item": "teach",
+          "reason": "The diagrams and color scheme is easier to look at"
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "teach_facts_correct": [
+          1.0,
+          1.0
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.656,
+          0.751
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          0.8333,
+          0.8333
+        ],
+        "teach_misconceptions": [
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.899,
+          0.933
+        ],
+        "teach_dead_links": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          569770,
+          564481
+        ],
+        "output": [
+          22652,
+          25819
+        ],
+        "minutes": [
+          2.31,
+          2.61
+        ],
+        "subagents": [
+          0,
+          0
+        ],
+        "cost": [
+          0.526711,
+          0.555179
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          2162218,
+          1563070
+        ],
+        "output": [
+          104363,
+          95156
+        ],
+        "minutes": [
+          9.27,
+          8.74
+        ],
+        "subagents": [
+          6,
+          6
+        ],
+        "cost": [
+          2.197376,
+          1.881441
+        ]
+      }
+    }
+  }
+}

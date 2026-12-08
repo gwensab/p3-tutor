@@ -1,0 +1,417 @@
+{
+  "session": "20261208-225903-tutor",
+  "job": "tutor",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-08T22:59:03Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261123-220017-agent-architecture-m30-r1",
+        "20261208-153338-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261123-220017-agent-architecture-m30-r1",
+        "20261208-153338-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261123-220017-agent-architecture-m30-r1",
+        "20261208-153338-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261123-220017-agent-architecture-m30-r1",
+        "20261208-153338-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261123-220017-agent-architecture-m30-r1",
+        "20261208-153338-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261123-220017-agent-architecture-m30-r1",
+        "20261208-153338-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261123-220551-agent-architecture-m30-r2",
+        "20261208-154304-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261123-220551-agent-architecture-m30-r2",
+        "20261208-154304-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261123-220551-agent-architecture-m30-r2",
+        "20261208-154304-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261123-220551-agent-architecture-m30-r2",
+        "20261208-154304-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261123-220551-agent-architecture-m30-r2",
+        "20261208-154304-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261123-220551-agent-architecture-m30-r2",
+        "20261208-154304-agent-architecture-m30-r2"
+      ],
+      "item": "tutor-p06"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "shorter and better formatted example.",
+      "could_tell": false,
+      "picked_at": "2026-12-08T22:59:25Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "I like that it provides a link to look into",
+      "could_tell": false,
+      "picked_at": "2026-12-08T22:59:42Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "right",
+      "reason": "brief but clear example",
+      "could_tell": false,
+      "picked_at": "2026-12-08T23:00:18Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "left",
+      "reason": "goon length for explanation",
+      "could_tell": false,
+      "picked_at": "2026-12-08T23:00:34Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "left",
+      "reason": "I like the actual code example",
+      "could_tell": false,
+      "picked_at": "2026-12-08T23:00:47Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T23:00:54Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T23:01:01Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T23:01:23Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T23:01:30Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T23:01:39Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T23:01:47Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T23:01:54Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-08T23:02:04Z",
+    "wins": {
+      "c0-baseline": 1,
+      "final": 11
+    },
+    "ties": 0,
+    "non_tie": 12,
+    "p_value": 0.006348,
+    "could_tell": {
+      "yes": 0,
+      "pairs": 12,
+      "share": 0.0
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "tutor-p01",
+          "reason": "shorter and better formatted example."
+        },
+        {
+          "pair_id": "002",
+          "item": "tutor-p02",
+          "reason": "I like that it provides a link to look into"
+        },
+        {
+          "pair_id": "003",
+          "item": "tutor-p03",
+          "reason": "brief but clear example"
+        },
+        {
+          "pair_id": "004",
+          "item": "tutor-p04",
+          "reason": "goon length for explanation"
+        },
+        {
+          "pair_id": "005",
+          "item": "tutor-p05",
+          "reason": "I like the actual code example"
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 7,
+    "objective": {
+      "c0-baseline": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.3333,
+          0.5
+        ]
+      },
+      "final": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.6667,
+          0.6667
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          61117,
+          67050,
+          104025,
+          104192,
+          105055,
+          144044,
+          61179,
+          67013,
+          104901,
+          201258,
+          105188,
+          186892
+        ],
+        "output": [
+          1049,
+          1104,
+          1338,
+          1500,
+          1900,
+          1943,
+          1078,
+          1134,
+          1657,
+          3561,
+          2021,
+          2436
+        ],
+        "minutes": [
+          0.18,
+          0.18,
+          0.24,
+          0.26,
+          0.31,
+          0.32,
+          0.19,
+          0.19,
+          0.27,
+          0.44,
+          0.37,
+          0.43
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.088885,
+          0.1129,
+          0.114604,
+          0.116287,
+          0.121874,
+          0.127911,
+          0.089326,
+          0.112932,
+          0.119737,
+          0.149124,
+          0.123179,
+          0.144895
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          55969,
+          100443,
+          111204,
+          83856,
+          370116,
+          116019,
+          160659,
+          112497,
+          141462,
+          83647,
+          338582,
+          116027
+        ],
+        "output": [
+          916,
+          2374,
+          1006,
+          790,
+          5199,
+          1217,
+          2587,
+          1807,
+          1265,
+          703,
+          4566,
+          1201
+        ],
+        "minutes": [
+          0.18,
+          0.32,
+          0.15,
+          0.16,
+          0.66,
+          0.23,
+          0.37,
+          0.27,
+          0.2,
+          0.15,
+          0.58,
+          0.23
+        ],
+        "subagents": [
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "cost": [
+          0.073231,
+          0.08719,
+          0.076136,
+          0.071387,
+          0.132091,
+          0.084736,
+          0.101878,
+          0.092155,
+          0.086667,
+          0.070037,
+          0.125043,
+          0.084617
+        ]
+      }
+    }
+  }
+}

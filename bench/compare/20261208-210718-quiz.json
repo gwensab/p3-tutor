@@ -1,0 +1,160 @@
+{
+  "session": "20261208-210718-quiz",
+  "job": "quiz",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-08T21:07:18Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261123-220017-agent-architecture-m30-r1",
+        "20261208-153338-agent-architecture-m30-r1"
+      ],
+      "item": "quiz"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261123-220551-agent-architecture-m30-r2",
+        "20261208-154304-agent-architecture-m30-r2"
+      ],
+      "item": "quiz"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "I like the numeric questions better that the short answer ones.",
+      "could_tell": false,
+      "picked_at": "2026-12-08T22:46:24Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "I like the question style where it asks which statements are correct from a list.",
+      "could_tell": true,
+      "picked_at": "2026-12-08T22:47:04Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-08T22:47:16Z",
+    "wins": {
+      "c0-baseline": 0,
+      "final": 2
+    },
+    "ties": 0,
+    "non_tie": 2,
+    "p_value": 0.5,
+    "could_tell": {
+      "yes": 1,
+      "pairs": 2,
+      "share": 0.5
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "quiz",
+          "reason": "I like the numeric questions better that the short answer ones."
+        },
+        {
+          "pair_id": "002",
+          "item": "quiz",
+          "reason": "I like the question style where it asks which statements are correct from a list."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          0,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          0,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          190673,
+          198990
+        ],
+        "output": [
+          4516,
+          5849
+        ],
+        "minutes": [
+          0.64,
+          0.78
+        ],
+        "subagents": [
+          0,
+          0
+        ],
+        "cost": [
+          0.169391,
+          0.19909
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          379998,
+          377421
+        ],
+        "output": [
+          20670,
+          20859
+        ],
+        "minutes": [
+          2.35,
+          2.43
+        ],
+        "subagents": [
+          3,
+          3
+        ],
+        "cost": [
+          0.411527,
+          0.411676
+        ]
+      }
+    }
+  }
+}
