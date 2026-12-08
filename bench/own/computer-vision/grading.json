@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The correct answer was selected."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The sum of the kernel was correctly calculated."
+      },
+      {
+        "id": "q3",
+        "verdict": "wrong",
+        "misconception": null,
+        "why": "The student did not account for there being no padding. The kernel can only be centered on cells at least two away from the edge of the image, so the new width is 100 - 2 - 2 = 96."
+      },
+      {
+        "id": "q4",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "The student chose the box blur, which averages neighbors and weakens edges. The vertical Sobel filter is the one that highlights vertical edges."
+      },
+      {
+        "id": "q5",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The student correctly answers that blurring reduces noise on an image before finding edges."
+      },
+      {
+        "id": "q6",
+        "verdict": "partial",
+        "misconception": "M4",
+        "why": "The answer is correct that the gradient is zero and there is no edge, but the reasoning is a misconception: a gradient does not measure how bright a pixel is but how quickly its intensity (brightness or color) changes."
+      }
+    ]
+  }
+}

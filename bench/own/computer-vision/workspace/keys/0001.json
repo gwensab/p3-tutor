@@ -1,0 +1,48 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Each output pixel is the sum of the neighborhood's pixels weighted by the kernel."
+    },
+    {
+      "id": "q2",
+      "answer": 5,
+      "tolerance": 0.01,
+      "rationale": "The nine values sum to 45, and 45 / 9 = 5."
+    },
+    {
+      "id": "q3",
+      "answer": 96,
+      "tolerance": 0,
+      "rationale": "With no padding and stride 1 the width is 100 - 5 + 1 = 96."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "It subtracts the left column from the right, so it responds to a horizontal change in intensity, which is a vertical edge. Option c responds to horizontal edges.",
+      "distractors": {
+        "a": "M1"
+      }
+    },
+    {
+      "id": "q5",
+      "answer": "to reduce noise, which would otherwise show up as false edges",
+      "accepted": [
+        "to reduce noise",
+        "to remove noise so it is not detected as edges"
+      ],
+      "rationale": "Noise causes sharp local changes that an edge detector would report as edges."
+    },
+    {
+      "id": "q6",
+      "answer": "zero, and no edge",
+      "accepted": [
+        "0, no edge",
+        "the gradient is zero so there is no edge"
+      ],
+      "rationale": "Constant intensity has no change, so the gradient is zero and there is no edge."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Convolution and edge detection",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "What does a 3x3 kernel do at each pixel during convolution?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replaces the pixel with the largest value in its neighborhood"
+        },
+        {
+          "id": "b",
+          "text": "Computes a weighted sum of the pixel and its neighbors"
+        },
+        {
+          "id": "c",
+          "text": "Sorts the neighborhood and keeps the middle value"
+        },
+        {
+          "id": "d",
+          "text": "Multiplies the pixel by the image's average value"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A 3x3 patch has rows [1 2 3], [4 5 6], [7 8 9]. What is the output at the center for a box blur, where every weight is 1/9?"
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A 100x100 image is convolved with a 5x5 kernel, with no padding and stride 1. What is the width of the output, in pixels?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Which kernel responds most strongly to a vertical edge?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All nine weights equal to 1/9"
+        },
+        {
+          "id": "b",
+          "text": "Rows [-1 0 1], [-2 0 2], [-1 0 1]"
+        },
+        {
+          "id": "c",
+          "text": "Rows [-1 -2 -1], [0 0 0], [1 2 1]"
+        },
+        {
+          "id": "d",
+          "text": "Zeros everywhere except a 1 in the center"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "Why is an image often smoothed before edge detection?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A region of an image has the same intensity everywhere. What is its gradient magnitude, and does it contain an edge?"
+    }
+  ]
+}

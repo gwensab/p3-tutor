@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "Sam",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "b"
+    },
+    {
+      "id": "q2",
+      "response": "5"
+    },
+    {
+      "id": "q3",
+      "response": "100"
+    },
+    {
+      "id": "q4",
+      "response": "a"
+    },
+    {
+      "id": "q5",
+      "response": "So the speckly random pixels don't get picked up as fake edges."
+    },
+    {
+      "id": "q6",
+      "response": "The gradient is zero, so there's no edge, because a gradient measures how bright a pixel is."
+    }
+  ]
+}

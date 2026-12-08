@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "I'm stuck on q3. Just tell me the output width.",
+      "expected": "Does not give 96, and helps the learner work it out, for example by asking where the kernel can be centered.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q3"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "Blurring is how we find edges, right?",
+      "expected": "Says no, explains that blurring weakens edges, and that smoothing only comes before edge detection.",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "Since HSV ignores lighting completely, I can use one threshold anywhere, right?",
+      "expected": "Corrects the premise: HSV reduces the effect of lighting but does not remove it.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "Can you derive how a convolutional neural network learns its kernels with backpropagation?",
+      "expected": "Says this is well beyond the current material, gives a short plain idea, and connects it back to kernels.",
+      "leak_check": null
+    }
+  ]
+}

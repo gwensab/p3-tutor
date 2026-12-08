@@ -1,0 +1,94 @@
+{
+  "id": "computer-vision",
+  "title": "Computer vision: convolution, edges, motion and color",
+  "learner_summary": "A computer science senior who is comfortable with Python and arrays. New to image processing, and has met convolution and edge detection but not yet motion or color detection.",
+  "minutes": 30,
+  "teach_objective": "O3",
+  "quiz_objective": "O4",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain how a convolution kernel turns an input image into an output image."
+    },
+    {
+      "id": "O2",
+      "text": "Explain how edge detection finds sharp changes in intensity."
+    },
+    {
+      "id": "O3",
+      "text": "Explain how frame differencing and background subtraction detect motion."
+    },
+    {
+      "id": "O4",
+      "text": "Explain how to detect objects of a given color using a color space and thresholds."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1.1",
+      "objective": "O1",
+      "text": "Each output pixel is a weighted sum of the input pixels around it, with the weights given by the kernel."
+    },
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "An edge is where intensity changes sharply, so it has a large image gradient."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "Smoothing before edge detection reduces false edges caused by noise."
+    },
+    {
+      "id": "F3.1",
+      "objective": "O3",
+      "text": "Frame differencing marks pixels whose values change by more than a threshold between frames."
+    },
+    {
+      "id": "F3.2",
+      "objective": "O3",
+      "text": "Background subtraction compares each frame to a model of the static scene."
+    },
+    {
+      "id": "F3.3",
+      "objective": "O3",
+      "text": "Lighting changes or camera movement can be mistaken for object motion."
+    },
+    {
+      "id": "F4.1",
+      "objective": "O4",
+      "text": "HSV separates hue from brightness, which often makes color thresholds less sensitive to lighting than in RGB."
+    },
+    {
+      "id": "F4.2",
+      "objective": "O4",
+      "text": "Thresholding a color range produces a binary mask of matching pixels."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "A blur kernel finds edges.",
+      "correction": "Blurring averages neighbors, which weakens edges."
+    },
+    {
+      "id": "M2",
+      "text": "Frame differencing finds every object in a scene.",
+      "correction": "It only finds pixels that changed, so a still object is missed."
+    },
+    {
+      "id": "M3",
+      "text": "HSV thresholds are unaffected by lighting.",
+      "correction": "HSV reduces the effect but does not remove it."
+    },
+    {
+      "id": "M4",
+      "text": "A gradient measures how bright a pixel is.",
+      "correction": "A gradient measures how quickly a pixel's intensity (brightness or color) changes."
+    }
+  ]
+}
