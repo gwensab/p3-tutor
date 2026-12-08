@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop of choosing an action, running it and feeding the result back is what makes a system an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model only outputs a request naming the tool and its arguments."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose to change nothing and let it run until it fixes the bug. That is tempting because agents can recover from a failed try, but here 40 steps have made the same edit and hit the same failing test, so nothing suggests step 41 will differ. The program needs a step limit: for example, stop after a set number of steps, report the edit tried and the failing test, and let your team take over. This also protects your small model budget, since every step costs money. When you design a loop, ask how it ends if it never succeeds."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three calls that each ask for a tool, then one that writes the answer. The part to fix is that the model does not run any tool itself. In the first call it only writes a request for check_calendar; your program (the code around the model) runs it and sends the result into the next call. The same happens for search_manuals and check_training_record. When you trace a loop, label each step \"model asks\" or \"program runs\"."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the result goes back in as the model's next input, so it can decide what to do next."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're right that the name is one clue the model sees. It also gets a description of each tool: what it does and which inputs (parameters) it takes, and it matches the request against all of that. A name alone can mislead: check_training_record could mean looking up a student's training or checking that a record is formatted properly, and a description settles which. When you write your makerspace tools, give each one a sentence saying what it does and when to use it."
+    }
+  ],
+  "summary": "You have down what makes a system an agent (q1), that the model requests a tool with arguments (q2), and that results go back to the model for its next step (q5).\nReview two things: loops need a stopping condition such as a step limit (q3), and the program, not the model, runs the tools (q4; your q2 answer was right, so keep that picture when you explain a whole loop). Also add tool descriptions to your q6 idea.\nNext step: sketch the laser cutter request as a loop, mark who does each step, and write down the step limit that would stop it."
+}

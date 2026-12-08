@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 9286,
+  "stop_reason": "end_turn",
+  "session_id": "dc65a25a-cf4d-4c9e-a279-c249c7121528",
+  "total_cost_usd": 0.0732314,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 15015,
+    "cache_read_input_tokens": 40034,
+    "output_tokens": 916,
+    "output_tokens_details": {
+      "thinking_tokens": 420
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15015,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 754,
+        "cache_read_input_tokens": 24800,
+        "cache_creation_input_tokens": 5449,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 5449
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 916,
+      "cacheReadInputTokens": 40034,
+      "cacheCreationInputTokens": 15015,
+      "webSearchRequests": 0,
+      "costUSD": 0.0732314,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 420,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15015,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 2,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't give you the letter, or hint at it, for a quiz you're practicing and that hasn't been graded. There's no lesson file to point you to yet, so here's a related example.\n\n**Hiking:** you ask an agent, \"Is the ridge trail good to hike Saturday?\"\n\n1. The **model** requests `get_weather(\"Saturday\")`. It needs facts it wasn't given.\n2. The **program** (your code around the model) runs the tool and adds the result, \"snow above 9,000 ft,\" to the **context** (the text the model can see).\n3. The model reads that and requests `get_trail_elevation(\"ridge\")`, because the first result raised a new question.\n4. The program runs it and adds \"tops out at 10,200 ft.\"\n5. The model answers: expect snow near the top.\n\nThe general idea: each turn, the model chooses based on its context, while the program carries out the requests and manages the loop.\n\nFor your next step, submit your best pick with a one-line reason. Your earlier attempts are still ungraded, so do you want me to grade them?",
+  "ttft_ms": 1511,
+  "type": "result",
+  "duration_ms": 10508,
+  "uuid": "95f36b75-28c2-4795-a3af-fa4bce7325c3",
+  "ttft_stream_ms": 679,
+  "time_to_request_ms": 143,
+  "first_content_frame_ms": 679,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 916,
+      "cacheReadInputTokens": 40034,
+      "cacheCreationInputTokens": 15015,
+      "webSearchRequests": 0,
+      "costUSD": 0.0732314,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 420,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15015,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-10T23:03:23.446Z",
+  "written_at": "2026-12-08T15:35:11.052Z"
+}

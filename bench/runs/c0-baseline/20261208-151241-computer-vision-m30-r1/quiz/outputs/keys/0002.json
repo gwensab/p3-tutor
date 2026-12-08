@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "HSV separates color (hue) from brightness (value), so a light shadow mainly lowers value. In RGB all three channels change with brightness. Option d swaps the roles of hue and value.",
+      "distractors": {"a": "M2", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 120,
+      "tolerance": 0,
+      "rationale": "8-bit OpenCV stores hue as degrees divided by 2 (0 to 179), so 240 / 2 = 120. An answer of 240 uses the degree scale."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "All three channels must be within bounds. a fails on saturation, c on value and d on hue. Picking a or c suggests checking hue only.",
+      "distractors": {"a": "M4", "c": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": 255,
+      "tolerance": 0,
+      "rationale": "inRange sets pixels inside the bounds to 255 (white) and all others to 0. An answer of 1 treats the mask as boolean."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Grayish colors have low saturation and a vivid cup has high saturation, so a higher saturation minimum rejects the wall. Lowering it admits even grayer pixels."
+    },
+    {
+      "id": "q6",
+      "answer": "OR",
+      "accepted": ["bitwise OR", "logical OR", "bitwise_or", "cv2.bitwise_or", "a bitwise OR", "a logical OR", "the OR operation", "union"],
+      "rationale": "A pixel is red if it is in either hue range. AND would give an empty mask, because the two ranges do not overlap."
+    }
+  ]
+}

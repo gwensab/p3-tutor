@@ -18,7 +18,8 @@ If the request above is empty, the request is the learner's latest message.
 
 ## Read first
 
-Read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md`, the files in `learning-records/`, the lessons on the objective, and the earlier quizzes and keys.
+Read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md`, the files in `learning-records/`, the lessons on the objective, and the earlier quizzes.
+Never read anything in `keys/`; a guard blocks it, and writing a new key is still allowed. When you search with Grep, always name a folder.
 
 ## Pick what to test
 

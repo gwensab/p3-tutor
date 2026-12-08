@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A script takes each uploaded lab report, has a model summarize it, then saves the summary. Judged by who controls what happens next, which change would turn this workflow into an agent?",
+      "options": [
+        {"id": "a", "text": "Give the model a saving tool, and have the script require one use of it"},
+        {"id": "b", "text": "Let the model choose each next action from the results, until it is done"},
+        {"id": "c", "text": "Add if-statements so the script treats long and short reports differently"},
+        {"id": "d", "text": "Have the script call the model a second time to check each summary"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team wants to write one makerspace job as a fixed series of steps in code. Judged by whether every step and branch can be listed before the job starts, which job suits this best?",
+      "options": [
+        {"id": "a", "text": "Find out why one student's 3D prints keep coming loose"},
+        {"id": "b", "text": "Help a student work out how to build a custom robot gripper"},
+        {"id": "c", "text": "Settle any problem a student emails in, whatever it turns out to be"},
+        {"id": "d", "text": "Email tomorrow's bookers, adding a note for anyone not yet trained"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "In design X, the model reads a booking request (one call), code checks training, checks the slot and reserves it, then the model writes the reply (one call). In design Y, the model requests those three actions as tools, one per call, then writes the reply. Each call costs 0.4 cents. Over 1,000 bookings, how many dollars does X save?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking needs the same three steps in order: check training, check the slot, reserve it. A teammate wants the model to choose the steps itself.\n1. Code that fixes the order can guarantee training is checked before reserving.\n2. A model choosing its own steps could skip one on some requests.\n3. Code that fixes the order cannot include any model calls.\n4. Model-chosen steps are more reliable here, because the model can adapt.\nWhich statements are correct?",
+      "options": [
+        {"id": "a", "text": "1 and 2 only"},
+        {"id": "b", "text": "1 and 3 only"},
+        {"id": "c", "text": "2 and 4 only"},
+        {"id": "d", "text": "3 and 4 only"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Most questions to your assistant need one manual lookup. A few are troubleshooting, where the number and order of checks depend on what is found. Code can reliably tell the two kinds apart. Which design handles both well at the lowest model cost?",
+      "options": [
+        {"id": "a", "text": "A model-led loop for every question, capped at two model calls"},
+        {"id": "b", "text": "A fixed lookup for every question, then the model decides whether to loop"},
+        {"id": "c", "text": "Code sends each question to a fixed lookup or to a model-led loop"},
+        {"id": "d", "text": "A fixed series for every question that runs all the usual checks"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your program runs a loop with a limit of six passes. On each pass, the model picks which tool to use next or says it is done, and your code runs that tool. Is this a workflow or an agent? Answer in one word."
+    }
+  ]
+}

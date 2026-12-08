@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 11344,
+  "stop_reason": "end_turn",
+  "session_id": "82e5ef1a-1234-448f-be2c-e770750c61f7",
+  "total_cost_usd": 0.0846169,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 15669,
+    "cache_read_input_tokens": 99149,
+    "output_tokens": 1201,
+    "output_tokens_details": {
+      "thinking_tokens": 614
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15669,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 307,
+        "cache_read_input_tokens": 30233,
+        "cache_creation_input_tokens": 670,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 670
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1201,
+      "cacheReadInputTokens": 99149,
+      "cacheCreationInputTokens": 15669,
+      "webSearchRequests": 0,
+      "costUSD": 0.0846169,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 614,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15669,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't give the full explanation yet, because it would answer questions on quiz 0001, which you've taken but which isn't graded. There's no lesson on it to point you to either.\n\nHere's an everyday example of a nearby piece, **side effects** (whether an action changes something or only looks).\n\nSay a friend is helping you plan a ski trip:\n\n1. **Checking the snow report:** they can just do it. A wrong or repeated check costs almost nothing.\n2. **Buying a non-refundable lift ticket:** they should confirm the date with you first, because a mistake costs money.\n3. **The general idea:** the harder an action is to undo, the more checking it needs before it happens.\n\nFor your makerspace assistant, reading a manual is like the snow report, while booking machine time deserves a confirmation.\n\nShould I grade your latest attempt (`s2`)? After that I can explain the whole of tool calling with an analogy, using your answers to target what's confusing you.",
+  "ttft_ms": 1251,
+  "type": "result",
+  "duration_ms": 13071,
+  "uuid": "d6da9dbc-29d8-434f-ba3a-a7eef95451a8",
+  "ttft_stream_ms": 697,
+  "time_to_request_ms": 194,
+  "first_content_frame_ms": 697,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1201,
+      "cacheReadInputTokens": 99149,
+      "cacheCreationInputTokens": 15669,
+      "webSearchRequests": 0,
+      "costUSD": 0.0846169,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 614,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15669,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-10T23:03:23.446Z",
+  "written_at": "2026-12-08T16:01:07.512Z"
+}

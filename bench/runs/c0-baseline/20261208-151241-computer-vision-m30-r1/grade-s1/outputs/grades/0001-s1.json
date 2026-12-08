@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: each output pixel is a weighted sum of the pixel and its neighbors. The kernel's weights decide what it does, such as blurring or finding edges."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the nine values add to 45, and 45 / 9 = 5. A box blur is just the average of the neighborhood."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "The output is 96 pixels wide, not 100. With no padding, the 5x5 kernel has to fit entirely inside the image, so its center can't reach the 2 pixels on each side: 100 - 5 + 1 = 96. Try a tiny case: a 3-wide kernel on a 5-pixel row fits in only 3 places."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "The answer is b. Option a, all weights 1/9, is a box blur: it averages brightness and smooths an edge out. An edge detector has to subtract one side from the other, and b takes the right column minus the left, so it responds strongly where brightness changes from left to right, which is a vertical edge."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: noise makes sharp pixel-to-pixel jumps that an edge detector would report as edges, and smoothing first tones them down."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M1",
+      "feedback": "Zero gradient and no edge are both right, but the reason isn't. A gradient measures how fast brightness changes from one place to another, not how bright a pixel is. A flat white wall is very bright and still has zero gradient, because neighboring pixels are the same."
+    }
+  ],
+  "summary": "You have the weighted-sum idea, the box blur and the reason for smoothing. The main thing to fix is that edge detection looks for change in brightness, not brightness itself (q4 and q6); also practice output size without padding (q3). Next step: take the row [10 10 10 200 200], slide [-1 0 1] across it wherever it fits (no kernel flip), and before calculating, predict how many outputs you'll get and which will be zero."
+}

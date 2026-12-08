@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg:#fbfbff; --text:#1b1d2a; --rule:#dcdef0; --accent:#2450b5; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14151f; --text:#e4e6f5; --rule:#2f3247; --accent:#8fb2ff; } }
+  body { background:var(--bg); color:var(--text); font-family:Georgia,serif; line-height:1.5; max-width:40rem; margin:0 auto; padding:1.5rem 1rem; }
+  h1,h2 { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; }
+  th,td { text-align:left; vertical-align:top; padding:.4rem; border-bottom:1px solid var(--rule); }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<h2>Where should it live?</h2>
+<table>
+  <tr><th>Information</th><th>Put it in</th><th>Example</th></tr>
+  <tr><td>Short rule that must always apply</td><td>Instructions (and enforce in code if safety matters)</td><td>Training requirement</td></tr>
+  <tr><td>Live and changing</td><td>Tool call</td><td>Bookings</td></tr>
+  <tr><td>Lasting fact about one student</td><td>Note</td><td>Preferred material</td></tr>
+  <tr><td>Large text, small part needed</td><td>Retrieval</td><td>Manuals</td></tr>
+</table>
+<h2>Key ideas</h2>
+<ul>
+  <li>The reply shares the context window with the input.</li>
+  <li>Calls are stateless by default: send what the model needs, every time.</li>
+  <li>Context rot: more tokens, less accurate recall.</li>
+  <li>Compaction: summarize a nearly full chat; say which details must survive.</li>
+  <li>Retrieval: split into chunks, rank, add the top-K. Embeddings match meaning; BM25 matches exact words and codes.</li>
+</ul>
+<h2>Cost per request</h2>
+<p>For each model call: input tokens &times; input price + output tokens &times; output price (prices are per million tokens). Add up all the calls. Prompt caching can lower the price of repeated input.</p>
+<p><a href="../lessons/0001-context-and-memory.html">Back to the lesson</a></p>
+</body>
+</html>

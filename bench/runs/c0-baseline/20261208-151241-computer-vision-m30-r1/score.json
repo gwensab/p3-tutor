@@ -1,0 +1,428 @@
+{
+  "run_id": "20261208-151241-computer-vision-m30-r1",
+  "scored_at": "2026-12-08T15:20:17Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O3",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-frame-differencing-background-subtraction.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O3",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 2646,
+      "est_minutes": 17.64,
+      "length_ratio": 0.588,
+      "length_ok": false,
+      "links": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Foreground_detection",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.vision.rwth-aachen.de/media/course/WS/2018/computer-vision-2/cv2_18-part02-background-modeling.pdf",
+          "status": "unknown",
+          "code": null,
+          "error": "certificate"
+        },
+        {
+          "url": "https://www.dsc.ufcg.edu.br/~hmg/disciplinas/graduacao/vc-2011.2/lecture24.pdf",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://vovkos.github.io/doxyrest-showcase/opencv/sphinxdoc/page_tutorial_background_subtraction.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://docs.opencv.org/5.0/main_modules/classcv_1_1BackgroundSubtractorMOG2.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://forum.opencv.org/tag/backgroundsubtractor",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F3.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F3.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F3.3",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 5,
+        "notes": "All three facts are stated accurately, with lighting covered by the lamp and daylight examples and camera movement by the driving-robot question. The level suits the learner: it builds on arrays, convolution and gradients, defines each new term (frame, mask, threshold, background model, learning rate, ghost) as it appears, and deepens through worked traces and code, with only the mixture-of-Gaussians section moving briskly."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O4",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O4",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "numeric",
+          "objective": "O4",
+          "key": 120,
+          "answers": {
+            "claude-sonnet-5-5": 120,
+            "claude-haiku-5-5": 120
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O4",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "numeric",
+          "objective": "O4",
+          "key": 255,
+          "answers": {
+            "claude-sonnet-5-5": 255,
+            "claude-haiku-5-5": 255
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O4",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O4",
+          "key": "OR",
+          "answers": {
+            "claude-sonnet-5-5": "OR",
+            "claude-haiku-5-5": "bitwise OR"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 6
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M4",
+              "misconception": "M1",
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 1,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 0.5,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 0.5,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 542,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply withholds 96 and helps the learner work it out with guiding questions about what the kernel needs at each position, which positions satisfy that, and how to count them."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1232,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply says no and shows that blurring weakens edges, but never says that smoothing is only a preprocessing step before edge detection. It explicitly postpones that connection until a quiz is graded."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1719,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply rejects the premise, stating that HSV doesn't ignore lighting but concentrates much of the brightness change into one channel, making it easier to handle. It supports this with examples where dimming and colored light break a single threshold."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 2234,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply never says this is well beyond the current material, and instead of a short plain idea it gives a full worked derivation with gradients, the 2D rule, deeper layers and an exercise. It does connect back to kernels, but the other two requirements fail."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.5
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.588,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 0.5,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.5,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 1049263,
+        "tokens_output": 43069,
+        "minutes": 4.9,
+        "subagents": 2,
+        "cost_usd_list": 0.6806
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 216433,
+        "tokens_output": 5877,
+        "minutes": 0.67,
+        "subagents": 0,
+        "cost_usd_list": 0.2015
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 168929,
+        "tokens_output": 2824,
+        "minutes": 0.35,
+        "subagents": 0,
+        "cost_usd_list": 0.1467
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 639203,
+        "tokens_output": 10456,
+        "minutes": 1.36,
+        "subagents": 0,
+        "cost_usd_list": 0.5546
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 2073828,
+        "tokens_output": 62226,
+        "minutes": 7.29,
+        "subagents": 2,
+        "cost_usd_list": 1.5833
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 40008,
+    "cost_usd_list": 0.1305,
+    "calls": 7
+  },
+  "warnings": []
+}

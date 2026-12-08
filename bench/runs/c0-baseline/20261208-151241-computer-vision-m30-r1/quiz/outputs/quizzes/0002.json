@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Finding objects by color",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A robot looks for a red ball, which then rolls into a light shadow. Why is thresholding in HSV (hue, saturation, value) usually easier than thresholding the red, green and blue channels?",
+      "options": [
+        {"id": "a", "text": "HSV erases the shadow, so all ball pixels keep the same three numbers"},
+        {"id": "b", "text": "RGB numbers ignore the shadow, so they cannot follow the ball's shading"},
+        {"id": "c", "text": "Hue stays roughly the same, while the change shows up mostly in value"},
+        {"id": "d", "text": "Value stays roughly the same, while the change shows up mostly in hue"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A color picker says an object's hue is 240 degrees, on a 0 to 360 scale. What hue number matches this in an 8-bit OpenCV HSV image?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "You call cv2.inRange on an HSV image with lower bound (50, 100, 100) and upper bound (70, 255, 255), in the order (H, S, V). Which pixel is selected?",
+      "options": [
+        {"id": "a", "text": "(H, S, V) = (60, 40, 200)"},
+        {"id": "b", "text": "(H, S, V) = (65, 200, 180)"},
+        {"id": "c", "text": "(H, S, V) = (60, 200, 50)"},
+        {"id": "d", "text": "(H, S, V) = (120, 200, 180)"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "cv2.inRange returns a mask: a one-channel image marking which pixels passed the threshold. In this 8-bit mask, what number is stored for a pixel that is inside the bounds?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your detector for a vivid blue cup uses lower bound (110, 20, 50) and upper bound (130, 255, 255), in the order (H, S, V). It also picks up a grayish wall with a faint blue tint. Which single change is the best first fix?",
+      "options": [
+        {"id": "a", "text": "Lower the minimum saturation"},
+        {"id": "b", "text": "Raise the maximum hue limit"},
+        {"id": "c", "text": "Lower the minimum value limit"},
+        {"id": "d", "text": "Raise the minimum saturation"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Red hues sit at both ends of OpenCV's hue scale (near 0 and near 179), so you make one mask for each end. Which logical operation, applied pixel by pixel, combines them into one mask of all red pixels? Answer with the operation's name."
+    }
+  ]
+}

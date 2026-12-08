@@ -1,0 +1,172 @@
+{
+  "duration_api_ms": 319112,
+  "stop_reason": "end_turn",
+  "session_id": "1eab2e8e-4aaf-4161-9cea-24c91d6859d8",
+  "total_cost_usd": 0.6805560600000001,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 68253,
+    "cache_read_input_tokens": 507118,
+    "output_tokens": 19640,
+    "output_tokens_details": {
+      "thinking_tokens": 1889
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 68253,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 456,
+        "cache_read_input_tokens": 67579,
+        "cache_creation_input_tokens": 15908,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 15908
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 25309,
+      "cacheReadInputTokens": 507118,
+      "cacheCreationInputTokens": 68253,
+      "webSearchRequests": 0,
+      "costUSD": 0.5768578000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1889,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 68253,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 295007,
+      "outputTokens": 17760,
+      "cacheReadInputTokens": 14406,
+      "cacheCreationInputTokens": 121388,
+      "webSearchRequests": 5,
+      "costUSD": 0.10369826,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7785,
+      "cacheCreationEphemeral5mInputTokens": 121388,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01SnwKy1dKFX2g9z7CSbcuhg",
+      "tool_input": {
+        "command": "cat FORMATS.md MISSION.md PREFERENCES.md NOTES.md; echo ----; ls -R . | head -50; for f in learning-records/*; do echo \"== $f\"; cat \"$f\"; done; cat .claude/skills/teach/references/LESSONS.md .claude/skills/teach/references/lesson-template.html .claude/skills/teach/references/QUIZZES.md .claude/skills/teach/references/RESOURCES-FORMAT.md",
+        "description": "Read workspace files and teaching guides"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Rcgxw6RCbRu9xtPyMdaNbi",
+      "tool_input": {
+        "command": "python -I -c '\nimport re,zlib,sys\nd=open(sys.argv[1],\"rb\").read()\nfor m in re.finditer(rb\"stream\\r?\\n(.*?)endstream\",d,re.S):\n    try: s=zlib.decompressobj().decompress(m.group(1))\n    except Exception: continue\n    if b\"BT\" not in s: continue\n    t=[]\n    for a in re.finditer(rb\"\\[(.*?)\\]\\s*TJ|\\((.*?)(?<!\\\\)\\)\\s*Tj\",s,re.S):\n        t.append(b\"\".join(re.findall(rb\"\\((.*?)(?<!\\\\)\\)\",a.group(1),re.S)) if a.group(1) is not None else a.group(2))\n    if t: print(b\" \".join(t).decode(\"latin1\"))\n' \"C:/Users/gpsab/.claude/projects/C--Users-gpsab-AppData-Local-Temp-p3-sp5vjhc0/c63c1f02-cb11-46e4-b81c-ccc93be9d644/tool-results/webfetch-1796742790237-l21g6r.pdf\"",
+        "description": "Extract text from the downloaded lecture slides"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 31,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your lesson is ready: `lessons/0001-frame-differencing-background-subtraction.html`.\n\nIt shows how each method decides that a pixel has moved, using a row of eight pixels you can check by hand. It then covers updating the background, ghosts, a short look at OpenCV's MOG2, and Python code to run on your own clip from a still camera. The code hasn't been run here.\n\nThere's also a one-page cheat sheet at `cheatsheets/motion-detection.html`, and quiz 0002 is ready when you are.\n\n**About the sources:**\n- I couldn't read the \"read next\" Penn State slides or the RWTH Aachen slides directly. What I cite from them comes from search summaries.\n- The official OpenCV tutorial page refused my fetch. I checked its basics against search results and a mirror of an older version.\n\nAsk me about any part that's unclear. Do you have a video from a still camera to try the code on, or would a webcam version help?",
+  "ttft_ms": 1801,
+  "type": "result",
+  "duration_ms": 293170,
+  "uuid": "822c643a-ba30-42a6-a46f-879154f68d38",
+  "ttft_stream_ms": 563,
+  "time_to_request_ms": 34,
+  "first_content_frame_ms": 564,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 25309,
+      "cacheReadInputTokens": 507118,
+      "cacheCreationInputTokens": 68253,
+      "webSearchRequests": 0,
+      "costUSD": 0.5768578000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1889,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 68253,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 295007,
+      "outputTokens": 17760,
+      "cacheReadInputTokens": 14406,
+      "cacheCreationInputTokens": 121388,
+      "webSearchRequests": 5,
+      "costUSD": 0.10369826,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7785,
+      "cacheCreationEphemeral5mInputTokens": 121388,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-10T23:03:23.446Z",
+  "written_at": "2026-12-08T15:17:35.068Z"
+}

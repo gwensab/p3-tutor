@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Motion detection cheat sheet</title>
+<style>body{max-width:40rem;margin:0 auto;padding:2rem 1rem;font-family:Georgia,serif;line-height:1.5}pre{background:#8882;padding:1rem;overflow-x:auto}</style></head>
+<body><h1>Motion detection</h1>
+<p>Assumes a still camera. Mask is white where |frame − expected| &gt; T.</p>
+<pre>Frame differencing:      expected = previous frame
+Background subtraction:  expected = background model B
+Running average:         B = α·I + (1−α)·B   (compare, then update)
+α = 0: fixed background    α = 1: frame differencing</pre>
+<ul><li>Frame differencing: hollow uniform objects; stopped objects vanish; adapts fast.</li>
+<li>Background subtraction: filled objects; needs updating; can leave ghosts.</li></ul>
+<pre>d = cv2.absdiff(gray, prev)
+sub = cv2.createBackgroundSubtractorMOG2()
+mask = sub.apply(frame)   # shadows are gray</pre>
+<p><a href="../lessons/0001-frame-differencing-background-subtraction.html">Full lesson</a></p></body></html>

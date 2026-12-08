@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop of choosing an action, running it and feeding back the result is what makes a system an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked that the model opens the booking system and reads the calendar itself. It can feel that way in a chat app, but a model only takes text in and writes text out. Here it writes a request: call check_calendar, with machine \"laser cutter\" and tomorrow's date. Your program (the code around the model) reads that request, runs the tool against the booking system, and sends the entries back as new input. When you sketch the loop, label each step \"model writes\" or \"program runs\"."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit is a stopping condition that ends a repeating loop and reports back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, with the model running all three tools itself. It can look like one action from outside, but the model can only write a request; the program runs the tool, then calls the model again with the result. The answer is 4 model calls:\n- Call 1: the question goes in, it requests check_calendar.\n- Call 2: the calendar result goes in, it requests search_manuals.\n- Call 3: the manual result goes in, it requests check_training_record.\n- Call 4: the training record goes in, it writes the answer.\nNext time, count one call per request plus one for the answer. This matters for your budget, since each call costs money."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're right that the program sends the result back to the model. The question also asked why, and that part is missing. The model only knows its training plus the text it is given, so it can't see what check_calendar returned unless the program puts it in the next input and calls the model again. Then it can choose the next step, such as searching the manuals, or write the final answer. Next time, answer both \"what\" and \"why\"."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model gets a list of tools with names and descriptions, and picks the one that fits. The added claim that it remembers its earlier picks by itself is not right. A model does not learn from your sessions; it knows only its training and the text in its current input. So when a new student asks about the laser cutter tomorrow, it chooses check_calendar from the descriptions again. Anything from past visits has to be saved by your program and put back into the input. Next, pick one thing the makerspace assistant should keep between visits, such as a student's training status, and write down which step of your program saves it and which step puts it into the model's input."
+    }
+  ],
+  "summary": "You have down what makes a system an agent (q1), why a loop needs a step limit (q3), and that tools are chosen from their descriptions (q6).\nReview first: the model only writes requests, and the program runs the tools, with a new model call after each result (q2, q4, q5).\nAlso review: the model does not remember earlier sessions on its own (q6).\nNext step: trace \"Is the laser cutter free tomorrow?\" on paper, marking each step as \"model\" or \"program\" and numbering every model call."
+}

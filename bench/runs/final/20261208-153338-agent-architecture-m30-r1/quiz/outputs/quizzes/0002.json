@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who decides the next step?",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O4",
+     "stem": "Your team sketches four designs for the makerspace assistant. Control flow means what decides which step happens next. Which design is an agent?",
+     "options": [
+       {"id": "a", "text": "The code searches the manuals, then has the model write an answer"},
+       {"id": "b", "text": "The code has the model refine one answer over three set calls"},
+       {"id": "c", "text": "The code runs whichever tool the model picks next, until it replies"},
+       {"id": "d", "text": "The code has the model fill in a form, then checks and submits it"}
+     ]},
+    {"id": "q2", "type": "mcq", "objective": "O4",
+     "stem": "In your design, the model labels each question \"booking\" or \"manual\". The code then runs a fixed list of steps for that label. How should you describe this design at your review?",
+     "options": [
+       {"id": "a", "text": "An agent, because the model's label changes which steps run"},
+       {"id": "b", "text": "A workflow, because every possible path was laid out in advance"},
+       {"id": "c", "text": "An agent, because a language model makes a decision inside it"},
+       {"id": "d", "text": "A workflow, because the model never writes any of the answer"}
+     ]},
+    {"id": "q3", "type": "mcq", "objective": "O4",
+     "stem": "Your team wants a fixed workflow wherever the steps can be written down in advance, and an agent elsewhere. Which task most needs an agent?",
+     "options": [
+       {"id": "a", "text": "Booking a free slot for a student who needs training on that machine"},
+       {"id": "b", "text": "Finding out why a student's 3D prints keep failing"},
+       {"id": "c", "text": "Sending staff a summary of every machine's bookings each Monday"},
+       {"id": "d", "text": "Answering a safety question from the manual, with its warnings"}
+     ]},
+    {"id": "q4", "type": "mcq", "objective": "O4",
+     "stem": "Every booking needs the same steps in the same order: check the student's training, check the calendar, then book.\n1. A fixed workflow can guarantee the training check runs before any booking.\n2. An agent told \"always check training first\" guarantees that order.\n3. A fixed workflow is easier to test, because its path is set in code.\n4. A fixed workflow cannot call a language model in this booking process.\nWhich statements are correct?",
+     "options": [
+       {"id": "a", "text": "1 and 2 only"},
+       {"id": "b", "text": "2 and 4 only"},
+       {"id": "c", "text": "3 and 4 only"},
+       {"id": "d", "text": "1 and 3 only"}
+     ]},
+    {"id": "q5", "type": "numeric", "objective": "O4",
+     "stem": "A booking uses three tools. A workflow calls the model twice: to read the request and to write the reply. An agent calls it once to request each tool, one at a time, then once to reply. Each call costs 0.4 cents. Over 1,000 bookings, how many more dollars does the agent cost?",
+     "unit": "dollars"},
+    {"id": "q6", "type": "mcq", "objective": "O4",
+     "stem": "A program has the model draft a safety note. It checks that the note mentions eye protection, and asks for a new draft until it does, at most three times. Which description is right?",
+     "options": [
+       {"id": "a", "text": "A workflow, since the model only drafts and never chooses the next step"},
+       {"id": "b", "text": "An agent, since it keeps looping until its goal has been met"},
+       {"id": "c", "text": "An agent, since the model's drafts affect how many calls happen"},
+       {"id": "d", "text": "A workflow, since any loop with a step limit counts as one"}
+     ]}
+  ]
+}

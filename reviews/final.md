@@ -25,9 +25,9 @@ TODO
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/grader.md, tutor/.claude/hooks/keys_guard.py, tutor/.claude/settings.json, tutor/.claude/skills/grade/SKILL.md, tutor/.claude/skills/quiz/SKILL.md, tests/test_guard.py
+- Why: final needs a guard that keeps keys/ from the main conversation, so grading moved into a grader subagent the guard allows.
 
 ## Major review
 

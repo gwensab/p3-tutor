@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Design X: your code has the model read a booking request, then your code checks the calendar, then the model writes the reply. Design Y: the model gets a calendar tool and picks each next step until it is done. Which design is a workflow rather than an agent, and why?",
+      "options": [
+        {"id": "a", "text": "Y, because it is the design that hands the model a tool"},
+        {"id": "b", "text": "X, because its code decides which step comes next"},
+        {"id": "c", "text": "X, because it uses a smaller number of tools than Y"},
+        {"id": "d", "text": "Both, because each one calls a model and checks a calendar"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team wants to write some makerspace tasks as a fixed series of steps in code. Judged by how well the steps are known in advance, which task suits this best?",
+      "options": [
+        {"id": "a", "text": "Diagnosing a bad laser cut, where each check depends on the last"},
+        {"id": "b", "text": "Planning a student's robot build, which may need any mix of machines"},
+        {"id": "c", "text": "Tracing a vague complaint through manuals until a cause turns up"},
+        {"id": "d", "text": "Booking a machine: check training, check the slot, then reserve it"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A booking request takes 2 model calls if your code fixes the steps, or 5 model calls on average if the model chooses them. Assume every call costs 0.4 cents. Over 1,000 requests, how many dollars does the fixed design save?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every booking needs the same three steps in order: check training, check the slot, reserve it. A teammate wants the model to choose the steps itself.\n1. Code that fixes the order can guarantee training is checked before reserving.\n2. A model choosing its own steps could skip one on some requests.\n3. Code that fixes the order cannot include any model calls.\n4. Model-chosen steps are more reliable here, because the model can adapt.\nWhich statements are correct?",
+      "options": [
+        {"id": "a", "text": "1 and 2 only"},
+        {"id": "b", "text": "1 and 3 only"},
+        {"id": "c", "text": "2 and 4 only"},
+        {"id": "d", "text": "1, 2 and 4 only"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Most questions to your assistant need one manual lookup. A few are troubleshooting, where each next check depends on what was just found. Your code can reliably tell the two kinds apart. Which design best handles both while keeping model costs low?",
+      "options": [
+        {"id": "a", "text": "Let the model choose the steps for every question, easy or hard"},
+        {"id": "b", "text": "Give every question one fixed lookup followed by one answer"},
+        {"id": "c", "text": "Send lookups down fixed steps and troubleshooting to a model-led loop"},
+        {"id": "d", "text": "Run both designs on every question and keep the better answer"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your code asks the model to read a booking request, then checks the calendar. If the slot is taken, your code looks up the next free one; otherwise it books. The path differs between requests. Is this a workflow or an agent? Answer in one word."
+    }
+  ]
+}

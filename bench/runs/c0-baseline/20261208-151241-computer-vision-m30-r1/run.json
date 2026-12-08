@@ -1,0 +1,341 @@
+{
+  "run_id": "20261208-151241-computer-vision-m30-r1",
+  "config": "c0-baseline",
+  "config_hash": "sha256:3727de8ebe2e5331f2d9ccfd57b54b5f969ef6ca0e181c1f994201ad3ebde8f5",
+  "topic": "computer-vision",
+  "topic_hash": "sha256:52f76b98c981a21fa99aad6d7b1a5912e6d6a4d31d9c4697e7e2cd4e6edb8d4d",
+  "topic_commit": "5b5f74a96915711e92cad1c2d0332428e8a017da",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-08T15:12:41Z",
+  "finished_at": "2026-12-08T15:20:00Z",
+  "claude_version": "2.1.339 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/teach",
+    "quiz": "/teach",
+    "grade": "/teach"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 293796,
+      "num_turns": 31,
+      "tokens": {
+        "input": 295029,
+        "output": 43069,
+        "cache_read": 521524,
+        "cache_write": 189641
+      },
+      "cost_usd_list": 0.680556,
+      "web_searches": 5,
+      "web_fetches": 8,
+      "subagents": {
+        "spawned": 2,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 2
+        }
+      },
+      "permission_denials": [
+        "Bash",
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/motion-detection.html",
+        "keys/0002.json",
+        "lessons/0001-frame-differencing-background-subtraction.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "OpenCV tutorial background subtraction MOG2 how to use background subtraction methods",
+        "frame differencing vs background subtraction motion detection ghosting foreground aperture lecture notes",
+        "OpenCV BackgroundSubtractorMOG2 apply learningRate detectShadows shadow value 127 class reference",
+        "frame differencing \"ghost\" \"stopped objects\" uniform interior only edges detected background subtraction running average alpha explained",
+        "forum.opencv.org OpenCV Q&A forum background subtraction"
+      ],
+      "fetch_urls": [
+        "https://www.cse.psu.edu/~rtc12/CSE486/lecture24.pdf",
+        "https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html",
+        "https://docs.opencv.org/4.x/d7/d4d/tutorial_py_thresholding.html",
+        "https://www.dsc.ufcg.edu.br/~hmg/disciplinas/graduacao/vc-2011.2/lecture24.pdf",
+        "https://en.wikipedia.org/wiki/Foreground_detection",
+        "https://www.cs.utexas.edu/~grauman/courses/fall2009/slides/lecture9_background.pdf",
+        "https://www.vision.rwth-aachen.de/media/course/WS/2018/computer-vision-2/cv2_18-part02-background-modeling.pdf",
+        "https://vovkos.github.io/doxyrest-showcase/opencv/sphinxdoc/page_tutorial_background_subtraction.html"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.339"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 40492,
+      "num_turns": 16,
+      "tokens": {
+        "input": 15828,
+        "output": 5877,
+        "cache_read": 163447,
+        "cache_write": 31281
+      },
+      "cost_usd_list": 0.201461,
+      "web_searches": 1,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "OpenCV tutorial changing colorspaces HSV inRange object tracking Hue range [0,179]"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.339"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 21258,
+      "num_turns": 7,
+      "tokens": {
+        "input": 10,
+        "output": 2824,
+        "cache_read": 139985,
+        "cache_write": 26110
+      },
+      "cost_usd_list": 0.146698,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0002-gradient-is-change-not-brightness.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.339"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 7348,
+      "num_turns": 3,
+      "tokens": {
+        "input": 6,
+        "output": 599,
+        "cache_read": 78276,
+        "cache_write": 22183
+      },
+      "cost_usd_list": 0.102562,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.339"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 21377,
+      "num_turns": 12,
+      "tokens": {
+        "input": 10,
+        "output": 2645,
+        "cache_read": 141890,
+        "cache_write": 25767
+      },
+      "cost_usd_list": 0.143727,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.339"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 23608,
+      "num_turns": 12,
+      "tokens": {
+        "input": 14497,
+        "output": 3365,
+        "cache_read": 120036,
+        "cache_write": 25337
+      },
+      "cost_usd_list": 0.146981,
+      "web_searches": 1,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "HSV thresholding not illumination invariant: light color shifts hue, OpenCV inRange under changing lighting"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.339"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 29567,
+      "num_turns": 8,
+      "tokens": {
+        "input": 15812,
+        "output": 3847,
+        "cache_read": 159022,
+        "cache_write": 25911
+      },
+      "cost_usd_list": 0.161294,
+      "web_searches": 1,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "backpropagation convolutional layer derivation kernel gradient is convolution of input with upstream gradient, Dive into Deep Learning OR CS231n"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.339"
+    }
+  ],
+  "claude_versions": [
+    "2.1.339"
+  ]
+}

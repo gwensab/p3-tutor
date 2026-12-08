@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: context and memory</title>
+<style>
+  :root { --bg: #fbfbff; --text: #1b1d2a; --rule: #dcdef0; --accent: #2450b5; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #14151f; --text: #e4e6f5; --rule: #2f3247; --accent: #8fb2ff; } }
+  body { max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem; background: var(--bg); color: var(--text); font-family: Charter, Georgia, serif; line-height: 1.5; }
+  h1, h2 { line-height: 1.25; } h2 { font-size: 1.15rem; color: var(--accent); }
+  a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; } td, th { text-align: left; vertical-align: top; padding: 0.3rem 0.5rem; border-bottom: 1px solid var(--rule); }
+</style>
+</head>
+<body>
+<h1>Context and memory</h1>
+<h2>Terms</h2>
+<table>
+  <tr><th>Context window</th><td>Most tokens one call can hold, response included.</td></tr>
+  <tr><th>Between steps</th><td>The app resends the history (the API is stateless by default).</td></tr>
+  <tr><th>Between sessions</th><td>Save outside the context, then read it back.</td></tr>
+  <tr><th>Context rot</th><td>Recall gets worse as context grows.</td></tr>
+  <tr><th>Clearing / compaction</th><td>Drop old tool results / summarize older history.</td></tr>
+  <tr><th>Just-in-time retrieval</th><td>Keep a pointer; load content when needed.</td></tr>
+</table>
+<h2>Where does a piece of information go?</h2>
+<ol>
+  <li>New this visit, useful later, not in an official record? Save a note.</li>
+  <li>Small, stable, needed almost every call? Keep it in context.</li>
+  <li>Anything else? Fetch it when needed.</li>
+</ol>
+<h2>Cost</h2>
+<p>Input cost = total input tokens across all calls / 1,000,000 &times; price per million. Output is billed too.</p>
+<h2>Finding a manual page</h2>
+<p>Split into pieces, match, load the best one or two. Keyword search suits exact codes; meaning-based search suits different wording.</p>
+<p>Full lesson: <a href="../lessons/0001-context-and-memory.html">Context and memory</a></p>
+</body>
+</html>

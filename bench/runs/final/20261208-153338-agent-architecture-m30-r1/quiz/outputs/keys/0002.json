@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c", "rationale": "Only here does the model decide the next step. In the others the code fixes the order."},
+    {"id": "q2", "answer": "b", "rationale": "This is routing: the model picks a label, but the code defines every path and what happens in it."},
+    {"id": "q3", "answer": "b", "rationale": "What to check next depends on what each check finds, so the path cannot be written in advance. The other tasks have known steps."},
+    {"id": "q4", "answer": "d", "rationale": "1 is true because code enforces the order, and 3 is true because the path is predictable. 2 is false since an instruction can be missed by the model, and 4 is false since a workflow step can call a model."},
+    {"id": "q5", "answer": 8, "tolerance": 0.01, "rationale": "The workflow makes 2 calls and the agent 4, so 2 extra calls x 0.4 cents x 1,000 = 800 cents = 8 dollars. 800 is the amount in cents, the wrong unit."},
+    {"id": "q6", "answer": "a", "rationale": "The code decides when to check, retry and stop; the model only writes drafts. Neither a loop nor a step limit settles which kind of system it is."}
+  ]
+}

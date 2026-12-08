@@ -1,0 +1,22 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Detecting motion",
+  "items": [
+    {"id": "q1", "type": "numeric", "objective": "O3", "stem": "In a single row of pixels, a uniformly bright object 5 pixels wide on a uniformly dark floor moves 2 pixels to the right between two frames. With no noise and a suitable threshold, how many pixels does frame differencing mark?", "unit": "pixels"},
+    {"id": "q2", "type": "mcq", "objective": "O3", "stem": "A fixed camera has a good model of an empty road. A car drives in and stops. The model is never updated. What do the two methods report a minute later?", "options": [
+      {"id": "a", "text": "Both methods still mark the car"},
+      {"id": "b", "text": "Only frame differencing marks the car"},
+      {"id": "c", "text": "Only background subtraction marks the car"},
+      {"id": "d", "text": "Neither of the methods marks the car"}
+    ]},
+    {"id": "q3", "type": "numeric", "objective": "O3", "stem": "A running-average background uses B_new = alpha * I + (1 - alpha) * B_old. For one pixel, B_old = 60, the new frame value I = 100 and alpha = 0.25. What is B_new?"},
+    {"id": "q4", "type": "short", "objective": "O3", "stem": "A person is standing in the single photo used as a fixed background, then walks away. What is the name for the false foreground patch left where they stood?"},
+    {"id": "q5", "type": "mcq", "objective": "O3", "stem": "In running-average background subtraction (B_new = alpha * I + (1 - alpha) * B_old, compare then update), which setting makes it behave like frame differencing?", "options": [
+      {"id": "a", "text": "Setting alpha equal to zero"},
+      {"id": "b", "text": "Setting alpha equal to half"},
+      {"id": "c", "text": "Setting alpha equal to one"},
+      {"id": "d", "text": "Setting threshold equal to zero"}
+    ]}
+  ]
+}

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p3-minutes" content="30">
+<meta name="p3-objective" content="O3">
+<title>Spotting motion: frame differencing and background subtraction</title>
+<style>
+:root{--bg:#fffdf8;--text:#1f1d1a;--muted:#6b665e;--rule:#e4dfd4;--accent:#9a4517;--accent-soft:#f7ede4;--warn:#8c2f39;--warn-soft:#f9eaec;--ok:#2f6b3a;--ok-soft:#e7f2e9;--code-bg:#f3efe6}
+@media (prefers-color-scheme:dark){:root{--bg:#171614;--text:#e9e5dc;--muted:#a49e93;--rule:#36332e;--accent:#eaa77a;--accent-soft:#2c231d;--warn:#f0a3ac;--warn-soft:#2f1f22;--ok:#9fd3a8;--ok-soft:#1c2a1f;--code-bg:#23211e}}
+*{box-sizing:border-box}html{font-size:19px}body{margin:0;background:var(--bg);color:var(--text);font-family:Charter,Cambria,Georgia,serif;line-height:1.6}
+main{max-width:40rem;margin:0 auto;padding:3rem 1.25rem 4rem}a{color:var(--accent)}h1,h2,h3{line-height:1.25}h1{font-size:2rem}h2{font-size:1.45rem;margin-top:3rem}h3{font-size:1.1rem}
+.kicker,figcaption,summary,.label,.section-time,th{font-family:system-ui,sans-serif}.kicker,.section-time,figcaption{font-size:.82rem;color:var(--muted);font-weight:400}
+.box,.check{border:1px solid var(--rule);border-radius:6px;padding:1rem 1.25rem;margin:1.75rem 0}.mission{background:var(--accent-soft)}.misconception{background:var(--warn-soft);border-left:4px solid var(--warn)}
+.label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+figure{margin:2rem 0}figure svg{display:block;width:100%;height:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;vertical-align:top;padding:.4rem .5rem;border-bottom:1px solid var(--rule)}
+code,pre{font-family:Consolas,Menlo,monospace;font-size:.85em;background:var(--code-bg);border-radius:4px}pre{padding:1rem;overflow-x:auto;line-height:1.45}pre code{font-size:1em}
+.choices{list-style:none;padding:0;display:grid;gap:.5rem}.choices button{width:100%;text-align:left;font:inherit;font-size:.95rem;color:inherit;background:transparent;border:1px solid var(--rule);border-radius:6px;padding:.55rem .8rem;cursor:pointer}
+.choices button.right{border-color:var(--ok);background:var(--ok-soft)}.choices button.wrong{border-color:var(--warn);background:var(--warn-soft)}summary{cursor:pointer;color:var(--accent);font-size:.85rem}
+@media print{:root{--bg:#fff;--text:#000}.box,.check,figure,table,pre{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Lesson 1 · 30 minutes · Objective O3</div>
+<h1>Spotting motion: frame differencing and background subtraction</h1>
+<p>By the end of this lesson you can explain how each method detects motion, and predict which pixels each one will mark.</p>
+<div class="box mission"><span class="label">Why this matters for you</span>
+<p>You want to write code that spots moving objects, and robots need exactly that: to notice a person crossing, a part arriving on a belt, or a door swinging open. Both methods here are short enough to write with the Python arrays you already know.</p></div>
+</header>
+
+<section>
+<h2>Warm-up <span class="section-time">2 min</span></h2>
+<p>Two quick questions from earlier work. Answer from memory before you open the checks.</p>
+<div class="check"><span class="label">Recall</span>
+<p>A 64-pixel-wide image is convolved with a 7×7 kernel, no padding, stride 1. How wide is the output?</p>
+<details><summary>Check your answer</summary><p>64 − 7 + 1 = 58. The kernel must fit entirely inside the image, so you lose 3 columns on each side. Motion masks often get cleaned up with neighborhood operations, so this still matters.</p></details></div>
+<div class="check"><span class="label">Recall</span>
+<p>What does an image gradient measure?</p>
+<details><summary>Check your answer</summary><p>How fast intensity changes across <em>space</em>, from one pixel to its neighbors, within one image. Today you measure change across <em>time</em>: the same pixel in two different images. Keep those two apart.</p></details></div>
+</section>
+
+<section>
+<h2>1. A video is a stack of arrays <span class="section-time">4 min</span></h2>
+<p>Picture a camera fixed above a hallway. You look at one snapshot, then another a moment later. Most of it is identical: floor, walls, door. Where someone walked, the numbers are different. That difference is your clue.</p>
+<p>A <dfn>frame</dfn> is one image from a video. In grayscale it is a 2D array of intensities from 0 (black) to 255 (white). We write I<sub>t</sub> for the frame at time t, and I<sub>t−1</sub> for the one just before it.</p>
+<p>Both methods answer one question at every pixel: <em>is this value very different from what I expected here?</em> They disagree only about what to expect.</p>
+<table>
+<tr><th>Method</th><th>What it expects at each pixel</th></tr>
+<tr><td>Frame differencing</td><td>The value from the previous frame</td></tr>
+<tr><td>Background subtraction</td><td>The value of the scene with nothing moving in it</td></tr>
+</table>
+<p>The output is a <dfn>foreground mask</dfn>: an image the same size as the frame, white where something is judged to be new or moving and black elsewhere. <dfn>Foreground</dfn> means the stuff you care about; <dfn>background</dfn> means the stable scene behind it.</p>
+<p>Notice what neither method does. It does not recognize a person or a ball. It only compares brightness numbers. Anything that changes those numbers enough will count, and anything that leaves them alone will not. Almost every strength and failure in this lesson follows from that one sentence.</p>
+<p>We also assume, for now, that the camera holds still. If it moves, a given array position looks at a different bit of the world in each frame, and the comparison stops meaning much.</p>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>A fixed camera watches a red toy car sitting still on a table. Nothing else happens. What should a good motion mask show?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="These methods do not know what a car is. They compare values over time, and these values are not changing.">A white car shape</button></li>
+<li><button type="button" data-correct="true" data-why="Nothing changes, and a car that has always been there is part of the expected scene.">An all black image</button></li>
+<li><button type="button" data-correct="false" data-why="That is what an edge detector might show, since it looks for change across space, not time.">The car's white outline</button></li>
+</ul><p class="feedback" aria-live="polite"></p></div>
+</section>
+
+<section>
+<h2>2. Frame differencing <span class="section-time">6 min</span></h2>
+<h3>A tiny example first</h3>
+<p>Take a single row of eight pixels. The floor has value 50. A bright block, three pixels wide with value 200, slides one pixel to the right.</p>
+<pre><code>position:     0    1    2    3    4    5    6    7
+previous:    50  200  200  200   50   50   50   50
+current:     50   50  200  200  200   50   50   50
+|difference|: 0  150    0    0  150    0    0    0
+mask:         0  255    0    0  255    0    0    0</code></pre>
+<p>Look at positions 2 and 3. The block is there right now, yet the mask says nothing is happening. The pixel was 200 before and is 200 now. Only the front and the back of the block changed.</p>
+<h3>The general idea</h3>
+<p><dfn>Frame differencing</dfn> subtracts the previous frame from the current one, takes the size of the result, and compares it with a cutoff (<a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia: Foreground detection</a>):</p>
+<pre><code>mask(x, y) = 255 if |I_t(x, y) − I_t−1(x, y)| &gt; T, else 0</code></pre>
+<p>The <dfn>threshold</dfn> T is that cutoff. It exists because real cameras are noisy: a perfectly still wall might read 50 in one frame and 53 in the next. With no threshold, that flicker would count as motion. Set T too low and the mask fills with speckles. Set it too high and a gray object on a gray floor disappears.</p>
+<p>The absolute value matters too. A dark object arriving on a light floor gives a negative difference. You want to catch changes in both directions.</p>
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-labelledby="f1">
+<title id="f1">A square moves right; frame differencing marks only two thin strips</title>
+<g font-family="system-ui" font-size="20" fill="currentColor"><text x="10" y="28">previous</text><text x="230" y="28">current</text><text x="450" y="28">mask</text></g>
+<g fill="none" stroke="currentColor"><rect x="10" y="45" width="180" height="140"/><rect x="230" y="45" width="180" height="140"/><rect x="450" y="45" width="180" height="140"/></g>
+<rect x="40" y="80" width="80" height="70" fill="currentColor"/><rect x="290" y="80" width="80" height="70" fill="currentColor"/>
+<rect x="480" y="80" width="40" height="70" style="fill:var(--accent)"/><rect x="560" y="80" width="40" height="70" style="fill:var(--accent)"/>
+<g font-family="system-ui" font-size="18" fill="currentColor" text-anchor="middle"><text x="500" y="215">left behind</text><text x="590" y="238">newly covered</text></g>
+</svg>
+<figcaption>Figure 1. The square moved by half its width. The overlap did not change, so it is missing from the mask.</figcaption>
+</figure>
+<p>This hollow result is typical: for a uniformly colored object, frame differencing detects mainly the leading and trailing edges (<a href="https://www.vision.rwth-aachen.de/media/course/WS/2018/computer-vision-2/cv2_18-part02-background-modeling.pdf">RWTH Aachen slides</a>). A textured object, such as a plaid shirt, shows more of its inside, because shifting a pattern changes many pixel values.</p>
+<h3>Speed changes the picture</h3>
+<p>Now let the block jump so far that its old and new positions do not overlap. The mask lights up in <em>two</em> full blobs: where it was and where it is. If it creeps along, you get two slivers. So the result depends on object speed and frame rate (<a href="https://www.dsc.ufcg.edu.br/~hmg/disciplinas/graduacao/vc-2011.2/lecture24.pdf">Penn State lecture slides, mirrored copy</a>). And if the object stops, consecutive frames match and it vanishes from the mask.</p>
+<p>The good side of the same behavior: the method forgets everything older than one frame. If someone switches on a lamp, you get one burst of false motion, and the next pair of frames agrees again. It is cheap, needs no setup, and adapts almost instantly.</p>
+<div class="box misconception"><span class="label">A common mix-up</span>
+<p>“A black mask means nothing is there.” It is tempting because the mask is called a motion detector, so empty seems to mean clear. But a person standing still in a doorway produces a black mask. For a robot, that is a collision waiting to happen. Frame differencing reports <em>change</em>, not <em>presence</em>.</p></div>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>A plain white box rides a dark conveyor belt, then the belt halts. What does frame differencing show after the halt?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="That would need a memory of the empty belt. This method only remembers the last frame.">The whole box, solid</button></li>
+<li><button type="button" data-correct="false" data-why="Edges appear only while they are moving. A still edge has the same value in both frames.">The box's two edges</button></li>
+<li><button type="button" data-correct="true" data-why="Both frames are identical apart from noise, so every difference falls below the threshold.">Nothing but black pixels</button></li>
+</ul><p class="feedback" aria-live="polite"></p></div>
+</section>
+
+<section>
+<h2>3. Background subtraction <span class="section-time">5 min</span></h2>
+<h3>A tiny example first</h3>
+<p>Same row of pixels, but before the block arrived you saved a picture of the empty floor.</p>
+<pre><code>position:     0    1    2    3    4    5    6    7
+background:  50   50   50   50   50   50   50   50
+current:     50   50  200  200  200   50   50   50
+|difference|: 0    0  150  150  150    0    0    0
+mask:         0    0  255  255  255    0    0    0</code></pre>
+<p>The whole block is marked, once, at its current position. It stays marked if it stops.</p>
+<h3>The general idea</h3>
+<p><dfn>Background subtraction</dfn> compares the current frame with a <dfn>background model</dfn>, which is the program's stored estimate of the static scene (<a href="https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html">OpenCV tutorial</a>):</p>
+<pre><code>mask(x, y) = 255 if |I_t(x, y) − B(x, y)| &gt; T, else 0</code></pre>
+<p>The formula looks nearly the same as before. The one change, B in place of I<sub>t−1</sub>, is the whole difference between the methods. Because B does not contain the object, the object's inside differs from it just as much as its edges do.</p>
+<p>There are two jobs: <dfn>initialization</dfn> (build B at the start) and <dfn>update</dfn> (keep B current) (<a href="https://vovkos.github.io/doxyrest-showcase/opencv/sphinxdoc/page_tutorial_background_subtraction.html">OpenCV tutorial mirror</a>).</p>
+<h3>Building the background</h3>
+<p>The simplest choice is one photo of the empty scene. That is not always possible: a busy corridor is never empty. Another choice is to take the last N frames and compute, at each pixel separately, their mean or median (<a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia</a>).</p>
+<p>The median is worth understanding. Suppose one pixel reads 50, 51, 200, 49, 50 over five frames, where 200 was someone passing. Sorted, that is 49, 50, 50, 51, 200, so the median is 50. The mean is 400 / 5 = 80, dragged toward the passer-by. The median ignores a brief visitor, as long as the floor is visible in more than half of the frames.</p>
+<figure>
+<svg viewBox="0 0 640 230" role="img" aria-labelledby="f2">
+<title id="f2">Pipeline: current frame and background model are differenced, then thresholded into a mask</title>
+<g fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="20" width="200" height="55" rx="8"/><rect x="10" y="150" width="200" height="55" rx="8" style="stroke:var(--accent)"/><rect x="260" y="85" width="160" height="55" rx="8"/><rect x="470" y="85" width="160" height="55" rx="8"/><path d="M210 48 L260 100 M210 178 L260 125 M420 112 L470 112"/></g>
+<g font-family="system-ui" font-size="19" fill="currentColor" text-anchor="middle"><text x="110" y="54">current frame</text><text x="110" y="184">background B</text><text x="340" y="119">| I − B |</text><text x="550" y="119">&gt; T → mask</text></g>
+</svg>
+<figcaption>Figure 2. Replace the lower box with “previous frame” and you have frame differencing.</figcaption>
+</figure>
+<div class="check"><span class="label">Explain it</span>
+<p>In one sentence: why does background subtraction fill in a uniform object when frame differencing leaves it hollow?</p>
+<details><summary>Compare your sentence</summary><p>It compares each object pixel with what is behind the object, not with another part of the same object, so every covered pixel differs.</p></details></div>
+</section>
+
+<section>
+<h2>4. Keeping the background up to date <span class="section-time">6 min</span></h2>
+<h3>The problem</h3>
+<p>You photograph an empty room at 9 a.m. By noon the sunlight is brighter, and someone has moved a chair. Compared with the old photo, large areas now count as foreground, forever. A fixed background goes stale.</p>
+<h3>The running average</h3>
+<p>The fix is to let the model drift toward what the camera currently sees. A <dfn>running average</dfn> blends a little of each new frame into B:</p>
+<pre><code>B_new = α · I_t + (1 − α) · B_old</code></pre>
+<p>The <dfn>learning rate</dfn> α is a number from 0 to 1 that sets how fast the model adapts. Wikipedia describes this blend, calling the rate ρ, as part of a <a href="https://en.wikipedia.org/wiki/Foreground_detection">running Gaussian average</a>.</p>
+<p>Worked numbers: B is 50, the new pixel is 150, α is 0.1. Then B becomes 0.1 × 150 + 0.9 × 50 = 60. The model took one tenth of a step toward the new value.</p>
+<h3>What happens to a parked object</h3>
+<p>Let that 150 object stay put, with T = 30. In each frame we first compare, then update.</p>
+<table>
+<tr><th>Frame since arrival</th><th>B before update</th><th>Difference</th><th>Marked?</th></tr>
+<tr><td>1</td><td>50</td><td>100</td><td>yes</td></tr>
+<tr><td>2</td><td>60</td><td>90</td><td>yes</td></tr>
+<tr><td>3</td><td>69</td><td>81</td><td>yes</td></tr>
+<tr><td>12</td><td>about 118.6</td><td>about 31.4</td><td>yes</td></tr>
+<tr><td>13</td><td>about 121.8</td><td>about 28.2</td><td>no</td></tr>
+</table>
+<p>The object has been absorbed into the background. At 30 frames per second, that takes under half a second. A smaller α would keep it visible longer.</p>
+<figure>
+<svg viewBox="0 0 640 260" role="img" aria-labelledby="f3">
+<title id="f3">The background value climbs toward the parked object's value until the gap drops below the threshold</title>
+<path d="M60 20 V220 H620" fill="none" stroke="currentColor"/>
+<path d="M60 50 H620" stroke="currentColor" stroke-dasharray="6 5" fill="none"/>
+<path d="M60 98 H620" style="stroke:var(--warn)" stroke-dasharray="3 4" fill="none"/>
+<polyline points="60,210 100,194 140,180 180,167 220,155 260,144 300,135 340,126 380,119 420,112 460,106 500,100 540,95 580,91 620,87" fill="none" style="stroke:var(--accent)" stroke-width="3"/>
+<g font-family="system-ui" font-size="18" fill="currentColor"><text x="70" y="42">object = 150</text><text x="70" y="92">150 − T = 120</text><text x="380" y="170">background B</text><text x="300" y="248">time →</text></g>
+</svg>
+<figcaption>Figure 3. Once B rises above the lower dashed line, the object is no longer marked.</figcaption>
+</figure>
+<h3>The two methods are relatives</h3>
+<p>Try the extremes. With α = 0, B never changes: plain background subtraction with a fixed picture. With α = 1, B becomes the latest frame, so the next comparison is against the previous frame: frame differencing. Values between trade quick adaptation against long memory.</p>
+<h3>Ghosts</h3>
+<p>A <dfn>ghost</dfn> is a patch marked as foreground where no object is. Suppose the parked object sat long enough that B is nearly 150 there, then drives away. The camera sees the floor, 50, but the model expects 150. The difference is 100, so the empty spot lights up until the model relearns the floor. A slower α makes ghosts last longer.</p>
+<p>One remedy is a selective update: do not blend pixels currently classed as foreground into B, so objects do not fade in (<a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia</a>). The price is that a real, permanent change, like the moved chair, may then stay marked indefinitely.</p>
+<div class="check" data-check><span class="label">Check yourself</span>
+<p>A robot must keep noticing a box that pauses briefly, yet slowly accept changing daylight. Which learning rate suits it?</p>
+<ul class="choices">
+<li><button type="button" data-correct="true" data-why="The model drifts slowly enough to keep a short pause visible, but still follows gradual light changes.">A small positive value</button></li>
+<li><button type="button" data-correct="false" data-why="At zero the model never adapts, so changing daylight eventually shows up as foreground.">Exactly zero, never changing</button></li>
+<li><button type="button" data-correct="false" data-why="This is frame differencing: a paused box disappears at once.">Exactly one, always replacing</button></li>
+</ul><p class="feedback" aria-live="polite"></p></div>
+</section>
+
+<section>
+<h2>5. When one number per pixel is not enough <span class="section-time">3 min</span></h2>
+<p>Watch a pixel at the edge of a waving leaf. Sometimes it shows leaf, sometimes sky. Both are background, but a single stored value can only describe one of them, so the other keeps getting flagged.</p>
+<p>A <dfn>mixture of Gaussians</dfn> model stores several typical values for each pixel, each with a spread (how much it normally varies) and a weight (how often it shows up). A new value that fits a well-established one is treated as background (<a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia</a>). In effect, each pixel gets its own tolerance: wide for a flickering spot, narrow for a steady wall.</p>
+<p>OpenCV provides this as <code>createBackgroundSubtractorMOG2()</code>. You call <code>apply(frame)</code> on each frame; it returns the mask and updates its model. With shadow detection on, which is the default, shadows are marked gray so you can tell them from white foreground (<a href="https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html">OpenCV tutorial</a>). The optional <code>learningRate</code> plays the role of α: 0 freezes the model, 1 rebuilds it from the last frame, and a negative value, the default, lets OpenCV choose (<a href="https://docs.opencv.org/5.0/main_modules/classcv_1_1BackgroundSubtractorMOG2.html">class reference</a>).</p>
+<p>It is still comparing pixel values with expectations. It will not understand your scene, and a foreground object whose color matches the floor can still slip through.</p>
+</section>
+
+<section>
+<h2>6. Worked example and practice <span class="section-time">5 min</span></h2>
+<h3>The code</h3>
+<p>Here are both methods on a video file. Replace <code>hall.mp4</code> with your own clip from a still camera.</p>
+<pre><code>import cv2
+import numpy as np
+
+cap = cv2.VideoCapture("hall.mp4")
+ok, frame = cap.read()
+if not ok:
+    raise SystemExit("could not read video")
+prev = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+bg = prev.astype(np.float32)
+T, alpha = 30, 0.05
+
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+
+    # 1. frame differencing
+    d1 = cv2.absdiff(gray, prev)
+    mask_fd = np.where(d1 &gt; T, 255, 0).astype(np.uint8)
+
+    # 2. background subtraction: compare, then update
+    d2 = np.abs(gray.astype(np.float32) - bg)
+    mask_bg = np.where(d2 &gt; T, 255, 0).astype(np.uint8)
+    bg = alpha * gray + (1 - alpha) * bg
+
+    prev = gray
+    cv2.imshow("frame diff", mask_fd)
+    cv2.imshow("background", mask_bg)
+    if cv2.waitKey(30) == 27:   # Esc quits
+        break</code></pre>
+<p>One trap with arrays: image values are usually <code>uint8</code>, which cannot hold negatives, so plain <code>50 - 200</code> between two such arrays wraps around to a wrong number. Use <code>cv2.absdiff</code>, or convert to a wider type first, as above. The background is stored as floats so that small updates are not rounded away.</p>
+<p>This code starts the background from the first frame. If someone is in that frame, expect a ghost where they stood.</p>
+<h3>Worked trace</h3>
+<div class="box"><span class="label">Worked example</span>
+<p>One pixel has B = 80. A cart arrives and the pixel reads 160, then 160, then 80 as the cart leaves. Use α = 0.5 and T = 30. The previous frame value was 80.</p>
+<ol>
+<li>Reading 160. Frame difference: |160 − 80| = 80, marked. Background: |160 − 80| = 80, marked. Update B to 0.5 × 160 + 0.5 × 80 = 120.</li>
+<li>Reading 160. Frame difference: 0, not marked. Background: |160 − 120| = 40, marked. Update B to 140.</li>
+<li>Reading 80. Frame difference: 80, marked. Background: |80 − 140| = 60, marked. This second mark is a ghost, since the cart has gone. Update B to 110.</li>
+</ol></div>
+<div class="check"><span class="label">Your turn</span>
+<p>B = 100 and the previous reading was 100. A bag is set down and the pixel reads 180 for four frames. Use α = 0.5 and T = 15. For each frame, decide what each method marks. The first step: both differences are 80, so both mark it, and B becomes 140.</p>
+<details><summary>Show a solution</summary><p>Frame 2: frame difference 0, not marked; background difference 40, marked; B becomes 160. Frame 3: frame difference 0; background difference 20, marked; B becomes 170. Frame 4: frame difference 0; background difference 10, not marked. The bag has been absorbed.</p></details></div>
+<div class="check"><span class="label">Apply it</span>
+<p>You mount the camera on a driving robot, and both masks turn mostly noisy white around every textured object. Why? What assumption broke?</p>
+<details><summary>Check your reasoning</summary><p>Both methods assume the same array position looks at the same spot in the world. When the camera moves, static things shift across pixels and register as change. You would need to stop to look, or first compensate for the camera's motion.</p></details></div>
+</section>
+
+<section>
+<h2>Summary <span class="section-time">1 min</span></h2>
+<table>
+<tr><th></th><th>Frame differencing</th><th>Background subtraction</th></tr>
+<tr><td>Compares with</td><td>previous frame</td><td>background model</td></tr>
+<tr><td>Uniform moving object</td><td>mostly edges</td><td>filled region</td></tr>
+<tr><td>Stopped object</td><td>vanishes at once</td><td>stays until absorbed</td></tr>
+<tr><td>Lighting change</td><td>recovers almost at once</td><td>depends on update rate</td></tr>
+<tr><td>Needs</td><td>one stored frame</td><td>a model to build and update</td></tr>
+</table>
+<p><strong>Say it in your own words:</strong> explain to a classmate how each method decides a pixel is moving, and give one situation where each would fail.</p>
+</section>
+
+<section>
+<h2>Go further</h2>
+<p><strong>Read next:</strong> <a href="https://www.dsc.ufcg.edu.br/~hmg/disciplinas/graduacao/vc-2011.2/lecture24.pdf">Penn State lecture on motion detection (mirrored copy)</a>, a university lecture that sets these methods side by side.</p>
+<ul>
+<li><a href="https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html">OpenCV: How to use background subtraction methods</a>: runnable official sample.</li>
+<li><a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia: Foreground detection</a>: the formulas for median, mean and Gaussian models.</li>
+<li><a href="https://www.vision.rwth-aachen.de/media/course/WS/2018/computer-vision-2/cv2_18-part02-background-modeling.pdf">RWTH Aachen: background modeling slides</a>: a deeper course treatment.</li>
+</ul>
+<p><strong>Test it with others:</strong> the <a href="https://forum.opencv.org/tag/backgroundsubtractor">OpenCV forum</a>. Share a short clip and your mask, and ask what is causing the false positives.</p>
+</section>
+<footer><p>Anything unclear? Ask me in the chat. A short quiz on this lesson (quiz 0002) is ready when you are. See also the <a href="../cheatsheets/motion-detection.html">motion detection cheat sheet</a>.</p></footer>
+</main>
+<script>
+document.querySelectorAll("[data-check]").forEach(function(box){var bs=box.querySelectorAll("button"),out=box.querySelector(".feedback");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.remove("right","wrong")});var r=b.dataset.correct==="true";b.classList.add(r?"right":"wrong");out.textContent=(r?"Yes. ":"Not quite. ")+b.dataset.why;});});});
+</script>
+</body>
+</html>

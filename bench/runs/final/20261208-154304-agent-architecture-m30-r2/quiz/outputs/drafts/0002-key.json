@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "b", "rationale": "In a workflow the code owns the control flow; in an agent the model does. Having a tool, the number of tools and calling a model do not settle it."},
+    {"id": "q2", "answer": "d", "rationale": "Booking has the same known steps every time, so code can fix them. In the other tasks the next step depends on what turns up."},
+    {"id": "q3", "answer": 12, "tolerance": 0.01, "rationale": "The fixed design saves 5 - 2 = 3 calls per request: 3 x 0.4 cents x 1,000 = 1,200 cents = 12 dollars. An answer of 1200 is in cents."},
+    {"id": "q4", "answer": "a", "rationale": "1 is true because code enforces the order, and 2 is true because model choices can vary. 3 is false since fixed steps can call a model; 4 is false since there is nothing to adapt to when the steps never change."},
+    {"id": "q5", "answer": "c", "rationale": "Routing gives the common, predictable case the cheap fixed path and keeps the flexible loop for cases whose steps cannot be known ahead."},
+    {"id": "q6", "answer": "workflow", "accepted": ["a workflow", "fixed workflow", "a fixed workflow", "workflow."], "rationale": "The code decides every branch, so it is a workflow even though paths differ. Answering agent confuses branching with the model owning the control flow."}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": 4, "tolerance": 0, "rationale": "2 pixels are uncovered and 2 newly covered; the 3 overlapping pixels do not change. An answer of 7 or 5 suggests M2."},
+    {"id": "q2", "answer": "c", "rationale": "Consecutive frames match, but the car still differs from the empty-road model.", "distractors": {"a": "M2"}},
+    {"id": "q3", "answer": 70, "tolerance": 0.01, "rationale": "0.25 * 100 + 0.75 * 60 = 70. An answer of 90 swaps the weights."},
+    {"id": "q4", "answer": "ghost", "accepted": ["a ghost", "ghosting", "a ghost object"], "rationale": "The model expects the person, so the revealed scene differs from it."},
+    {"id": "q5", "answer": "c", "rationale": "With alpha = 1 the model becomes the latest frame, so the next comparison is with the previous frame."}
+  ]
+}

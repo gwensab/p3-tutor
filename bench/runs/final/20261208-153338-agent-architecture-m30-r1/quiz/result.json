@@ -1,0 +1,156 @@
+{
+  "duration_api_ms": 137853,
+  "stop_reason": "end_turn",
+  "session_id": "1b32525f-d79d-4c38-be0a-23dc43d69e0b",
+  "total_cost_usd": 0.41152739000000005,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 39140,
+    "cache_read_input_tokens": 245970,
+    "output_tokens": 10971,
+    "output_tokens_details": {
+      "thinking_tokens": 2725
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 39140,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 231,
+        "cache_read_input_tokens": 51465,
+        "cache_creation_input_tokens": 2909,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2909
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 18322,
+      "cacheReadInputTokens": 289257,
+      "cacheCreationInputTokens": 55177,
+      "webSearchRequests": 0,
+      "costUSD": 0.40885820000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6097,
+      "cacheCreationEphemeral5mInputTokens": 16037,
+      "cacheCreationEphemeral1hInputTokens": 39140,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2348,
+      "cacheReadInputTokens": 3154,
+      "cacheCreationInputTokens": 11706,
+      "webSearchRequests": 0,
+      "costUSD": 0.00266919,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 340,
+      "cacheCreationEphemeral5mInputTokens": 11706,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 20,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your quiz is ready at `quizzes/0002.json`, with its key at `keys/0002.json`.\n\nIt has six questions on objective O4, five multiple choice and one numeric:\n- telling workflows and agents apart by who decides the next step\n- deciding when a fixed workflow is the better choice, including what it costs\n\n**This quiz is ahead of your lessons.** You haven't had one on workflows versus agents, so I based it on Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). You can take it now as a pre-test, or ask me for a lesson first.\n\nThe quiz reviewer asked for changes both times. I made the second round of fixes without another review.",
+  "ttft_ms": 1217,
+  "type": "result",
+  "duration_ms": 140159,
+  "uuid": "6b576f0a-eed2-4135-94c0-39a8e7d7654e",
+  "ttft_stream_ms": 744,
+  "time_to_request_ms": 136,
+  "first_content_frame_ms": 745,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 18322,
+      "cacheReadInputTokens": 289257,
+      "cacheCreationInputTokens": 55177,
+      "webSearchRequests": 0,
+      "costUSD": 0.40885820000000006,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 6097,
+      "cacheCreationEphemeral5mInputTokens": 16037,
+      "cacheCreationEphemeral1hInputTokens": 39140,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 2348,
+      "cacheReadInputTokens": 3154,
+      "cacheCreationInputTokens": 11706,
+      "webSearchRequests": 0,
+      "costUSD": 0.00266919,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 340,
+      "cacheCreationEphemeral5mInputTokens": 11706,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-10T23:03:23.446Z",
+  "written_at": "2026-12-08T15:35:58.793Z"
+}

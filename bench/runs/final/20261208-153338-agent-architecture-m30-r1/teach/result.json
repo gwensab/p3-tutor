@@ -1,0 +1,158 @@
+{
+  "duration_api_ms": 596532,
+  "stop_reason": "end_turn",
+  "session_id": "179a33d6-5a4e-4bc1-8aae-86e95975cdfd",
+  "total_cost_usd": 2.1973764300000003,
+  "usage": {
+    "input_tokens": 36,
+    "cache_creation_input_tokens": 149089,
+    "cache_read_input_tokens": 1259200,
+    "output_tokens": 44021,
+    "output_tokens_details": {
+      "thinking_tokens": 2584
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 149089,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 456,
+        "cache_read_input_tokens": 142431,
+        "cache_creation_input_tokens": 21892,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 21892
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 66,
+      "outputTokens": 82654,
+      "cacheReadInputTokens": 1507637,
+      "cacheCreationInputTokens": 370724,
+      "webSearchRequests": 0,
+      "costUSD": 2.1278792,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11850,
+      "cacheCreationEphemeral5mInputTokens": 221635,
+      "cacheCreationEphemeral1hInputTokens": 149089,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 97367,
+      "outputTokens": 21709,
+      "cacheReadInputTokens": 11753,
+      "cacheCreationInputTokens": 70308,
+      "webSearchRequests": 4,
+      "costUSD": 0.06949723,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12421,
+      "cacheCreationEphemeral5mInputTokens": 70308,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 6,
+    "requested": {
+      "background": 0,
+      "foreground": 6,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 6,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 2,
+      "lesson-planner": 1,
+      "lesson-writer": 1,
+      "lesson-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 69,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote your 30-minute lesson: `lessons/0001-context-and-memory.html`.\n\nIt follows one makerspace question and covers:\n- what fits in the context window\n- why the model forgets unless your program resends things\n- what context costs, and why more isn't always better\n- notes for remembering a student between visits\n- searching the manuals instead of sending all of them\n\nThere's also a one-page cheat sheet at `cheatsheets/context-and-memory.html`.\n\n- **Costs:** the token counts and prices in the examples are for illustration. Redo the sums with your model's real rates before your design review, including prompt caching (a discount on repeated input).\n- **Review:** the draft was reviewed twice. I fixed the second round's findings but didn't have those fixes reviewed again, and I haven't opened the page in a browser to check the figures.\n\nYou can ask me about any part of it, or ask for a quiz. Your two attempts at quiz 0001 are still ungraded; do you want me to grade them? The lesson touches on some of the same ideas, so read that feedback as a check on what you knew before this lesson.",
+  "ttft_ms": 872,
+  "type": "result",
+  "duration_ms": 555180,
+  "uuid": "af757712-11f8-481f-8ffb-2e041b24d27f",
+  "ttft_stream_ms": 701,
+  "time_to_request_ms": 119,
+  "first_content_frame_ms": 701,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 66,
+      "outputTokens": 82654,
+      "cacheReadInputTokens": 1507637,
+      "cacheCreationInputTokens": 370724,
+      "webSearchRequests": 0,
+      "costUSD": 2.1278792,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 11850,
+      "cacheCreationEphemeral5mInputTokens": 221635,
+      "cacheCreationEphemeral1hInputTokens": 149089,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 97367,
+      "outputTokens": 21709,
+      "cacheReadInputTokens": 11753,
+      "cacheCreationInputTokens": 70308,
+      "webSearchRequests": 4,
+      "costUSD": 0.06949723,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 12421,
+      "cacheCreationEphemeral5mInputTokens": 70308,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-10T23:03:23.446Z",
+  "written_at": "2026-12-08T15:42:53.882Z"
+}

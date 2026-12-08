@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "b", "rationale": "An agent is a system where the model owns the control flow. A required tool use, code branches and an extra model call all leave the script deciding what happens next."},
+    {"id": "q2", "answer": "d", "rationale": "The reminder job has known steps and one known branch (trained or not). In the other jobs, what to do next depends on what turns up."},
+    {"id": "q3", "answer": 8, "tolerance": 0.01, "rationale": "X makes 2 model calls and Y makes 4 (three tool requests plus the reply): 2 x 0.4 cents x 1,000 = 800 cents = 8 dollars. An answer of 800 is in cents; 4 counts Y as only 3 calls."},
+    {"id": "q4", "answer": "a", "rationale": "1 is true because code enforces the order, and 2 is true because model choices can vary. 3 is false since fixed steps can include model calls; 4 is false since there is nothing to adapt to when the steps never change."},
+    {"id": "q5", "answer": "c", "rationale": "Routing in code keeps common questions cheap and gives troubleshooting the flexibility it needs. A two-call cap cuts troubleshooting short, asking the model whether to loop adds model work to every question, and a fixed set of checks cannot follow what is found."},
+    {"id": "q6", "answer": "agent", "accepted": ["an agent", "agent.", "an agent."], "rationale": "The model chooses the next step, so it owns the control flow; code running the tools and capping the loop does not change that. Answering workflow confuses carrying out a step with deciding it."}
+  ]
+}

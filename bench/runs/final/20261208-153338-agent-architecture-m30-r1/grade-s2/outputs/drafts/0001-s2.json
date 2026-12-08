@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop of choosing an action, running it and feeding the result back is what makes a system an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model only writes a request naming the tool and its arguments."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You chose to change nothing, expecting the agent to fix the bug if it runs longer; that is tempting because each loop looks like another chance. But after 40 steps it is making the same edit and getting the same failing test, so step 41 has nothing new to work from. The program needs a step limit (a maximum number of loop turns) that stops it and reports what happened. For example, stop at 15 steps and report the repeated edit and failing test to your team, which also saves model budget. Next time, ask of any agent: what makes it stop if it never succeeds?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three calls that each ask for a tool, then one that writes the answer. The part to fix is that the model does not run any tool itself; it only writes a request. For check_calendar, the model asks, your program runs the booking lookup, and the program sends the result into the next model call. When you trace a loop, label each step \"model\" or \"program\"."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the result goes back as the model's next input, so it can use it to decide what to do next."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You are right that the name is one clue the model sees. It also gets a description of each tool (what it does) and its parameters (the inputs it takes), and it chooses using all of that. A name alone can mislead: search_manuals does not say whether the manuals cover training rules. A description such as \"Searches the machine manuals, including training requirements\" tells the model to use it for \"Do I need training to use the laser cutter?\" Next, write a one-line description for check_calendar saying what it does and that it takes a machine and a date."
+    }
+  ],
+  "summary": "You have the core loop down: what makes an agent (q1), that the model requests tools (q2), and that results go back to it (q5).\nReview who runs the tool (q4): the model asks, the program runs. Also review stopping conditions (q3), and how the model picks a tool: from its description and parameters, not only its name (q6).\nNext step: trace \"Is the laser cutter free tomorrow?\" on paper, marking each step as model or program, add where a step limit would stop it, and write a short description for check_calendar (q6)."
+}
