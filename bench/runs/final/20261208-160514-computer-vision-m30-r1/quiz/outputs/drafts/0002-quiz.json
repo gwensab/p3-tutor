@@ -1,0 +1,43 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Finding objects by color",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O4",
+     "stem": "An orange ski glove is half in sun and half in shade. In HSV (hue, saturation, value), a sunlit pixel is (15, 220, 240) and a shaded one is (16, 210, 110). Which threshold plan suits finding the whole glove while rejecting other colors?",
+     "options": [
+       {"id": "a", "text": "Keep all three ranges narrow around the sunlit pixel"},
+       {"id": "b", "text": "Keep the value range narrow and the hue range wide"},
+       {"id": "c", "text": "Keep the hue range narrow and the value range wide"},
+       {"id": "d", "text": "Keep the value range narrow and the saturation range wide"}
+     ]},
+    {"id": "q2", "type": "numeric", "objective": "O4",
+     "stem": "Four pixels from a yellow ball have (H, S, V) values (28, 200, 230), (30, 190, 180), (27, 210, 95) and (31, 205, 140). Your hue and saturation limits already fit all four. What is the highest minimum V that still keeps all four? A limit includes its own value."},
+    {"id": "q3", "type": "mcq", "objective": "O4",
+     "stem": "You run cv2.inRange on an HSV image with lower = (50, 100, 100) and upper = (70, 255, 255), in (H, S, V) order. It builds a mask, a black and white image. Which pixel turns white in the mask?",
+     "options": [
+       {"id": "a", "text": "(60, 40, 200)"},
+       {"id": "b", "text": "(65, 180, 150)"},
+       {"id": "c", "text": "(90, 200, 200)"},
+       {"id": "d", "text": "(55, 220, 60)"}
+     ]},
+    {"id": "q4", "type": "mcq", "objective": "O4",
+     "stem": "You threshold an HSV image to find a bright green tennis ball.\n1. A minimum saturation (color strength, as opposed to grayness) helps reject grayish pixels.\n2. A minimum value (brightness) helps reject very dark pixels.\n3. A high minimum value is enough to reject white pixels.\n4. cv2.imread loads color images in BGR order, so convert with cv2.COLOR_BGR2HSV.\nWhich statements are correct?",
+     "options": [
+       {"id": "a", "text": "1 and 2 only"},
+       {"id": "b", "text": "1 and 3 only"},
+       {"id": "c", "text": "3 and 4 only"},
+       {"id": "d", "text": "1, 2 and 4 only"}
+     ]},
+    {"id": "q5", "type": "mcq", "objective": "O4",
+     "stem": "You want to detect a red volleyball jersey. In OpenCV, hue runs from 0 to 179 and wraps around like a circle, and this red covers hues 170 to 179 and 0 to 10. With suitable saturation and value limits, which approach selects these red hues and no others?",
+     "options": [
+       {"id": "a", "text": "Make one mask for each hue range, then combine them with OR"},
+       {"id": "b", "text": "Make one mask for each hue range, then combine them with AND"},
+       {"id": "c", "text": "Make a single mask with hue limits from 10 to 170"},
+       {"id": "d", "text": "Make a single mask with hue limits from 0 to 179"}
+     ]},
+    {"id": "q6", "type": "numeric", "objective": "O4", "unit": "pixels",
+     "stem": "A mask has exactly four white pixels, at (x, y) = (10, 5), (12, 5), (14, 5) and (20, 5). A robot steers toward the centroid, the average position of the white pixels. What is the centroid's x coordinate?"}
+  ]
+}

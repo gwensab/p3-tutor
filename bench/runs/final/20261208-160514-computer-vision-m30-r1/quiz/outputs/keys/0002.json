@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c", "rationale": "In HSV, brightness is held mainly in V while hue stays about the same, so hue can be tight and V wide. In BGR the channel values themselves change with the light."},
+    {"id": "q2", "answer": "a", "rationale": "An upper limit of 75 excludes hue 90 and keeps 60. The other changes leave 90 inside the range."},
+    {"id": "q3", "answer": "b", "rationale": "A pixel is white only if all three channels are within bounds. a fails saturation, c fails hue and d fails value."},
+    {"id": "q4", "answer": "d", "rationale": "1 is true (gray has low saturation), 2 is true (dark pixels have low value), and 4 is true (imread gives BGR). 3 is false: white has a high value, so it passes a high value minimum."},
+    {"id": "q5", "answer": "a", "rationale": "A pixel is red if its hue is in either range, so OR the two masks. AND is empty, 10 to 170 selects mostly non-red hues, and 0 to 179 accepts every hue."},
+    {"id": "q6", "answer": 30, "tolerance": 0.5, "rationale": "(90 x 20 + 10 x 120) / 100 = 30: a small false patch pulls the average well away from the ball at 20. An answer of 70 averages the two groups without weighting by pixel count."}
+  ]
+}

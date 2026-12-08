@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a kernel sets the weights, and each output pixel is the weighted sum of that neighborhood."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: with every weight 1/9, the box blur averages the patch, so 45 / 9 = 5."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You answered 100, but keeping that size would need the kernel centered on every pixel, including those on the border. Without padding (extra pixels added around the border), the 5x5 kernel must fit entirely inside the image, so the answer is 96.\n\nAcross one row:\n- First position: columns 1 to 5.\n- Last position: columns 96 to 100.\n- Count of starting columns: 100 - 5 + 1 = 96.\n\nNext time, check where the last kernel position starts."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked the kernel with all weights 1/9, which is a box blur: it averages neighbors and smooths an edge instead of picking it out. The answer is b, with rows [-1 0 1], [-2 0 2], [-1 0 1], because it subtracts the left column from the right.\n\nTake a patch where every row is [0 0 90], a vertical edge:\n- Kernel b gives 90 + 180 + 90 = 360.\n- The blur gives 30.\n- On a flat patch of 90s, b gives 0 but the blur still gives 90.\n\nNext time, for a vertical edge, pick the kernel that subtracts one side (left) from the other (right)."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: smoothing reduces noise, whose sharp pixel-to-pixel jumps would otherwise be detected as false edges."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're right that the gradient is zero and there's no edge. The reason is off: a gradient measures how fast brightness changes from pixel to pixel, not how bright a pixel is. In a flat region where every pixel is 200, the image is bright, but neighbors differ by 200 - 200 = 0, so the gradient is zero. Next time you see \"gradient\", ask \"what is the difference between neighbors?\""
+    }
+  ],
+  "summary": "You have the weighted sum in convolution, the box blur calculation, and why we smooth before finding edges.\nReview output size without padding (q3) and what edge kernels and gradients measure: change in brightness (q4, q6).\nNext step: on a 3x3 patch where every row is [0 0 90], apply both the box blur and kernel b by hand, then repeat on a patch of all 90s and compare."
+}

@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O3">
+  <title>Spotting motion: frame differencing and background subtraction</title>
+  <style>
+    :root {
+      --bg: #fbfbff;
+      --text: #1b1d2a;
+      --muted: #5c607a;
+      --rule: #dcdef0;
+      --accent: #2450b5;
+      --accent-soft: #e8eefc;
+      --warn: #6b2fa0;
+      --warn-soft: #f2e9fb;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #eff0f9;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14151f;
+        --text: #e4e6f5;
+        --muted: #9da1bd;
+        --rule: #2f3247;
+        --accent: #8fb2ff;
+        --accent-soft: #1d2540;
+        --warn: #c9a2f5;
+        --warn-soft: #281f3a;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #1f2130;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .definition { border: 2px solid var(--accent); background: var(--accent-soft); }
+    .definition .label { color: var(--accent); }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 0001 &middot; 30 minutes</div>
+    <h1>Spotting motion: frame differencing and background subtraction</h1>
+    <p class="lead">By the end of this lesson you can explain how a program finds what moved in a video, and predict when it will get it wrong.</p>
+    <div class="meta">
+      <span>Objective O3: explain how frame differencing and background subtraction detect motion</span>
+      <span>About 30 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You want to write code that spots moving objects, and a robot needs that before it can follow or avoid anything. You already work with images as arrays, so today is mostly subtraction plus good choices.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#s1">Spot the ball</a></li>
+      <li><a href="#s2">Frame differencing</a></li>
+      <li><a href="#s3">In code, and the uint8 trap</a></li>
+      <li><a href="#s4">Where frame differencing breaks</a></li>
+      <li><a href="#s5">A median background</a></li>
+      <li><a href="#s6">Cleaning the mask into boxes</a></li>
+      <li><a href="#s7">A background that updates</a></li>
+      <li><a href="#s8">Pixels that are always jittery</a></li>
+      <li><a href="#s9">More than one normal</a></li>
+      <li><a href="#s10">Choosing, and when all of these fail</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">1 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>In edge detection, a gradient measures a change in intensity. A change across what?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Across position: it compares neighboring pixels within one image. Today you compare across time: the same pixel in two images.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>Spot the ball <span class="section-time">2 min</span></h2>
+    <p>A camera on a tripod watches a volleyball cross a gym floor. Shrink the picture to one row of 10 grayscale pixels, numbered 0 to 9. The floor reads 50, and the ball reads 200 and is 3 pixels wide.</p>
+    <p>Here is the row at two moments:</p>
+<pre><code>index:     0   1   2   3   4   5   6   7   8   9
+earlier:  50  50 200 200 200  50  50  50  50  50
+later:    50  50  50 200 200 200  50  50  50  50</code></pre>
+    <p>Which pixels changed? Only pixel 2 (ball to floor) and pixel 5 (floor to ball). You found motion by comparing numbers, without knowing what a volleyball is.</p>
+    <p>Each row stands for one <strong>frame</strong> of the video.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Frame:</strong> one still image from a video.</p>
+    </div>
+    <p>This works because the camera is still. A floor pixel keeps looking at the same patch of floor, so a change in its value suggests something happened there (<a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia: Foreground detection</a>).</p>
+    <p>The output we want is a <strong>foreground mask</strong> the same size as the frame: white where something is judged to be moving, black elsewhere.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Foreground mask:</strong> a black-and-white image marking which pixels are judged to be moving or new.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>What does one white pixel in the mask claim?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The mask knows nothing about objects. It only records a per-pixel decision.">This pixel belongs to a volleyball</button></li>
+        <li><button type="button" data-correct="false" data-why="White in the mask is a decision, not a copy of the brightness in the frame.">This pixel is bright right now</button></li>
+        <li><button type="button" data-correct="true" data-why="It is a yes-or-no judgment about change at that one position.">This pixel changed enough to count</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>It changed enough to count. It says nothing about what the object is or how bright it is.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Frame differencing <span class="section-time">3 min</span></h2>
+    <p>Now the ball moves fast, from pixels 2-4 to pixels 6-8. Subtract the previous frame from the current one, pixel by pixel, and drop the sign:</p>
+<pre><code>index:      0   1   2   3   4   5   6   7   8   9
+previous:  50  50 200 200 200  50  50  50  50  50
+current:   50  50  50  50  50  50 200 200 200  50
+|diff|:     0   0 150 150 150   0 150 150 150   0
+mask:       0   0   1   1   1   0   1   1   1   0</code></pre>
+
+    <figure>
+      <svg viewBox="0 0 640 210" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Previous frame, current frame and mask for a ball that jumps from pixels 2-4 to pixels 6-8</title>
+        <g stroke="currentColor" stroke-width="1" style="fill: var(--code-bg)">
+          <path d="M170 20h440v40H170zM170 80h440v40H170zM170 140h440v40H170z"/>
+        </g>
+        <g style="fill: var(--accent)">
+          <rect x="258" y="20" width="132" height="40"/>
+          <rect x="434" y="80" width="132" height="40"/>
+        </g>
+        <g style="fill: var(--warn)">
+          <rect x="258" y="140" width="132" height="40"/>
+          <rect x="434" y="140" width="132" height="40"/>
+        </g>
+        <path stroke="currentColor" stroke-width="1" fill="none" d="M214 20v160M258 20v160M302 20v160M346 20v160M390 20v160M434 20v160M478 20v160M522 20v160M566 20v160"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="20" y="46">Previous</text>
+          <text x="20" y="106">Current</text>
+          <text x="20" y="166">Mask</text>
+          <g text-anchor="middle">
+            <text x="192" y="204">0</text><text x="236" y="204">1</text><text x="280" y="204">2</text><text x="324" y="204">3</text><text x="368" y="204">4</text>
+            <text x="412" y="204">5</text><text x="456" y="204">6</text><text x="500" y="204">7</text><text x="544" y="204">8</text><text x="588" y="204">9</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Blue is the ball; purple marks white (1) in the mask. A 3-pixel ball lights up 6 pixels.</figcaption>
+    </figure>
+
+    <p>Notice that both the old and the new position light up. The old spot changed because the ball left. The new spot changed because it arrived. The subtraction cannot tell those apart.</p>
+    <p>This method is <strong>frame differencing</strong>.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Frame differencing:</strong> detecting motion by subtracting the previous frame from the current one.</p>
+    </div>
+
+    <h3>The rule</h3>
+    <p>Call the current frame I<sub>t</sub> and the one before it I<sub>t&minus;1</sub>. Pick a cutoff T. Then, at every pixel:</p>
+    <p><code>mask = 1 if |I_t &minus; I_(t&minus;1)| &gt; T, otherwise 0</code></p>
+    <p>We use T = 50 for the whole lesson. The comparison is strictly "greater than", so a difference of exactly 50 stays black.</p>
+    <p>In our row, every ball difference is 150, well above the <strong>threshold</strong>.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Threshold:</strong> the cutoff a difference must exceed to count as change.</p>
+    </div>
+
+    <h3>Why each choice</h3>
+    <ul>
+      <li><strong>Why threshold at all?</strong> Camera sensors are noisy. A bare floor pixel might read 52 in one frame and 49 in the next. That difference of 3 is not motion. Without a cutoff, much of the floor would light up.</li>
+      <li><strong>Why the absolute value?</strong> A white ball arriving makes a pixel brighter. The same ball leaving makes it darker. A dark shoe does the reverse. All of these are changes, so only the size of the difference matters.</li>
+      <li><strong>Why per pixel?</strong> It is cheap: one subtraction and one comparison at each position. Unlike convolution, no neighbors are involved.</li>
+    </ul>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>With T = 50, pixel A goes from 120 to 95. Pixel B goes from 60 to 140. What are their mask values?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A changed by only 25, which is not above 50. Any change at all is not enough.">A is 1, B is 1</button></li>
+        <li><button type="button" data-correct="true" data-why="A differs by 25, below the cutoff. B differs by 80, above it.">A is 0, B is 1</button></li>
+        <li><button type="button" data-correct="false" data-why="This swaps the two results. A's difference of 25 is not above 50, and B's difference of 80 is.">A is 1, B is 0</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>A is 0 because |95 &minus; 120| = 25. B is 1 because |140 &minus; 60| = 80.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>In code, and the uint8 trap <span class="section-time">3 min</span></h2>
+    <p>Before the full script, try one floor pixel. It read 60 in the previous frame and 50 now. The change is 10, which is just noise.</p>
+    <p>OpenCV and NumPy usually store images as <code>uint8</code>: whole numbers from 0 to 255. There are no negatives, so NumPy's <code>-</code> wraps around.</p>
+<pre><code>import numpy as np
+import cv2
+
+prev = np.array([[60]], dtype=np.uint8)
+curr = np.array([[50]], dtype=np.uint8)
+
+print(curr - prev)              # [[246]]  wrong
+print(cv2.absdiff(curr, prev))  # [[10]]   right</code></pre>
+    <p>With plain <code>-</code>, the true answer of &minus;10 wraps to 246. That is far above 50, so quiet floor becomes a false detection. <code>cv2.absdiff</code> gives the absolute difference you meant.</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"I can wrap the subtraction in <code>np.abs</code>." It is tempting because it matches the math. But the wrap has already happened by then, and the absolute value of 246 is still 246.</p>
+    </div>
+    <p>Here is frame differencing on a video:</p>
+<pre><code>cap = cv2.VideoCapture("gym.mp4")
+ok, frame = cap.read()
+prev = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    diff = cv2.absdiff(gray, prev)
+    _, mask = cv2.threshold(diff, 50, 255,
+                            cv2.THRESH_BINARY)
+    cv2.imshow("mask", mask)
+    cv2.waitKey(30)
+    prev = gray</code></pre>
+    <p>Why these steps:</p>
+    <ul>
+      <li><strong>Grayscale</strong> gives one number per pixel, so there is one difference to compare with one cutoff.</li>
+      <li><strong>255 instead of 1</strong> makes white visible when you display the mask. It means the same "yes".</li>
+      <li><strong>50</strong> is a setting you tune, not a law. Too low lets noise in. Too high misses faint objects, such as a gray ball on a gray floor.</li>
+      <li><strong><code>prev = gray</code></strong> moves the comparison forward. Skip it and you compare every frame with the first one.</li>
+    </ul>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>In <code>uint8</code> arrays, a pixel is 30 now and was 31 before. What does <code>curr - prev</code> give, and does it pass T = 50?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is what absdiff returns. Plain subtraction of uint8 values wraps instead.">It gives 1, so no</button></li>
+        <li><button type="button" data-correct="false" data-why="uint8 cannot hold a negative number, so you never see -1. And -1 would not exceed 50 anyway.">It gives -1, so yes</button></li>
+        <li><button type="button" data-correct="true" data-why="-1 wraps to 255, so a one-level flicker looks like the biggest change possible.">It gives 255, so yes</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>It gives 255, which passes. <code>cv2.absdiff</code> would give 1, which does not.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>Where frame differencing breaks <span class="section-time">4 min</span></h2>
+    <p>Run the same arithmetic on three kinds of movement. The ball always starts at pixels 2-4.</p>
+
+    <h3>Case 1: it moves 1 pixel</h3>
+    <p>The ball is now at 3-5. Pixels 3 and 4 were ball before and are ball now: 200 &minus; 200 = 0. Only pixels 2 and 5 light up.</p>
+    <p>The middle of the ball is a hole. A uniformly colored object that overlaps its old position looks unchanged there. You get its leading and trailing edges, not its body.</p>
+
+    <h3>Case 2: it moves 4 pixels</h3>
+    <p>The ball is now at 6-8. As you saw in Figure 1, pixels 2-4 and 6-8 all light up. There is no hole, but now there seem to be two objects, and one is only the spot the ball left.</p>
+
+    <h3>Case 3: it stops</h3>
+    <p>The ball stays at 2-4. Every difference is 0, so the mask is completely black. The ball is in plain view and has vanished from the output.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 210" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Frame differencing masks for a ball moving one pixel, moving four pixels, and stopping</title>
+        <g stroke="currentColor" stroke-width="1" style="fill: var(--code-bg)">
+          <path d="M170 20h440v40H170zM170 80h440v40H170zM170 140h440v40H170z"/>
+        </g>
+        <g style="fill: var(--warn)">
+          <rect x="258" y="20" width="44" height="40"/>
+          <rect x="390" y="20" width="44" height="40"/>
+          <rect x="258" y="80" width="132" height="40"/>
+          <rect x="434" y="80" width="132" height="40"/>
+        </g>
+        <path stroke="currentColor" stroke-width="1" fill="none" d="M214 20v160M258 20v160M302 20v160M346 20v160M390 20v160M434 20v160M478 20v160M522 20v160M566 20v160"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="20" y="46">Moves 1</text>
+          <text x="20" y="106">Moves 4</text>
+          <text x="20" y="166">Stops</text>
+          <g text-anchor="middle">
+            <text x="192" y="204">0</text><text x="236" y="204">1</text><text x="280" y="204">2</text><text x="324" y="204">3</text><text x="368" y="204">4</text>
+            <text x="412" y="204">5</text><text x="456" y="204">6</text><text x="500" y="204">7</text><text x="544" y="204">8</text><text x="588" y="204">9</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Three masks from the same ball. Purple is white in the mask: a hole, a double, and nothing at all.</figcaption>
+    </figure>
+
+    <h3>The general idea</h3>
+    <p>Frame differencing detects <em>change between two frames</em>, not objects. It works well only when the thing you care about keeps moving and the background stays put (<a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia</a>).</p>
+    <p>That is not useless. If you only need to know "did anything just move?", say to wake up a recording, it is simple and needs just one stored frame. It also forgets quickly: a change in the scene affects the mask only until the next frame becomes the reference.</p>
+    <p>But if you need the whole shape of a player, or need to keep seeing one who pauses before a serve, you need a better thing to subtract.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A tennis ball sits still on the court for 10 frames. What does frame differencing show where it lies, ignoring noise?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Each frame matches the one before, so every difference is 0.">Black, since nothing there changes</button></li>
+        <li><button type="button" data-correct="false" data-why="The method has no idea the ball differs from the court. It only compares the ball with itself one frame earlier.">White, since ball differs from court</button></li>
+        <li><button type="button" data-correct="false" data-why="An edge needs a change over time. A still edge is the same in both frames.">Outline only, since edges stand out</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Black. The comparison is across time, not across neighboring pixels as in edge detection.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>A median background <span class="section-time">4 min</span></h2>
+    <p>Suppose you have a picture of the empty gym: the row is all 50. Call it B. Put the ball at 3-5 and subtract B instead of the last frame:</p>
+<pre><code>B:         50  50  50  50  50  50  50  50  50  50
+current:   50  50  50 200 200 200  50  50  50  50
+mask:       0   0   0   1   1   1   0   0   0   0</code></pre>
+    <p>The mask is exactly pixels 3-5. No hole, no double. If the ball stops, the mask stays the same, because B still shows bare floor.</p>
+    <p>This is <strong>background subtraction</strong>.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Background subtraction:</strong> comparing each frame with a model of the scene without moving objects.</p>
+    </div>
+    <p>The rule is the one you know, with a different reference: foreground where <code>|I_t &minus; B| &gt; T</code>. Frame differencing is the special case B = I<sub>t&minus;1</sub> (<a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia</a>).</p>
+
+    <h3>Where does B come from?</h3>
+    <p>Why not just snap an empty photo? Sometimes you can. But a busy gym or hallway may never be empty. Instead, estimate the empty scene from many frames, one pixel at a time.</p>
+    <p>Watch pixel 4 in five sampled frames: <code>[50, 50, 200, 50, 50]</code>. The ball passed through once.</p>
+    <ul>
+      <li>The mean is 550 / 5 = 80. The ball dragged it away from the floor value.</li>
+      <li>Sorted, the values are 50, 50, <strong>50</strong>, 50, 200. The <strong>median</strong> is 50, the true floor.</li>
+    </ul>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Median:</strong> the middle value after sorting.</p>
+    </div>
+    <p>That is why the median is a good choice: a brief visitor does not move it. Our 50 at each pixel is the <strong>background model</strong>.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Background model:</strong> the stored estimate of what each pixel looks like when nothing is moving there.</p>
+    </div>
+    <p>The limit: if the ball covers a pixel in more than half the samples, the median is 200. The ball becomes "background", and bare floor there gets flagged.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 270" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Several frames with a ball in different places collapse into one median background, which is subtracted from a new frame</title>
+        <defs>
+          <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g stroke="currentColor" stroke-width="1.5" style="fill: var(--code-bg)">
+          <rect x="20" y="40" width="140" height="80"/>
+          <rect x="35" y="60" width="140" height="80"/>
+          <rect x="50" y="80" width="140" height="80"/>
+          <rect x="250" y="60" width="140" height="80"/>
+          <rect x="470" y="60" width="140" height="80"/>
+          <rect x="250" y="175" width="140" height="80"/>
+        </g>
+        <g style="fill: var(--accent)">
+          <circle cx="80" cy="125" r="14"/>
+          <circle cx="130" cy="50" r="8"/>
+          <circle cx="155" cy="70" r="8"/>
+          <circle cx="350" cy="215" r="14"/>
+        </g>
+        <circle cx="570" cy="100" r="14" style="fill: var(--warn)"/>
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          <line x1="195" y1="105" x2="244" y2="105" marker-end="url(#arrow3)"/>
+          <line x1="395" y1="100" x2="464" y2="100" marker-end="url(#arrow3)"/>
+          <path d="M395 215H540V146" marker-end="url(#arrow3)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="100" y="28">Sampled frames</text>
+          <text x="320" y="45">Median B</text>
+          <text x="540" y="45">Mask</text>
+          <text x="160" y="220">New frame</text>
+          <text x="219" y="95">median</text>
+          <text x="500" y="237">subtract, threshold</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. The ball is somewhere different in each sample, so the median drops it. Subtracting B from a new frame leaves the ball; in the Mask panel, purple marks the pixels that are white in the mask.</figcaption>
+    </figure>
+
+    <p>In code, sample 50 random frames and take the median down the time axis, as <a href="https://debuggercafe.com/moving-object-detection-using-frame-differencing-with-opencv/">DebuggerCafe</a> does:</p>
+<pre><code>cap = cv2.VideoCapture("gym.mp4")
+count = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+samples = []
+for i in np.random.randint(0, count, size=50):
+    cap.set(cv2.CAP_PROP_POS_FRAMES, int(i))
+    ok, frame = cap.read()
+    if ok:
+        samples.append(
+            cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY))
+
+B = np.median(samples, axis=0).astype(np.uint8)
+# then, for each new grayscale frame:
+diff = cv2.absdiff(gray, B)</code></pre>
+    <p>Random picks spread the samples over the whole video, so the ball is unlikely to sit in one place in most of them. Fifty is a practical balance between a stable median and memory use. <code>axis=0</code> means "across frames", so each pixel gets its own median. Converting back to <code>uint8</code> lets <code>absdiff</code> match it with <code>gray</code>.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>One pixel's samples are 90, 92, 210, 91 and 89. A new frame reads 160 there. With T = 50, what happens?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="114 is about the mean, pulled up by the single 210. The median is 91.">B is 114, so background</button></li>
+        <li><button type="button" data-correct="true" data-why="Sorted: 89, 90, 91, 92, 210. The difference is 160 - 91 = 69, above 50.">B is 91, so foreground</button></li>
+        <li><button type="button" data-correct="false" data-why="210 is the middle of the unsorted list. Sort first, then take the middle. The verdict happens to match, but B is wrong.">B is 210, so foreground</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The median is 91, and |160 &minus; 91| = 69 &gt; 50, so the pixel is foreground.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>Cleaning the mask into boxes <span class="section-time">2 min</span></h2>
+    <p>A raw mask is a scatter of white pixels. A robot wants "there is an object <em>here</em>". Take the 1-pixel-move mask from frame differencing, white at 2 and 5, and grow it once:</p>
+<pre><code>index:     0  1  2  3  4  5  6  7  8  9
+before:    0  0  1  0  0  1  0  0  0  0
+after:     0  1  1  1  1  1  1  0  0  0</code></pre>
+    <p>The rule: a pixel turns white if it, or a neighbor, was white. Here the neighborhood is 3 pixels wide. This <strong>dilation</strong> fills the gap at 3-4, and also grows outward to 1 and 6.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Dilation:</strong> growing white regions by making a pixel white if any neighbor is white.</p>
+    </div>
+    <p>It slides a neighborhood across the image like a convolution kernel, but takes the <em>maximum</em> instead of a weighted sum. Cleanup steps like this are called morphological operations (<a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia</a>).</p>
+    <p>On a real 2-D mask, the next steps look like this (<a href="https://debuggercafe.com/moving-object-detection-using-frame-differencing-with-opencv/">DebuggerCafe</a>):</p>
+<pre><code>mask = cv2.dilate(mask, None, iterations=2)
+contours, _ = cv2.findContours(
+    mask, cv2.RETR_EXTERNAL,
+    cv2.CHAIN_APPROX_SIMPLE)
+
+for c in contours:
+    if cv2.contourArea(c) &lt; 500:
+        continue
+    x, y, w, h = cv2.boundingRect(c)
+    cv2.rectangle(frame, (x, y), (x + w, y + h),
+                  (255, 0, 0), 2)</code></pre>
+    <p>Each <strong>contour</strong> that <code>findContours</code> returns traces one white blob, such as the ball.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Contour:</strong> the outline of a connected white region.</p>
+    </div>
+    <ul>
+      <li><strong>Dilate first</strong> to join fragments of one object into one blob. <code>None</code> means the default 3&times;3 neighborhood. Two passes close wider gaps than one, but also fatten the blob more.</li>
+      <li><strong>Then drop small areas</strong>, under 500 pixels here, because leftover specks are likely noise. Tune this to how big your object appears.</li>
+      <li><strong>Then box</strong> what remains with <code>boundingRect</code>.</li>
+    </ul>
+    <p>Dilation only grows white that already exists. A stopped ball in frame differencing leaves an all-black mask, and nothing can grow from that.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Why run the area filter after dilating rather than before?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Dilation grows specks too. It never removes white pixels.">Dilation erases the noise specks first</button></li>
+        <li><button type="button" data-correct="false" data-why="findContours works on the mask with or without dilation.">Contours cannot exist before dilation happens</button></li>
+        <li><button type="button" data-correct="true" data-why="Thin pieces of one object might each be too small alone, but pass once joined.">Fragments of one object merge first</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Merging comes first so that pieces of a real object are not thrown away one by one.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s7">
+    <h2>A background that updates: running average <span class="section-time">4 min</span></h2>
+    <p>Late in the day, the gym lights slowly brighten and the floor goes from 50 to 120. A fixed B still says 50. The difference is 70, so the whole floor turns white.</p>
+    <p>The fix is to let B drift toward each new frame:</p>
+    <p><code>B_t = (1 &minus; &alpha;) &times; B_(t&minus;1) + &alpha; &times; I_t</code></p>
+    <p>Read it as "keep most of the old background, mix in a little of the new frame". With a slow brightening, B follows along, and the floor stays black in the mask.</p>
+    <p>This B is a <strong>running average</strong>.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Running average:</strong> an average updated each frame that weights recent frames more.</p>
+    </div>
+    <p>The setting <strong>alpha</strong> (&alpha;) is a number between 0 and 1. A smaller alpha makes the background change more slowly (<a href="https://www.geeksforgeeks.org/?p=241679">GeeksforGeeks</a>).</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Alpha (learning rate):</strong> the fraction of the new frame mixed into the background.</p>
+    </div>
+
+    <h3>One step, by hand</h3>
+    <p>The ball (200) stops on a floor pixel where B = 50, with &alpha; = 0.02:</p>
+    <p><code>0.98 &times; 50 + 0.02 &times; 200 = 49 + 4 = 53</code></p>
+    <p>B barely moved. The gap is 200 &minus; 53 = 147, still clearly foreground.</p>
+
+    <h3>But it keeps moving</h3>
+    <p>Every update shrinks the gap by the same factor. After n updates with the ball sitting there:</p>
+    <p><code>gap = 150 &times; (1 &minus; &alpha;)^n</code></p>
+    <ul>
+      <li><strong>&alpha; = 0.5:</strong> the gap is 75 after one update and 37.5 after two. The ball is absorbed in 2 frames.</li>
+      <li><strong>&alpha; = 0.02:</strong> the gap is still just above 50 after 54 updates and below it at 55. Only then is the ball absorbed.</li>
+    </ul>
+    <p>So a running average does forget a stopped object. Alpha sets how long that takes.</p>
+
+    <h3>The ball leaves</h3>
+    <p>Suppose the ball rested long enough that B is about 200, then rolled away. The bare floor reads 50, differs from B by 150, and is flagged. With &alpha; = 0.02, that lasts until the 55th update.</p>
+    <p>That false patch is a <strong>ghost</strong>.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Ghost:</strong> a false detection where an object used to be.</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig4-title">
+        <title id="fig4-title">Background value at one pixel over time for alpha 0.5 and alpha 0.02 as a ball arrives, stays for 250 frames and leaves</title>
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          <path d="M70 40V250H625"/>
+        </g>
+        <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" fill="none">
+          <path d="M70 120H625M70 185H625M100 40V250M475 40V250"/>
+        </g>
+        <polyline fill="none" stroke-width="3" stroke-dasharray="9 5" style="stroke: var(--warn)" points="70,250 100,250 101.5,152.5 103,103.8 104.5,79.4 106,67.2 109,58 115,55 475,55 476.5,152.5 478,201 479.5,225.6 481,237.8 484,247 490,250 625,250"/>
+        <polyline fill="none" stroke-width="3" style="stroke: var(--accent)" points="70,250 100,250 107.5,231.3 115,214.4 130,185.1 145,161.3 160,142 182.5,119.2 205,102.5 227.5,90 250,80.9 295,69 355,61.2 475,56.3 482.5,74.9 490,91.7 505,120.7 520,144.3 535,163.7 557.5,186.2 580,202.9 602.5,215.3 625,224.3"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <g text-anchor="end">
+            <text x="62" y="61">200</text><text x="62" y="126">150</text><text x="62" y="191">100</text><text x="62" y="256">50</text>
+          </g>
+          <text x="70" y="25">B at one pixel</text>
+          <g text-anchor="middle">
+            <text x="120" y="275">arrives</text>
+            <text x="475" y="275">leaves</text>
+            <text x="300" y="275">time</text>
+          </g>
+          <text x="200" y="315" style="fill: var(--accent)">solid: alpha 0.02</text>
+          <text x="400" y="315" style="fill: var(--warn)">dashed: alpha 0.5</text>
+        </g>
+      </svg>
+      <figcaption>Figure 4. While the ball is there, it is flagged only while B is below 150. After it leaves, a ghost shows while B is above 100. The slow curve takes far longer both times.</figcaption>
+    </figure>
+
+    <h3>Choosing alpha</h3>
+    <ul>
+      <li><strong>Fast (large &alpha;):</strong> adapts to light quickly, but soon forgets a player who pauses.</li>
+      <li><strong>Slow (small &alpha;):</strong> remembers the pause longer, but ghosts linger and B lags behind lighting changes.</li>
+    </ul>
+    <p>Frames matter, not seconds: the same alpha forgets sooner in real time on a faster camera.</p>
+
+    <h3>In code</h3>
+<pre><code>cap = cv2.VideoCapture("gym.mp4")
+ok, frame = cap.read()
+gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+avg = gray.astype("float32")
+
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    cv2.accumulateWeighted(gray, avg, 0.02)
+    B = cv2.convertScaleAbs(avg)
+    diff = cv2.absdiff(gray, B)</code></pre>
+    <p><code>avg</code> starts as the first frame, so it begins close to the scene. It is a float because small updates would be lost in whole numbers. <code>convertScaleAbs</code> turns it back into <code>uint8</code> for the subtraction (<a href="https://www.geeksforgeeks.org/?p=241679">GeeksforGeeks</a>). Then threshold <code>diff</code> as before.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>With &alpha; = 0.1, B = 100 and the new pixel I = 200, what is the updated B?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="0.9 x 100 + 0.1 x 200 = 90 + 20 = 110.">The new B is 110</button></li>
+        <li><button type="button" data-correct="false" data-why="That swaps the weights: it keeps 10% of the old and takes 90% of the new.">The new B is 190</button></li>
+        <li><button type="button" data-correct="false" data-why="That is a plain average of the two, which means alpha = 0.5.">The new B is 150</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>110. The old background gets weight 0.9 and the new frame gets 0.1.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s8">
+    <h2>Pixels that are always jittery <span class="section-time">2 min</span></h2>
+    <p>Picture a camera on a hiking trail. A pixel on bare rock reads almost the same all day. A pixel in a bush flickers as leaves move.</p>
+    <p>One cutoff cannot suit both. A low T lets the leaves fire constantly. A high T misses a faint change against the rock. A single global threshold can limit accuracy (<a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia</a>).</p>
+
+    <h3>A tolerance for each pixel</h3>
+    <p>Keep two numbers at every pixel: its usual value, the mean &mu;, and its spread, &sigma;. The rock has a small <strong>standard deviation</strong>, and the bush has a large one.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Standard deviation (&sigma;):</strong> how much a value typically strays from its mean.</p>
+    </div>
+    <p>A pixel is foreground if <code>|I &minus; &mu;| / &sigma; &gt; k</code>, with k usually 2.5. In words: is this change more than 2.5 times the normal wobble <em>for this pixel</em>?</p>
+    <ul>
+      <li>Rock, &sigma; = 4: a change must exceed 2.5 &times; 4 = 10.</li>
+      <li>Bush, &sigma; = 30: a change must exceed 2.5 &times; 30 = 75.</li>
+    </ul>
+    <p>The mean is updated with the running-average formula you just used: <code>&mu;_t = &rho; &times; I_t + (1 &minus; &rho;) &times; &mu;_(t&minus;1)</code>. Here &rho; plays the role of alpha and is usually 0.01. The spread is updated over time too. This model is called a <strong>running Gaussian</strong>, after the bell curve that &mu; and &sigma; describe.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Running Gaussian:</strong> a background model that keeps an updating mean and spread for each pixel.</p>
+    </div>
+
+    <p>Why 2.5? It is a tunable middle ground. Raise k and the pixel tolerates more wobble, but misses subtle objects. Lower it and small changes start to count.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Both pixels change by 20. The rock has &sigma; = 4, the leaf pixel has &sigma; = 30, and k = 2.5. Which is foreground?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="20 / 30 is about 0.7, far below 2.5. That is ordinary wobble for the leaf.">Only the leaf pixel</button></li>
+        <li><button type="button" data-correct="false" data-why="A single fixed cutoff would treat them alike. Here each pixel has its own.">Both of the pixels</button></li>
+        <li><button type="button" data-correct="true" data-why="20 / 4 = 5, which is above 2.5. The same change is unusual for rock.">Only the rock pixel</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Only the rock. Its ratio is 5, while the leaf's is about 0.7.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s9">
+    <h2>More than one normal <span class="section-time">2 min</span></h2>
+    <p>Some pixels switch between looks. A pixel at the edge of the bush shows "leaf" one moment and "sky" the next. A single average lands in between and matches neither.</p>
+    <p>A <strong>mixture of Gaussians</strong> keeps several bell curves at that pixel, so leaf and sky can both count as background. It is a common way to handle repeating motion, and is associated with Stauffer and Grimson (<a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia</a>).</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Mixture of Gaussians:</strong> several bell curves per pixel, each describing one common appearance.</p>
+    </div>
+    <p>The curves keep updating with each frame. Each has a weight that grows as its appearance keeps showing up, and the heavily weighted curves count as background. So a new value that persists, such as a parked bike, is eventually accepted as background. A sudden change matches no curve at first, so it is flagged.</p>
+
+    <h3>In OpenCV</h3>
+    <p>You do not have to write this yourself. OpenCV includes a version called MOG2 (<a href="https://docs.opencv.org/4.x/d1/dc5/tutorial_background_subtraction.html">OpenCV tutorial</a>):</p>
+<pre><code>backSub = cv2.createBackgroundSubtractorMOG2()
+
+# inside your frame loop:
+mask = backSub.apply(frame)
+_, mask = cv2.threshold(mask, 200, 255,
+                        cv2.THRESH_BINARY)</code></pre>
+    <p><code>apply</code> does both jobs: it produces the foreground mask and updates the model. Gray areas in its mask are detected shadows. Thresholding high, at 200 here, keeps only the white pixels, so a player's shadow does not stretch the box.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A pixel by a flapping flag has long alternated between about 40 (flag) and 180 (sky), and a mixture model has learned both. A red-jacketed hiker makes it read 110. What is the verdict?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="110 is the average of 40 and 180, but a mixture does not blend them. It compares the value with each curve separately.">Background, as it is average</button></li>
+        <li><button type="button" data-correct="true" data-why="110 is far from both learned appearances, so neither curve explains it.">Foreground, as nothing matches it</button></li>
+        <li><button type="button" data-correct="false" data-why="Regular switching is what the mixture has learned. Only a value that fits neither curve stands out.">Foreground, as pixels always flicker</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Foreground. The value matches neither the flag curve nor the sky curve.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s10">
+    <h2>Choosing, and when all of these fail <span class="section-time">2 min</span></h2>
+    <p>Put a robot on the volleyball sideline. Parked, its camera sees a steady floor and moving players. Now let it drive. Every pixel looks at a new spot, so the court lines "move" too, and the mask fills with them.</p>
+    <p>All four methods assume a still camera. A moving camera breaks them (<a href="https://debuggercafe.com/moving-object-detection-using-frame-differencing-with-opencv/">DebuggerCafe</a>). With a still one, pick by what the scene does:</p>
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Reference</th><th>Best when</th><th>Fails when</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Frame differencing</td><td>Previous frame</td><td>Things keep moving</td><td>Objects pause or overlap themselves</td></tr>
+        <tr><td>Median</td><td>Median of samples</td><td>Light is steady</td><td>Light changes; object stays in most samples</td></tr>
+        <tr><td>Running average</td><td>Drifting B</td><td>Light changes slowly</td><td>Objects linger; ghosts</td></tr>
+        <tr><td>MOG2</td><td>Several bells per pixel</td><td>Background repeats a motion</td><td>The scene changes abruptly</td></tr>
+      </tbody>
+    </table>
+    <p>Other trouble includes sudden lighting changes, wind, rain, screens and reflections (<a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia</a>). A classroom projector is a good example: its pixels change a lot although nothing in the room has moved. The method reports change, and you decide whether that change means anything.</p>
+
+    <div class="check">
+      <span class="label">Explain it in your own words</span>
+      <p>A classroom camera must keep flagging a person who sits still. Which method and settings would you use, and why? Say how frame differencing and background subtraction differ in your answer.</p>
+      <details>
+        <summary>Compare with a model answer</summary>
+        <p>Use background subtraction with a fixed B, such as a median of frames from the empty room, and do not update it while the person may be there. Frame differencing would lose them as soon as they stop, because it compares them with themselves. A running average or MOG2 that keeps learning can absorb them. The cost of a fixed B is that lighting changes show up as foreground, so rebuild B when the room is empty. Start with T = 50 and tune it, then dilate and filter by area.</p>
+        <p>If you chose frame differencing with a lower T: a still person differs from the last frame only by noise, so a lower T adds noise without recovering them. If you chose a running average with a small alpha: it only delays the problem, since a person who sits long enough is still absorbed.</p>
+      </details>
+    </div>
+    <p><strong>Next step:</strong> record a short clip with your camera held still and run MOG2 on it. Look for holes, ghosts and shadows, and name the cause of each.</p>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Motion detection with a still camera: subtract a reference, take the size of the difference, threshold it.</li>
+        <li>Frame differencing uses the previous frame. It shows change, so it can leave holes, doubles, or nothing for a stopped object.</li>
+        <li>Background subtraction uses a model of the empty scene, so it can find the whole object, even when it stops, as long as the model has not absorbed it.</li>
+        <li>An updating model follows slow lighting changes, at the price of forgetting still objects and leaving ghosts.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://en.wikipedia.org/wiki/Foreground_detection">Wikipedia: Foreground detection</a>, the main source here, covers each model and its math in one place.</p>
+    <ul>
+      <li><a href="https://docs.opencv.org/4.x/d1/dc5/tutorial_background_subtraction.html">OpenCV background subtraction tutorial</a>: MOG2 in a full program.</li>
+      <li><a href="https://debuggercafe.com/moving-object-detection-using-frame-differencing-with-opencv/">DebuggerCafe walkthrough</a>: median background to bounding boxes.</li>
+      <li><a href="https://www.geeksforgeeks.org/?p=241679">GeeksforGeeks on running averages</a>: <code>accumulateWeighted</code>.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> if your mask looks wrong, ask on the <a href="https://forum.opencv.org/about">OpenCV forum</a> and include a frame, its mask and your settings.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat. When you want to check what stuck, ask me for a quiz on this lesson.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

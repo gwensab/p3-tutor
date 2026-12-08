@@ -49,6 +49,7 @@ Did the lesson get better by your own ratings, and what did the split cost again
 Say in one sentence whether you would pay that price again.
 
 The cost of tutor and all jobs was actually slightly cheaper for c3 than c2. The output tokens went from 124.8k to 108.8k on the teach run. I think the lesson also improved between these runs. Its score went from some 4's to all 5s for its technical correctness, pedagogy, alignment with the goal, and overall quality. I would pay this price again because its a lower cost for a better result.
+
 ---
 
 ## 4. `final`: what you kept, what you dropped, and a change that did not pay
@@ -56,7 +57,7 @@ The cost of tutor and all jobs was actually slightly cheaper for c3 than c2. The
 Which components did `final` keep and which did it drop, and what rule did you use to decide?
 Then name one change anywhere on the ladder that did not pay off: what you expected, what you measured, and what you did about it.
 
-TODO: your answer to prompt 4.
+final kept all of the components (teach, tutor, quiz, and grade) and all 6 of its subagents (lesson, quiz and grade reviewers, lesson planner, lesson writer, and grader) as well as the guard. I had fairly high ratings for all of these and there wasnt one that was performing significantly worse than the others. The rule I used to make this decision was based on comparing costs to scores and verifying that each part was worth its cost, with some exceptions. One change that didnt pay off was the teach loop wuich went from 724k tokens to 1.89M in c2 with nearly identical results. In retrospect, we should have removed lesson-reviewer since it more than doubled the token cost and had a very minimal impact on the actual results.
 
 ---
 
@@ -65,7 +66,9 @@ TODO: your answer to prompt 4.
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+I am removing quiz-reviewer. I predict this will have a fairly minimal impact on the quality of the quizzes. I think it might fail to catch when questions give away answers to other questions without it. However, I also think this will significantly decrease the cost for quizzes. 
+
+As predicted, the cost of time and tokens both decreased significantly, from 380k tokens to 225k and 2.4 minutes to 1.1. A single run, though, cannot give us the entire picture of performance. There were two cases where a question gave a hint towards another answer though, also as predicted. There could be other runs with better or worse performance based of various variables. 
 
 ---
 

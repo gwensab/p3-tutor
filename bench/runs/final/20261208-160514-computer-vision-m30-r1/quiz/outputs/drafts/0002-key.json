@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c", "rationale": "Shade mostly changes value (240 to 110) while hue barely moves, so hue can stay tight to pick out orange and value must be wide."},
+    {"id": "q2", "answer": 95, "tolerance": 0, "rationale": "The darkest sample has V = 95, and a pixel passes only if its V is at least the minimum."},
+    {"id": "q3", "answer": "b", "rationale": "A pixel is white only if all three channels are within bounds. a fails saturation, c fails hue and d fails value."},
+    {"id": "q4", "answer": "d", "rationale": "1 is true (gray has low saturation), 2 is true (dark pixels have low value), and 4 is true (imread gives BGR). 3 is false: white has a high value, so it passes a high value minimum."},
+    {"id": "q5", "answer": "a", "rationale": "A pixel is red if its hue is in either range, so OR the two masks. AND is empty, 10 to 170 selects mostly non-red hues, and 0 to 179 accepts every hue."},
+    {"id": "q6", "answer": 14, "tolerance": 0, "rationale": "(10 + 12 + 14 + 20) / 4 = 14."}
+  ]
+}

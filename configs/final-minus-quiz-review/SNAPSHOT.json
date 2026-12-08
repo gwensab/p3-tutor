@@ -1,0 +1,27 @@
+{
+  "name": "final-minus-quiz-review",
+  "hash": "sha256:eb06aeee360945e71a77b63fd9a27b64caa11fedd1f54134fc9b695061dc134e",
+  "created_at": "2026-12-08T16:31:35Z",
+  "files": [
+    ".claude/agents/README.md",
+    ".claude/agents/grade-reviewer.md",
+    ".claude/agents/grader.md",
+    ".claude/agents/lesson-planner.md",
+    ".claude/agents/lesson-reviewer.md",
+    ".claude/agents/lesson-writer.md",
+    ".claude/hooks/keys_guard.py",
+    ".claude/settings.json",
+    ".claude/skills/grade/SKILL.md",
+    ".claude/skills/quiz/SKILL.md",
+    ".claude/skills/teach/SKILL.md",
+    ".claude/skills/teach/references/GLOSSARY-FORMAT.md",
+    ".claude/skills/teach/references/LEARNING-RECORD-FORMAT.md",
+    ".claude/skills/teach/references/LESSONS.md",
+    ".claude/skills/teach/references/MISSION-FORMAT.md",
+    ".claude/skills/teach/references/RESOURCES-FORMAT.md",
+    ".claude/skills/teach/references/lesson-template.html",
+    ".claude/skills/tutor/SKILL.md",
+    "CLAUDE.md",
+    "PREFERENCES.md"
+  ]
+}

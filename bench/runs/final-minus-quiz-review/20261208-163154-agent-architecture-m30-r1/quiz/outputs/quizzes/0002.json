@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who decides the next step?",
+  "items": [
+    {"id": "q1", "type": "mcq", "objective": "O4",
+     "stem": "Your team sketches four designs for the makerspace assistant. Judged by who decides what happens next, which design is an agent?",
+     "options": [
+       {"id": "a", "text": "Code calls the model three times, always in the same order"},
+       {"id": "b", "text": "The model picks each tool from earlier results until it is done"},
+       {"id": "c", "text": "Code always checks the calendar, then the model words the reply"},
+       {"id": "d", "text": "The model gets a long prompt and writes one reply to each question"}
+     ]},
+    {"id": "q2", "type": "short", "objective": "O4",
+     "stem": "A model labels each student question \"manual\" or \"booking\". The program's code then runs a preset series of steps for that label. Is this system a workflow or an agent? Answer with one word."},
+    {"id": "q3", "type": "mcq", "objective": "O4",
+     "stem": "In your classroom IT job, you could automate one of these tasks with a model. Judged by whether the steps can be known in advance, which task most needs an agent?",
+     "options": [
+       {"id": "a", "text": "Email each teacher a reminder the day before an equipment loan"},
+       {"id": "b", "text": "Turn each new help ticket into a two-line summary for the log"},
+       {"id": "c", "text": "Track down why a projector is blank, where each check guides the next"},
+       {"id": "d", "text": "Set up each new laptop by following the same eight-item checklist"}
+     ]},
+    {"id": "q4", "type": "numeric", "objective": "O4",
+     "stem": "Per request, a workflow design reads 5,000 input tokens (chunks of text you pay for) and an agent design reads 20,000. Input costs $2 per million tokens, and there are 1,000 requests a month. Ignoring other costs, how many more dollars per month does the agent cost?",
+     "unit": "dollars"},
+    {"id": "q5", "type": "mcq", "objective": "O4",
+     "stem": "Every booking needs the same steps: check the student's training, check the calendar, then reserve. An untrained student must never get a reservation.\n1. A fixed workflow can enforce in code that the training check passes before reserving.\n2. An agent told in its prompt to check training first is guaranteed to do it.\n3. A fixed workflow's order of steps is known before any request arrives, so it is easier to test.\n4. An agent is the cheaper choice here, because the model plans the steps on each request.\nWhich statements are correct?",
+     "options": [
+       {"id": "a", "text": "1 and 2 only"},
+       {"id": "b", "text": "3 and 4 only"},
+       {"id": "c", "text": "1 and 3 only"},
+       {"id": "d", "text": "1, 3 and 4 only"}
+     ]},
+    {"id": "q6", "type": "mcq", "objective": "O4",
+     "stem": "Most requests to your assistant are bookings with the same steps every time. A few are open-ended project questions whose steps cannot be listed in advance. Judged by cost and reliability while still handling both, which design is best?",
+     "options": [
+       {"id": "a", "text": "A fixed path for bookings, and an agent with a step limit for the rest"},
+       {"id": "b", "text": "One agent with a step limit that handles every request of both kinds"},
+       {"id": "c", "text": "One fixed path that runs the booking steps for every kind of request"},
+       {"id": "d", "text": "An agent for bookings, and a fixed path with preset steps for the rest"}
+     ]}
+  ]
+}

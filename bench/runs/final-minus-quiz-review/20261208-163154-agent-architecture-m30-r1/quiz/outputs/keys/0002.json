@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "b", "rationale": "In an agent the model owns the control flow: it chooses each next action and when to stop. In a and c code fixes the order, and d is a single call with no loop."},
+    {"id": "q2", "answer": "workflow", "accepted": ["a workflow", "workflow.", "a workflow.", "fixed workflow", "a fixed workflow", "it is a workflow", "it's a workflow"], "rationale": "The model makes one classification, but code decides which steps run and in what order. An answer of agent suggests that any decision by a model makes a system an agent."},
+    {"id": "q3", "answer": "c", "rationale": "The next check depends on what the last one found, so the path cannot be written in advance. The other tasks have steps that are known beforehand."},
+    {"id": "q4", "answer": 30, "tolerance": 0.01, "rationale": "The extra 15,000 tokens per request times 1,000 requests is 15 million tokens, which at $2 per million is $30. An answer of 40 is the agent's whole cost, not the difference."},
+    {"id": "q5", "answer": "c", "rationale": "1 is true because code controls the order, and 3 is true because that order is fixed. 2 is false because a prompt instruction guides the model without guaranteeing behavior; 4 is false because having the model plan each step usually takes more model calls and tokens."},
+    {"id": "q6", "answer": "a", "rationale": "Predictable bookings get the cheaper, reliable fixed path, and only open-ended questions pay for an agent. b overspends on bookings, c cannot handle the open-ended questions, and d puts each design on the wrong kind of request."}
+  ]
+}

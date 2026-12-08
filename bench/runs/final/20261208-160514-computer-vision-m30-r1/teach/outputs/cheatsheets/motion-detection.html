@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: motion detection</title>
+<style>
+  :root { --bg: #fbfbff; --text: #1b1d2a; --rule: #dcdef0; --accent: #2450b5; --code-bg: #eff0f9; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #14151f; --text: #e4e6f5; --rule: #2f3247; --accent: #8fb2ff; --code-bg: #1f2130; } }
+  body { background: var(--bg); color: var(--text); font-family: Cambria, Georgia, serif; line-height: 1.5; max-width: 40rem; margin: 0 auto; padding: 1.5rem 1rem; }
+  h1, h2, a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+  pre { background: var(--code-bg); padding: 0.75rem; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>Motion detection (still camera)</h1>
+<p>Foreground where <code>|I_t &minus; reference| &gt; T</code>.</p>
+<table>
+  <tr><th>Method</th><th>Reference</th><th>Watch out for</th></tr>
+  <tr><td>Frame differencing</td><td>Previous frame</td><td>Holes, doubles, stopped objects vanish</td></tr>
+  <tr><td>Median background</td><td>Per-pixel median of sampled frames</td><td>Lighting changes</td></tr>
+  <tr><td>Running average</td><td><code>B = (1&minus;a)B + aI</code></td><td>Absorbed objects, ghosts</td></tr>
+  <tr><td>Running Gaussian</td><td>Mean and spread; <code>|I&minus;&mu;|/&sigma; &gt; k</code></td><td>One appearance per pixel only</td></tr>
+  <tr><td>Mixture / MOG2</td><td>Several curves per pixel</td><td>Persistent objects are absorbed</td></tr>
+</table>
+<h2>Code</h2>
+<pre><code>diff = cv2.absdiff(gray, ref)   # never uint8 "-"
+_, mask = cv2.threshold(diff, 50, 255, cv2.THRESH_BINARY)
+mask = cv2.dilate(mask, None, iterations=2)
+
+cv2.accumulateWeighted(gray, avg, 0.02)   # avg is float32
+ref = cv2.convertScaleAbs(avg)
+
+backSub = cv2.createBackgroundSubtractorMOG2()
+mask = backSub.apply(frame)     # gray = shadow</code></pre>
+<p>Full lesson: <a href="../lessons/0001-motion-detection.html">Spotting motion</a></p>
+</body>
+</html>
