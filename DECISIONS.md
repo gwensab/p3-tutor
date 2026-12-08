@@ -68,7 +68,7 @@ Then the result, with the numbers of the ablation's run beside `final`'s, and wh
 
 I am removing quiz-reviewer. I predict this will have a fairly minimal impact on the quality of the quizzes. I think it might fail to catch when questions give away answers to other questions without it. However, I also think this will significantly decrease the cost for quizzes. 
 
-As predicted, the cost of time and tokens both decreased significantly, from 380k tokens to 225k and 2.4 minutes to 1.1. A single run, though, cannot give us the entire picture of performance. There were two cases where a question gave a hint towards another answer though, also as predicted. There could be other runs with better or worse performance based of various variables. 
+As predicted, the cost of time and tokens both decreased significantly, from 380k tokens to 255k and 2.4 minutes to 1.1. A single run, though, cannot give us the entire picture of performance. There were two cases where a question gave a hint towards another answer though, also as predicted. There could be other runs with better or worse performance based on various variables. 
 
 ---
 
@@ -108,4 +108,4 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-TODO: your answer to prompt 9.
+N/A 

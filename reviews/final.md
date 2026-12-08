@@ -17,11 +17,11 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1 (optional)
 
-**Run:** TODO
+**Run:** bench/runs/c3-split/20261208-045142-agent-architecture-m30-r1
 
 **My thoughts:**
 
-TODO
+We need a guard to keep keys from the main conversation. Otherwise the run looks good overall.
 
 **What changed:**
 
@@ -31,7 +31,7 @@ TODO
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261208-153338-agent-architecture-m30-r1
 
 **Live tries:**
 
@@ -41,101 +41,73 @@ TODO: one line that points at your three learning sessions under Learning sessio
 
 #### Technical correctness and facts
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Pedagogy
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Alignment with the learning goal
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Overall quality
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Coverage of the lesson's core
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Wording and possible misreadings
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Writing quality
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Alignment with the learning goal
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Explains enough
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Personalized to how I like things explained
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 #### Personalization
 
-Rating: TODO
-
-TODO
+Rating: 5
 
 ### Compared with the previous step
 
-TODO
+TODO (optional)
 
 ### What I would do next
 
-TODO
+I think that all of the different systems performed well and met expectations. One thing I particularly liked was the tutor replies on this round. They successfully guarded answers when they were explicitly requested but helped the user to correct their thinking when asking for clarification. The tone and content of examples here were good. On computer vision though, the grader only identified the right misconception half of the time. This would ideally be something to work towards improving in the future.
 
 ## Learning sessions
 
@@ -165,9 +137,9 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### computer-vision
 
-TODO
+TODO (for each job what it did better and why, with something for both runs)
 
 ### TODO: your second test topic's id
 
