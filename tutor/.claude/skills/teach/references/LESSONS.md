@@ -17,9 +17,9 @@ Each lesson gives the learner a single tangible win they can build on, in their 
 
 The learner asked for a number of minutes: that is the time they set aside, so fill it and do not overrun it.
 When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
-`FORMATS.md` gives the estimate the bench uses, visible words divided by 150, and it is a fair planning rule too.
+`FORMATS.md` gives the estimate the bench uses, visible words divided by 150. This learner wants shorter lessons, so plan under that.
 
-- Budget about 150 words of visible text per requested minute, counting everything the learner reads, practice and captions included: about 1,500 words for 10 minutes, 4,500 for 30 and 9,000 for 60.
+- Budget about 120 words of visible text per requested minute, counting everything the learner reads, practice and captions included: about 1,200 words for 10 minutes, 3,600 for 30 and 7,200 for 60.
 - Before writing, split the budget into sections.
   For a 30-minute lesson, a plan might look like this:
 

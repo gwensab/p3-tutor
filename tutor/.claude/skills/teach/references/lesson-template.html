@@ -14,34 +14,34 @@
   <title>{{TITLE}}</title>
   <style>
     :root {
-      --bg: #fffdf8;
-      --text: #1f1d1a;
-      --muted: #6b665e;
-      --rule: #e4dfd4;
-      --accent: #9a4517;
-      --accent-soft: #f7ede4;
-      --warn: #8c2f39;
-      --warn-soft: #f9eaec;
+      --bg: #fbfbff;
+      --text: #1b1d2a;
+      --muted: #5c607a;
+      --rule: #dcdef0;
+      --accent: #2450b5;
+      --accent-soft: #e8eefc;
+      --warn: #6b2fa0;
+      --warn-soft: #f2e9fb;
       --ok: #2f6b3a;
       --ok-soft: #e7f2e9;
-      --code-bg: #f3efe6;
+      --code-bg: #eff0f9;
       --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #171614;
-        --text: #e9e5dc;
-        --muted: #a49e93;
-        --rule: #36332e;
-        --accent: #eaa77a;
-        --accent-soft: #2c231d;
-        --warn: #f0a3ac;
-        --warn-soft: #2f1f22;
+        --bg: #14151f;
+        --text: #e4e6f5;
+        --muted: #9da1bd;
+        --rule: #2f3247;
+        --accent: #8fb2ff;
+        --accent-soft: #1d2540;
+        --warn: #c9a2f5;
+        --warn-soft: #281f3a;
         --ok: #9fd3a8;
         --ok-soft: #1c2a1f;
-        --code-bg: #23211e;
+        --code-bg: #1f2130;
       }
     }
     * { box-sizing: border-box; }
@@ -70,6 +70,8 @@
     .box > :first-child { margin-top: 0; }
     .box > :last-child { margin-bottom: 0; }
     .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .definition { border: 2px solid var(--accent); background: var(--accent-soft); }
+    .definition .label { color: var(--accent); }
     .mission { background: var(--accent-soft); }
     .mission .label { color: var(--accent); }
     .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
@@ -197,6 +199,12 @@
     </figure>
 
     <!-- A misconception where it bites: name it, say why it is tempting, show why it is wrong. -->
+    <!-- A definition box: one per important term, where it first appears. -->
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>{{TERM}}:</strong> {{ONE PLAIN SENTENCE}}</p>
+    </div>
+
     <div class="box misconception">
       <span class="label">A common mix-up</span>
       <p>{{THE WRONG IDEA, WHY IT IS TEMPTING, AND THE EXAMPLE THAT SHOWS WHAT IS TRUE}}</p>

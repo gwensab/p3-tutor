@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: what makes it an agent is the loop, where the model picks actions, they get run, and the results come back."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model only outputs a request naming the tool and its arguments, and the program around it does the running."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked \"No change\", expecting more steps to fix the bug eventually. That's tempting, since retrying sometimes works, but here the agent keeps making the same edit and getting the same failing test, so it has nothing new to work from. The best safeguard is a step limit in the program. For example, with a limit of 10, the loop stops after step 10 and reports the edit and the failure to your team, instead of paying for more model calls. For any agent, ask: what makes it stop if it never succeeds?"
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right: three calls request tools and a fourth writes the answer. But the model never runs a tool, not even one per call. In call 1 it only writes a request for check_calendar; your program runs it and sends the result into call 2, and the same happens for the other two tools. This matters because your team's code has to do the running. When you trace a loop, label each step \"model asks\" or \"program runs\"."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the result goes into the model's next input, so the model can use it to decide what to do next."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name does help, so that part is right. What's missing is that the program also gives the model a description of what each tool does and what inputs it takes. A name alone can mislead: \"check_training_record\" doesn't say whether it looks up one student's completed training or which machines require training. A line like \"Returns the machines this student is trained on\" settles it. When you write a makerspace tool, give it a name, a purpose and its parameters."
+    }
+  ],
+  "summary": "You have these down: what makes a system an agent (q1), that the model outputs a tool request (q2), and that results go back to the model (q5).\n\nReview: stopping conditions (q3), and who runs the tools (q4). On q4 your reason still has the model running them, although your q2 pick says it only asks. Also remember tool descriptions, not just names (q6).\n\nNext step: sketch the loop for \"Book the laser cutter Friday at 3\", mark each step \"model asks\" or \"program runs\", and write down the step limit that would stop it."
+}

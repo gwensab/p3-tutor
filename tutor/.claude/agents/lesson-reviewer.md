@@ -48,7 +48,9 @@ Open the sources the lesson cites, and search for any claim they do not support.
 
 - Paragraphs are short and plain, with bullet points where they help, as `PREFERENCES.md` asks.
 - Report repetition, filler, and passages that are long or hard to read.
-- Visible text is near 150 words per requested minute.
+- Visible text is near 120 words per requested minute.
+- Each important term's definition sits in a definition box where the term first appears.
+- A sentence just before or after each definition box uses the term itself, in bold. Report each box without one.
 - The page has both meta tags, loads nothing from the web, and closes with the primary source and an invitation to ask questions.
 
 ## Report

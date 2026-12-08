@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop of choosing an action, running it and feeding the result back is what makes a system an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked that the model opens the booking system and reads the entries itself. It's an easy picture to have, since chat apps hide the middle steps, but a model only takes text in and writes text out. Here it writes a request: call check_calendar with the laser cutter and tomorrow's date (option c). Your program then runs the function, gets the bookings, and sends them back as text. In your sketches, label every step \"model\" or \"program\"."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit is a stopping condition in the program, so a repeating agent ends and reports back."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, with the model running all three tools itself. The model can't run tools: each time, it stops after writing a request, and the program does the work. Seeing a result takes a new model call. So: call 1 requests check_calendar, call 2 requests search_manuals, call 3 requests check_training_record, and call 4 writes the answer. That's 4 calls. For your budget, count one call per tool request, plus one for the answer, when each call requests one tool."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right: the result goes back to the model. The question also asked why, and that part is missing. The program adds the result to the model's input and calls it again, so the model can choose its next step or answer. For example, after the calendar shows 3 pm is free, the model still needs to read that before it can check training or reply. Next time, answer both \"what\" and \"why\"."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model gets each tool's name and description and picks the one that fits. The added claim that it remembers past picks on its own is wrong. A model knows only its training plus the text in its current input, so Monday's choice of check_calendar is gone on Friday. If you want the assistant to use past choices, your program has to save them and put them into the input. Next, list what the model receives for a Friday question and check whether Monday's choice is in it."
+    }
+  ],
+  "summary": "You have down: what makes a system an agent (q1), why it needs a step limit (q3), and that tools are picked from their descriptions (q6).\nReview first: the model only writes requests; your program runs the tools, and each result needs another model call (q2, q4, q5).\nAlso review: the model does not remember earlier sessions by itself (q6).\nNext step: trace \"Is the laser cutter free tomorrow at 3 pm, and do I need training?\" on paper, marking each step \"model\" or \"program\" and counting the model calls."
+}

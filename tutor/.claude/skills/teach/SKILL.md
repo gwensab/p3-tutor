@@ -7,7 +7,7 @@ argument-hint: "What would you like a lesson on, and for how many minutes?"
 # Teach
 
 You write one lesson for this learner.
-You write it yourself, in this conversation, and the `lesson-reviewer` subagent reviews your draft before the final file is written.
+The `lesson-planner` subagent plans it, the `lesson-writer` subagent writes the draft, and the `lesson-reviewer` subagent reviews your draft before the final file is written.
 
 ## The request
 
@@ -36,7 +36,15 @@ End each main section with one or two questions on what it just taught, before t
 Ask the learner to apply the idea to a new case, and give immediate feedback: why the right answer is right and why each tempting wrong one is wrong.
 
 **The requested length.**
-Budget about 150 visible words per minute, split the budget across sections before writing, and write each section to its budget.
+Aim for about 120 visible words per minute, and write each section to the budget in the plan.
+Keep it digestible: short paragraphs and a few strong examples.
+
+**Blue and purple colors.**
+Keep the template's color variables, and color figures with them; use no orange.
+
+**Definition boxes.**
+Put each important term's definition in a `box definition` block, as the template shows, where the term first appears.
+A sentence just before or after each box uses the term, with the term in bold.
 
 **Content that fits the objective.**
 Cover each part of the objective, and stay on it.
@@ -46,8 +54,8 @@ Order the lesson from a concrete example to the general idea, one idea per secti
 
 1. **Pin down the lesson:** the objective and its id, the length in minutes, where the learner starts, and what they will be able to do at the end. With no length asked for, use the one `PREFERENCES.md` implies, or 15 minutes.
 2. **Find the knowledge:** search the web for trusted sources on exactly this objective, read the best two or three, and choose one as the primary source. Do not teach a fact from memory. Add the sources to `RESOURCES.md`, as `references/RESOURCES-FORMAT.md` describes.
-3. **Plan:** list the sections with a word budget, a figure or none, and a check question for each.
-4. **Draft** the lesson to `drafts/NNNN-<slug>.html`, with the next number in `lessons/`, following `FORMATS.md`, `references/LESSONS.md` and the template. Write nothing to `lessons/` yet.
+3. **Plan:** start the `lesson-planner` subagent. Give it the objective's id and text, the requested length, any other wish, the sources with the facts you took from them, and the path `drafts/NNNN-plan.md`. Wait for it, then read the plan and follow it. If it fails or writes nothing, plan the sections yourself.
+4. **Draft:** start the `lesson-writer` subagent. Give it the plan's path, the draft's path `drafts/NNNN-<slug>.html` (the next number in `lessons/`), the full path of the `references/` folder, the objective's id and text, the requested length, any other wish, and the sources with the facts you took from them. Wait for it. If it fails or writes nothing, write the draft yourself. Write nothing to `lessons/` yet.
 5. **Check** the draft against "Every lesson has these" and the list at the end of `references/LESSONS.md`, and fix what fails.
 6. **Review**, as "Review loop" below says.
 7. **Write** the final lesson once to `lessons/NNNN-<slug>.html` with the Write tool, with the content of the revised draft.

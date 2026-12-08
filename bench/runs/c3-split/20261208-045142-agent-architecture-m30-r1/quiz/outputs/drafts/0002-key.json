@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c", "rationale": "Only here does the model decide what happens next. In the others the next step is fixed in advance, even when a model reads something or a step repeats."},
+    {"id": "q2", "answer": "a workflow", "accepted": ["workflow", "a fixed workflow", "fixed workflow", "a routing workflow", "routing workflow", "routing", "a router"], "rationale": "The model only supplies a label; the paths for each label are written in code, so the code owns the control flow."},
+    {"id": "q3", "answer": "a", "rationale": "Reserving has the same known steps every time. In the other requests, what to do next depends on what is found or decided along the way."},
+    {"id": "q4", "answer": 6, "tolerance": 0, "rationale": "Workflow: 300 x 2 = 600 calls; agent: 100 x 6 = 600 calls; 1200 x 0.5 cents = 600 cents = 6 dollars. 12 means an agent was used for everything, 4 a workflow for everything, and 600 is in cents."},
+    {"id": "q5", "answer": "d", "rationale": "An agent fits when the next step cannot be fixed in advance. A set order, strict rules, or several calls in a row are all handled by a workflow."},
+    {"id": "q6", "answer": "b", "rationale": "1 is true because code controls the order; 2 is false because workflows routinely contain model calls; 3 is true because the number of calls on each path is set by code; 4 is true because the paths are predefined."}
+  ]
+}

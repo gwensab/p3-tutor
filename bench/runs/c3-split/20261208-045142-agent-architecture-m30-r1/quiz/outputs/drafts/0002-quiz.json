@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for the makerspace assistant. In a workflow, the steps follow paths fixed in code; in an agent, the model directs its own steps. Which design is an agent?",
+      "options": [
+        {"id": "a", "text": "A search runs, the model reads the pages, and one answer is always sent"},
+        {"id": "b", "text": "A draft is written, the model checks it, and one rewrite always follows"},
+        {"id": "c", "text": "A result comes back, the model reads it, and it chooses what to do next"},
+        {"id": "d", "text": "A date comes back, a format check fails, and the same request is re-sent"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A model labels each message \"booking\" or \"question\". Python code then runs a preset series of steps for that label. The model's output affects what happens, yet this is not an agent. What is this kind of system called?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant will handle the four requests below. Which one would gain the least from letting the model choose its own steps?",
+      "options": [
+        {"id": "a", "text": "Reserve the laser cutter for a trained student on Friday at 3 pm"},
+        {"id": "b", "text": "Find out why a student's 3D prints keep peeling off the bed"},
+        {"id": "c", "text": "Help a student turn a rough lamp idea into a plan for building it"},
+        {"id": "d", "text": "Work out whether an unusual material is safe on any of our machines"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Of 400 requests, 300 are routine bookings with fixed steps and 100 are open-ended troubleshooting. A workflow uses 2 model calls per request; an agent averages 6. Each call costs 0.5 cents. You use an agent only where the steps are unpredictable. What is the total cost in dollars?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate wants to use an agent, not a fixed workflow, for one feature. Which feature gives the best reason to do so?",
+      "options": [
+        {"id": "a", "text": "A sign-up that collects four details in the same order from everyone"},
+        {"id": "b", "text": "A booking cancellation that must follow the same rules every time"},
+        {"id": "c", "text": "A weekly summary that is long and needs three model calls in a row"},
+        {"id": "d", "text": "A repair helper whose each check depends on what the last one showed"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "You are preparing to defend a fixed booking workflow at your design review.\n1. Code can force a training check to run before every booking.\n2. A fixed workflow cannot include any calls to a model.\n3. Its cost per request is easier to predict than an agent's.\n4. Its paths are easier to test, because they are set in advance.\nWhich statements are correct?",
+      "options": [
+        {"id": "a", "text": "1 and 4 only"},
+        {"id": "b", "text": "1, 3 and 4 only"},
+        {"id": "c", "text": "2 and 3 only"},
+        {"id": "d", "text": "1, 2 and 4 only"}
+      ]
+    }
+  ]
+}

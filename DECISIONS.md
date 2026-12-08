@@ -37,7 +37,8 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+The teach loop was not worth the extra tokens from c1 to c2. In c1-skills the token cost of teach was 724k while the c2-revicw cost was 1.89M. This cost increase of more than double resulted in a nearly identical result. There was not enough improvement in the lesson page to warrant that. A few things the reviewer caught were check questions were wording gave away the answer and a token figure being reversed. 
+The quiz loop was worth the extra tokens from c1 to c2. In c1-skills the token cost of quiz was 420k while the c2-review was 747k tokens. This cost increase is less than double and had improvements in some areas. While difficulty and wording were not quite as clear, the coverage of topics was a lot better. The reviewer caught that some questions were too easy to guess.
 
 ---
 
@@ -47,8 +48,7 @@ TODO: your answer to prompt 2.
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
-
+The cost of tutor and all jobs was actually slightly cheaper for c3 than c2. The output tokens went from 124.8k to 108.8k on the teach run. I think the lesson also improved between these runs. Its score went from some 4's to all 5s for its technical correctness, pedagogy, alignment with the goal, and overall quality. I would pay this price again because its a lower cost for a better result.
 ---
 
 ## 4. `final`: what you kept, what you dropped, and a change that did not pay

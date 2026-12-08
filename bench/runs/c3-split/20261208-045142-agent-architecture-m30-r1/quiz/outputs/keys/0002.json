@@ -1,0 +1,11 @@
+{
+  "id": "0002",
+  "items": [
+    {"id": "q1", "answer": "c", "rationale": "Only here does the model decide what happens next. In the others the model supplies text, but code decides the next step, including any repeat."},
+    {"id": "q2", "answer": "the code", "accepted": ["code", "the program", "program", "the python code", "python code", "python", "the python"], "rationale": "The model only supplies a score; the code decides what each score leads to and allows just one rewrite. Answering the model confuses output that feeds a branch with the model directing the process."},
+    {"id": "q3", "answer": "a", "rationale": "Sending the named machine's safety sheet has the same known steps every time. In the other tasks, what to do next depends on what is found or decided along the way."},
+    {"id": "q4", "answer": 6, "tolerance": 0, "rationale": "Bookings use a workflow (300 x 2 = 600 calls) and fault reports an agent (100 x 6 = 600 calls); 1200 x 0.5 cents = 6 dollars. 12 means an agent for everything, 4 a workflow for everything, and 600 is in cents."},
+    {"id": "q5", "answer": "d", "rationale": "The problems, and so the steps, cannot be listed in advance, which is where an agent fits. The other three follow steps that can be written into code."},
+    {"id": "q6", "answer": "b", "rationale": "1 is true because code controls the order; 2 is false because model calls, data and tools can still be wrong inside a fixed path; 3 is true because code limits which calls happen; 4 is true because the paths are predefined."}
+  ]
+}

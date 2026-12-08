@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for the makerspace assistant. Workflows and agents differ in who owns the control flow, meaning who decides the next step. Which design is an agent?",
+      "options": [
+        {"id": "a", "text": "The model pulls a date from a message, and code then checks the calendar"},
+        {"id": "b", "text": "The model reads manual pages that code found, and code sends its answer"},
+        {"id": "c", "text": "The model reads a calendar result and picks which tool to use next"},
+        {"id": "d", "text": "The model returns a badly formed date, and code asks again, up to 3 times"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A model scores each draft reply from 1 to 5. Python code sends drafts scoring under 4 back for one rewrite, and sends the rest to the student. What owns the control flow here: the model or the code?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant will handle the four tasks below. Which one would gain the least from letting the model choose its own steps?",
+      "options": [
+        {"id": "a", "text": "Email a student the safety sheet for the machine named on their form"},
+        {"id": "b", "text": "Find why a student's 3D print keeps peeling off the printer bed"},
+        {"id": "c", "text": "Help a student turn a rough lamp sketch into a plan they can build"},
+        {"id": "d", "text": "Work out which of your machines can safely cut a student's odd material"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "You get 300 bookings, each needing the same training check, calendar check and booking. You also get 100 fault reports, where each next check depends on what the last one found. A workflow uses 2 model calls per request, an agent 6, at 0.5 cents per call. Using a workflow wherever steps can be set in advance, and an agent elsewhere, what is the total cost in dollars?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate wants to use an agent, not a fixed workflow, for one feature. Which feature gives the best reason to do so?",
+      "options": [
+        {"id": "a", "text": "A sign-up that asks each new member for a name, major and training date"},
+        {"id": "b", "text": "A cancellation that frees a slot and emails the next student waiting"},
+        {"id": "c", "text": "A weekly report that sums up bookings, then faults, then supplies"},
+        {"id": "d", "text": "A project helper that digs into whatever problem a student's build hits"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "You are preparing to defend a fixed booking workflow at your design review.\n1. Code can force a training check to run before every booking.\n2. It cannot make mistakes, because its steps are set in code.\n3. Its cost per request is easier to predict than an agent's.\n4. Its paths are easier to test, because they are set in advance.\nWhich statements are correct?",
+      "options": [
+        {"id": "a", "text": "1 and 4 only"},
+        {"id": "b", "text": "1, 3 and 4 only"},
+        {"id": "c", "text": "2 and 3 only"},
+        {"id": "d", "text": "1, 2 and 4 only"}
+      ]
+    }
+  ]
+}

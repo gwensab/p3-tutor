@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fbfbff; --text: #1b1d2a; --rule: #dcdef0; --accent: #2450b5; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #14151f; --text: #e4e6f5; --rule: #2f3247; --accent: #8fb2ff; } }
+    @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; } }
+    body { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1rem; background: var(--bg); color: var(--text); font-family: Georgia, serif; line-height: 1.5; }
+    h2 { color: var(--accent); font-size: 1.15rem; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>.</p>
+
+  <h2>Where each thing goes</h2>
+  <table>
+    <tr><th>Information</th><th>Lives in</th><th>Enters context</th></tr>
+    <tr><td>Current conversation</td><td>History list</td><td>Every call</td></tr>
+    <tr><td>Safety rules</td><td>Team file</td><td>Every session, up front</td></tr>
+    <tr><td>Student notes (dated facts)</td><td>One file per student</td><td>Session start</td></tr>
+    <tr><td>Manuals</td><td>Chunked, indexed files</td><td>When needed</td></tr>
+    <tr><td>Bookings</td><td>Booking calendar</td><td>Looked up fresh</td></tr>
+  </table>
+
+  <h2>History getting long</h2>
+  <ol>
+    <li>Keep the problem, key facts and what was tried.</li>
+    <li>Clear old bulky tool results, leaving a short stub.</li>
+    <li>Still near the limit? Compact: summarize and start a fresh window.</li>
+  </ol>
+
+  <h2>Retrieval</h2>
+  <p>Split into chunks, index, search, add the top K. Embeddings match meaning; BM25 matches exact words and codes. A short context added to each chunk reduces misses.</p>
+
+  <h2>Cost</h2>
+  <p>Session input cost = (sum of input tokens over all calls) / 1,000,000 &times; price per million. Old text is counted again on every later call. This leaves out output tokens and caching.</p>
+</body>
+</html>
