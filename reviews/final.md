@@ -35,7 +35,7 @@ We need a guard to keep keys from the main conversation. Otherwise the run looks
 
 **Live tries:**
 
-TODO: one line that points at your three learning sessions under Learning sessions below, and names anything else you tried with `final`.
+For learning session 1, I used a topic I have recently learned about in class. This was less helpful than I wanted it to be because the topics and design choices didnt match up with those from my class. Overall was a good lesson though
 
 ### Lesson
 
@@ -113,11 +113,11 @@ I think that all of the different systems performed well and met expectations. O
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 12/8/2026
 
-**Topic:** TODO
+**Topic:** computer vision motion detection
 
-TODO
+I ran teach, tutor, quiz, and grade. The lesson was very helpful and so was the tutor. Both of these behaved as expected. One thing I didnt love was the quiz. I think the questions were a bit too specific to the lesson and shouldve covered the topic more broadly. This is something I would change so that students can get a better understanding of topics in general before going into too much detail.
 
 ### Session 2
 
@@ -139,7 +139,15 @@ TODO
 
 ### computer-vision
 
-TODO (for each job what it did better and why, with something for both runs)
+(for each job what it did better and why, with something for both runs)
+
+teach: Good use of definitions and check yourself questions. Nice diagrams (eg. figure 1) and use of code too. I like the types of examples used (eg. "Think of a fixed camera on a ski lift:"). 
+
+tutor: Explained the concept of gaussian blur and its applications well, providing a code and verbal example. Correctly prevented itself from directly giving the answer to a quiz question.
+
+quiz: The wording directly referenced parts of the lesson. It was broken up evenly across topics and the question formats were good. 
+
+grade: The correct answers are graded well, they are a great length now. Wrong or partial answers are also a better length without sacrificing meaningful examples.
 
 ### TODO: your second test topic's id
 
