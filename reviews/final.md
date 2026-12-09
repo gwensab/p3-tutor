@@ -115,7 +115,7 @@ I think that all of the different systems performed well and met expectations. O
 
 **Date:** 12/8/2026
 
-**Topic:** computer vision motion detection
+**Topic:** computer-vision, motion detection
 
 I ran teach, tutor, quiz, and grade. The lesson was very helpful and so was the tutor. Both of these behaved as expected. One thing I didnt love was the quiz. I think the questions were a bit too specific to the lesson and shouldve covered the topic more broadly. This is something I would change so that students can get a better understanding of topics in general before going into too much detail.
 
@@ -137,7 +137,7 @@ TODO
 
 ## Test topics
 
-### computer-vision, motion detection 
+### computer-vision 
 
 (for each job what it did better and why, with something for both runs)
 
