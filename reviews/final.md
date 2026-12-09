@@ -137,7 +137,7 @@ TODO
 
 ## Test topics
 
-### computer-vision
+### computer-vision, motion detection 
 
 (for each job what it did better and why, with something for both runs)
 
