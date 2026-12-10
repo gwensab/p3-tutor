@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="20">
+  <meta name="p3-objective" content="O1">
+  <title>Motion detection from a static camera</title>
+  <style>
+    :root {
+      --bg: #fbfbff; --text: #1b1d2a; --muted: #5c607a; --rule: #dcdef0;
+      --accent: #2450b5; --accent-soft: #e8eefc; --warn: #6b2fa0; --warn-soft: #f2e9fb; --code-bg: #eff0f9;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14151f; --text: #e4e6f5; --muted: #9da1bd; --rule: #2f3247;
+        --accent: #8fb2ff; --accent-soft: #1d2540; --warn: #c9a2f5; --warn-soft: #281f3a; --code-bg: #1f2130;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    .kicker, .label, .meta, figcaption, summary, th, footer.closing { font-family: var(--sans); }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .definition { border: 2px solid var(--accent); background: var(--accent-soft); }
+    .definition .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 20 minutes</div>
+    <h1>Motion detection from a static camera</h1>
+    <p class="lead">By the end of this lesson you can detect motion with frame differencing and background subtraction, and choose between them.</p>
+    <div class="meta"><span>Objective O1</span><span>About 20 minutes</span></div>
+  </header>
+
+  <section id="s1">
+    <h2>1. What moved?</h2>
+    <p>Picture a camera bolted beside a soccer pitch. One player in a bright kit (pixel value 200) runs across darker grass (value 50). You want the computer to answer one question per pixel: is this part of something that does not belong to the usual scene?</p>
+    <p>The answer is a <strong>foreground mask</strong>: a second image, the same size as the frame, that is white on the player and black on the grass (<a href="https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html">OpenCV tutorial</a>).</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Foreground mask:</strong> a black-and-white image where white pixels mark the foreground: what is moving, or differs from the background.</p>
+    </div>
+    <p>Both methods here assume the camera is <em>static</em>. Then a pixel at one position keeps looking at the same patch of the world, so a change in its value suggests something there changed. If the camera panned, the pitch lines and grass would shift between frames and "change" too.</p>
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Your camera stays on its pole but slowly auto-zooms during the match. Can you still trust the mask?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>No. Zooming makes each pixel position look at a different patch of the world, so pitch lines get marked as motion. "Yes, the camera did not move" is tempting, but what matters is that each pixel keeps seeing the same patch.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>2. Frame differencing</h2>
+    <p>Shrink the camera image to one row of 12 pixels, numbered 0 to 11. The player is 4 pixels wide and moves 3 pixels per frame.</p>
+    <ul>
+      <li>Previous frame (t-1): the player covers pixels 1 to 4.</li>
+      <li>Current frame (t): the player covers pixels 4 to 7.</li>
+    </ul>
+    <p>Subtract the two, pixel by pixel:</p>
+    <ul>
+      <li>Pixel 0: grass both times, |50 - 50| = 0.</li>
+      <li>Pixels 1 to 3: player, then grass, |50 - 200| = 150.</li>
+      <li>Pixel 4: player both times, |200 - 200| = 0.</li>
+      <li>Pixels 5 to 7: grass, then player, |200 - 50| = 150.</li>
+      <li>Pixels 8 to 11: grass both times, 0.</li>
+    </ul>
+    <p>Comparing each frame with the previous one is called <strong>frame differencing</strong> (<a href="https://medium.com/@itberrios6/introduction-to-motion-detection-part-1-e031b0bb9bb2">intro to motion detection</a>).</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Frame differencing:</strong> finding motion by subtracting one frame from the next.</p>
+    </div>
+    <p>In general, for the pixel at (x, y):</p>
+    <pre><code>D(x,y)    = |I_t(x,y) - I_{t-1}(x,y)|
+mask(x,y) = 255 if D(x,y) &gt; T, else 0</code></pre>
+    <p><strong>Why the absolute value?</strong> A pixel getting darker is as much a change as one getting brighter. Image pixels are usually <code>uint8</code> (whole numbers 0 to 255), which cannot hold -150, so use <code>cv.absdiff</code> instead of plain subtraction.</p>
+    <p><strong>Why a cutoff?</strong> Pixel values wobble a little even when nothing moves. The <strong>threshold</strong> T = 25 ignores the wobble on the grass and keeps the 150-sized jumps made by the player.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Threshold:</strong> the cutoff a difference must exceed to count as motion.</p>
+    </div>
+    <p>You pick T by trying values on your own video; about 25 is a common start. Set it to 1 and almost any flicker gets flagged. Set it very high and a player whose kit is close to the grass in brightness disappears. The comparison is strict: <code>cv.THRESH_BINARY</code> marks only values <em>greater than</em> T.</p>
+    <figure>
+      <svg viewBox="0 0 640 190" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A 12-pixel row in frame t-1, frame t, and the difference mask</title>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="4" y="52">t-1</text><text x="4" y="102">t</text><text x="4" y="152">mask</text>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" fill="currentColor">
+          <text x="122" y="18">0</text><text x="166" y="18">1</text><text x="210" y="18">2</text><text x="254" y="18">3</text><text x="298" y="18">4</text><text x="342" y="18">5</text><text x="386" y="18">6</text><text x="430" y="18">7</text><text x="474" y="18">8</text><text x="518" y="18">9</text><text x="562" y="18">10</text><text x="606" y="18">11</text>
+        </g>
+        <g style="fill: var(--accent)">
+          <rect x="144" y="28" width="176" height="36"/>
+          <rect x="276" y="78" width="176" height="36"/>
+        </g>
+        <rect x="100" y="128" width="528" height="36" fill="#000"/>
+        <g fill="#fff">
+          <rect x="144" y="128" width="132" height="36"/>
+          <rect x="320" y="128" width="132" height="36"/>
+        </g>
+        <g fill="none" style="stroke: var(--muted)">
+          <path d="M100,28H628M100,64H628M100,78H628M100,114H628M100,128H628M100,164H628"/>
+          <path d="M100,28v36M144,28v36M188,28v36M232,28v36M276,28v36M320,28v36M364,28v36M408,28v36M452,28v36M496,28v36M540,28v36M584,28v36M628,28v36"/>
+          <path d="M100,78v36M144,78v36M188,78v36M232,78v36M276,78v36M320,78v36M364,78v36M408,78v36M452,78v36M496,78v36M540,78v36M584,78v36M628,78v36"/>
+          <path d="M100,128v36M144,128v36M188,128v36M232,128v36M276,128v36M320,128v36M364,128v36M408,128v36M452,128v36M496,128v36M540,128v36M584,128v36M628,128v36"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" fill="currentColor">
+          <text x="122" y="52">50</text><text x="342" y="52">50</text><text x="386" y="52">50</text><text x="430" y="52">50</text><text x="474" y="52">50</text><text x="518" y="52">50</text><text x="562" y="52">50</text><text x="606" y="52">50</text>
+          <text x="122" y="102">50</text><text x="166" y="102">50</text><text x="210" y="102">50</text><text x="254" y="102">50</text><text x="474" y="102">50</text><text x="518" y="102">50</text><text x="562" y="102">50</text><text x="606" y="102">50</text>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" style="fill: var(--bg)">
+          <text x="166" y="52">200</text><text x="210" y="52">200</text><text x="254" y="52">200</text><text x="298" y="52">200</text>
+          <text x="298" y="102">200</text><text x="342" y="102">200</text><text x="386" y="102">200</text><text x="430" y="102">200</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. White mask cells are marked as motion: pixels 1 to 3 and 5 to 7. Notice that pixel 4 is not.</figcaption>
+    </figure>
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>A pixel goes from 60 to 85 and T = 25. Is it marked?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>No. The difference is exactly 25, and the mask needs a difference greater than 25. If you said yes, you used "at least" instead of "greater than".</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>3. Ghosts, holes and stopped players</h2>
+    <p>Look at the mask in Figure 1 again. The player is on pixels 4 to 7, but the mask says 1 to 3 and 5 to 7. It shows <em>what changed</em>, not <em>where the object is</em>.</p>
+    <ul>
+      <li><strong>Pixels 1 to 3:</strong> where the player <em>was</em>. Grass reappeared, so the values changed.</li>
+      <li><strong>Pixel 4:</strong> a hole. The player covered it in both frames, so 200 minus 200 is zero.</li>
+      <li><strong>Pixels 5 to 7:</strong> the newly covered area.</li>
+    </ul>
+    <p>On screen, the false patch on pixels 1 to 3 is called a <strong>ghost</strong>: it trails behind the player although nobody is there.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Ghost:</strong> a false detection where the object used to be.</p>
+    </div>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>"The mask is the player's shape." It is really the pattern of change. When the player stands still for a free kick, D is near 0 on them, and they vanish from the mask (<a href="https://medium.com/@abbessafa1998/motion-detection-techniques-with-code-on-opencv-18ed2c1acfaf">source</a>).</p>
+    </div>
+    <p>To remove the ghost, wait for one more frame. At t+1 the player is on pixels 7 to 10. <strong>Three-frame differencing</strong> makes one mask for (t-1, t) and one for (t, t+1), then keeps only pixels marked in <em>both</em> (a logical AND).</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Three-frame differencing:</strong> keeping only pixels that changed in both of two consecutive differences.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 640 325" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Three frames, two difference masks, and their AND</title>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="4" y="46">t-1</text><text x="4" y="90">t</text><text x="4" y="134">t+1</text>
+          <text x="4" y="194">diff A</text><text x="4" y="238">diff B</text><text x="4" y="298">A AND B</text>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" fill="currentColor">
+          <text x="122" y="16">0</text><text x="166" y="16">1</text><text x="210" y="16">2</text><text x="254" y="16">3</text><text x="298" y="16">4</text><text x="342" y="16">5</text><text x="386" y="16">6</text><text x="430" y="16">7</text><text x="474" y="16">8</text><text x="518" y="16">9</text><text x="562" y="16">10</text><text x="606" y="16">11</text>
+        </g>
+        <g style="fill: var(--accent)">
+          <rect x="144" y="24" width="176" height="32"/>
+          <rect x="276" y="68" width="176" height="32"/>
+          <rect x="408" y="112" width="176" height="32"/>
+        </g>
+        <g fill="#000">
+          <rect x="100" y="172" width="528" height="32"/>
+          <rect x="100" y="216" width="528" height="32"/>
+          <rect x="100" y="276" width="528" height="32"/>
+        </g>
+        <g fill="#fff">
+          <rect x="144" y="172" width="132" height="32"/>
+          <rect x="320" y="172" width="132" height="32"/>
+          <rect x="276" y="216" width="132" height="32"/>
+          <rect x="452" y="216" width="132" height="32"/>
+          <rect x="320" y="276" width="88" height="32"/>
+        </g>
+        <g fill="none" style="stroke: var(--muted)">
+          <path d="M100,24H628M100,56H628M100,68H628M100,100H628M100,112H628M100,144H628M100,172H628M100,204H628M100,216H628M100,248H628M100,276H628M100,308H628"/>
+          <path d="M100,24v32M144,24v32M188,24v32M232,24v32M276,24v32M320,24v32M364,24v32M408,24v32M452,24v32M496,24v32M540,24v32M584,24v32M628,24v32"/>
+          <path d="M100,68v32M144,68v32M188,68v32M232,68v32M276,68v32M320,68v32M364,68v32M408,68v32M452,68v32M496,68v32M540,68v32M584,68v32M628,68v32"/>
+          <path d="M100,112v32M144,112v32M188,112v32M232,112v32M276,112v32M320,112v32M364,112v32M408,112v32M452,112v32M496,112v32M540,112v32M584,112v32M628,112v32"/>
+          <path d="M100,172v32M144,172v32M188,172v32M232,172v32M276,172v32M320,172v32M364,172v32M408,172v32M452,172v32M496,172v32M540,172v32M584,172v32M628,172v32"/>
+          <path d="M100,216v32M144,216v32M188,216v32M232,216v32M276,216v32M320,216v32M364,216v32M408,216v32M452,216v32M496,216v32M540,216v32M584,216v32M628,216v32"/>
+          <path d="M100,276v32M144,276v32M188,276v32M232,276v32M276,276v32M320,276v32M364,276v32M408,276v32M452,276v32M496,276v32M540,276v32M584,276v32M628,276v32"/>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Top: where the player is. Middle: diff A compares t-1 with t, diff B compares t with t+1. Bottom: only pixels 5 and 6 survive.</figcaption>
+    </figure>
+    <p>The ghost is gone, but you only get part of the player (pixels 5 and 6 out of 4 to 7). You also need the next frame before you can answer for this one, so there is one frame of delay.</p>
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>A faster player, still 4 pixels wide, covers pixels 1 to 4 and then 6 to 9. What does the two-frame mask show, and is there a hole?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Pixels 1 to 4 (the ghost) and 6 to 9 (the player). No hole, because no pixel was covered in both frames. "There is always a hole" is wrong: it needs the two positions to overlap.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>4. The OpenCV differencing pipeline</h2>
+    <p>A real soccer clip is noisier than our row, so you wrap the formula in some cleanup. This is one common choice of steps.</p>
+    <pre><code>import cv2 as cv
+import numpy as np
+
+cap = cv.VideoCapture("match.mp4")
+ok, frame = cap.read()
+prev = cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
+kernel = np.ones((3, 3), np.uint8)
+
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    gray = cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
+    diff = cv.absdiff(gray, prev)
+    _, mask = cv.threshold(diff, 25, 255, cv.THRESH_BINARY)
+    mask = cv.erode(mask, kernel)
+    mask = cv.dilate(mask, kernel)
+    contours, _ = cv.findContours(
+        mask, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE)
+    for c in contours:
+        x, y, w, h = cv.boundingRect(c)
+        cv.rectangle(frame, (x, y), (x + w, y + h), (255, 0, 0), 2)
+    cv.imshow("motion", frame)
+    if cv.waitKey(30) == ord("q"):
+        break
+    prev = gray   # today's frame is tomorrow's "previous"</code></pre>
+    <p>Flickering grass leaves tiny white dots in the mask. <strong>Erosion</strong> shrinks every white region so the dots disappear, and <strong>dilation</strong> then grows the player's surviving patch back.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Erosion and dilation:</strong> shrinking white regions to remove specks, then growing them back.</p>
+    </div>
+    <p>After cleanup, <code>findContours</code> traces each <strong>contour</strong> around what is left of the player, and the loop draws a box around it.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Contour:</strong> the outline of a white region in the mask.</p>
+    </div>
+    <p>Why each choice is there:</p>
+    <ul>
+      <li><strong>Grayscale first:</strong> it gives one number per pixel, so one threshold is enough.</li>
+      <li><strong>Difference and threshold:</strong> the formula from section 2.</li>
+      <li><strong>3x3 kernel</strong> (the neighborhood examined): a gentle start. Larger removes bigger specks but can erase a distant player.</li>
+      <li><strong>Boxes:</strong> turn white pixels into "something is here".</li>
+    </ul>
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>What goes wrong if <code>prev</code> is never updated inside the loop?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Every frame is compared with the first one. Anything that differs from that first picture stays marked, even if it stopped moving long ago. "Nothing is detected" is wrong, since differences from frame one can still exceed T.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>5. Background subtraction</h2>
+    <p>What if you compared against the <em>empty pitch</em> instead of the last frame? Suppose the program has learned that all 12 pixels are normally 50. At time t, only pixels 4 to 7 differ from that, by 150. The whole player is marked: no ghost, no hole. A player who has just stopped is still foreground too, because they still differ from the empty pitch.</p>
+    <p>This approach is called <strong>background subtraction</strong>.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Background subtraction:</strong> finding foreground by comparing each frame with a model of the scene without moving things.</p>
+    </div>
+    <p>That learned empty pitch is the <strong>background model</strong>, and each new frame is compared with it (<a href="https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html">OpenCV tutorial</a>).</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Background model:</strong> the program's running estimate of the scene without moving things.</p>
+    </div>
+    <p>It works in two stages: <em>background initialization</em> builds a first model, then <em>background update</em> keeps it current, because light and scenery change. Each frame does both jobs: it produces a mask and updates the model.</p>
+    <figure>
+      <svg viewBox="0 0 640 200" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Each frame is compared with the background model to give a mask, and also updates the model</title>
+        <defs>
+          <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="10" y="20" width="160" height="56" rx="8"/>
+          <rect x="240" y="20" width="160" height="56" rx="8"/>
+          <rect x="470" y="20" width="160" height="56" rx="8"/>
+          <rect x="220" y="130" width="200" height="56" rx="8" style="stroke: var(--accent)"/>
+          <line x1="170" y1="48" x2="236" y2="48" marker-end="url(#arrow3)"/>
+          <line x1="400" y1="48" x2="466" y2="48" marker-end="url(#arrow3)"/>
+          <line x1="290" y1="130" x2="290" y2="80" marker-end="url(#arrow3)"/>
+          <path d="M90,76 V158 H216" marker-end="url(#arrow3)" style="stroke: var(--accent)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="90" y="54">new frame</text>
+          <text x="320" y="54">compare</text>
+          <text x="550" y="54">mask</text>
+          <text x="320" y="164" style="fill: var(--accent)">background model</text>
+          <text x="152" y="148">update</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. The frame is used twice: once to make the mask, and once to update the model it was compared with.</figcaption>
+    </figure>
+    <p>Here is a simple way to picture the update. This is an illustration, not what OpenCV's built-in method does inside:</p>
+    <pre><code>B_new = (1 - a) * B_old + a * I</code></pre>
+    <p>Take a = 0.1, B = 50, and a player standing on that pixel (I = 200). B becomes 0.9 &times; 50 + 0.1 &times; 200 = 65, then 78.5, and keeps creeping toward 200. Once the gap is 25 or less, the player has faded into the background. With these numbers that takes 18 frames.</p>
+    <p>The number a is the <strong>learning rate</strong>: raise it and a stopped player fades sooner.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Learning rate:</strong> how fast new frames change the background model.</p>
+    </div>
+    <p>It is a trade-off:</p>
+    <ul>
+      <li><strong>High:</strong> adjusts to scene changes quickly, but absorbs stopped players quickly.</li>
+      <li><strong>Low:</strong> keeps stopped players longer, but is slow to adjust.</li>
+    </ul>
+    <p>Also watch initialization: a player standing there while the model is first built can end up as part of the "empty" pitch. Start on an empty scene when you can.</p>
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>A ball rests on one spot for ten minutes while the model keeps updating. What does the mask show there, and why?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Most likely black. Frame after frame, the update pulls the model toward the ball's value, until the ball counts as background. "White, because a ball is not grass" forgets that the model changes.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>6. MOG2 in code</h2>
+    <p>You do not have to write the update yourself. For the same soccer clip, OpenCV stores and updates the model for you (<a href="https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html">OpenCV tutorial</a>):</p>
+    <pre><code>import cv2 as cv
+
+cap = cv.VideoCapture("match.mp4")
+sub = cv.createBackgroundSubtractorMOG2(
+    history=500, varThreshold=16, detectShadows=True)
+
+while True:
+    ok, frame = cap.read()
+    if not ok:
+        break
+    mask = sub.apply(frame)   # makes the mask AND updates the model
+    # to control the update speed: sub.apply(frame, learningRate=0.005)
+    _, solid = cv.threshold(mask, 254, 255, cv.THRESH_BINARY)
+    cv.imshow("players", solid)
+    if cv.waitKey(30) == ord("q"):
+        break</code></pre>
+    <p>Here <strong>MOG2</strong> replaces both your stored previous frame and your <code>absdiff</code> line. It is an adaptive Gaussian mixture method (Zivkovic 2004, 2006). In plain words, a pixel's background can have more than one typical value, such as a corner flag flapping in front of grass.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>MOG2:</strong> OpenCV's background subtractor that models each pixel as a mix of bell-curve distributions.</p>
+    </div>
+    <p>The three values shown are OpenCV's defaults, a sensible starting point before you tune on your own video:</p>
+    <ul>
+      <li><code>history</code>: roughly how many recent frames shape the model.</li>
+      <li><code>varThreshold</code>: how far a pixel must be from the model to count; raise it to be less sensitive.</li>
+      <li><code>detectShadows</code>: kept on so shadows can be told apart from players.</li>
+    </ul>
+    <p>On a sunny day the player drags a shadow across the grass. MOG2 draws these <strong>shadow pixels</strong> gray, while the player is white.</p>
+    <div class="box definition">
+      <span class="label">Definition</span>
+      <p><strong>Shadow pixels:</strong> pixels MOG2 judges to be shadow and marks gray.</p>
+    </div>
+    <p>That is why the code thresholds at 254: only pure white (255) is greater than it, so the gray drops out.</p>
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>A mask holds 0 on grass, 127 on a shadow and 255 on a player. A teammate thresholds it at 100 and then boxes the white regions. What gets boxed?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Player and shadow, because both 127 and 255 are greater than 100. Raise the cutoff above the gray, as the 254 does. "Only the player" assumes gray is ignored automatically.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s7">
+    <h2>7. Which one should you use?</h2>
+    <p>Think of a fixed camera on a ski lift:</p>
+    <ul>
+      <li><strong>A cloud shadow suddenly sweeps the snow</strong>, and you only care about things in motion. Differencing is attractive because it forgets the old lighting almost at once.</li>
+      <li><strong>A skier has fallen and lies still.</strong> Differencing loses them. Use background subtraction with a low learning rate so they are not absorbed quickly.</li>
+    </ul>
+    <p>So ask three things: do stopped objects matter, how does the scene change, and how much computing can you afford? On cost, differencing stores one previous frame and subtracts once per pixel. MOG2 keeps and updates several distributions per pixel, so it needs more memory and work.</p>
+    <table>
+      <thead>
+        <tr><th>Question</th><th>Frame differencing</th><th>Background subtraction</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Stopped objects</td><td>Missed</td><td>Kept for a while</td></tr>
+        <tr><td>Ghosts</td><td>Yes, with two frames</td><td>Not from ordinary movement, if the model is clean</td></tr>
+        <tr><td>Shape</td><td>Can have holes</td><td>Fuller</td></tr>
+        <tr><td>Sudden light change</td><td>Recovers after one or two frames</td><td>Floods the mask until the model adapts</td></tr>
+        <tr><td>Setup and cost</td><td>Simple, cheap, no model</td><td>Needs initialization, tuning, more memory</td></tr>
+      </tbody>
+    </table>
+    <p>Neither method rescues a moving camera.</p>
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Stadium floodlights flicker between settings, and you must also keep track of a goalkeeper who stands still. Which method, and what is the catch?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Background subtraction, because the still goalkeeper is a must and differencing cannot see them. The catch: each sudden light change can flood the mask until the model adapts. Choosing differencing for the lights loses the goalkeeper entirely.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>8. Practice</h2>
+    <p>Try each one before opening the answer.</p>
+    <div class="check">
+      <span class="label">A. By hand</span>
+      <p>A 10-pixel row (0 to 9) of snow has value 180. A skier in a dark jacket (value 60) covers pixels 2 to 4 at t-1 and pixels 4 to 6 at t. With T = 25, which pixels are marked? Which are the ghost, and where is the hole?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Marked: 2, 3, 5, 6, each with a difference of 120. Pixels 2 and 3 are the ghost (the skier left). Pixel 4 is the hole (60 both times). Answering "4 to 6" gives where the skier is, not what changed.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">B. Choose and justify</span>
+      <p>A tiny battery-powered board with very little memory must report the moment a ski lift gate swings quickly. Its shape and resting position do not matter. Which method?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Frame differencing. A quick swing changes many pixels between frames, and the cost is one stored frame and one subtraction per pixel. MOG2 would also see the swing, but spends memory and power on a model you do not need.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">C. Choose and justify</span>
+      <p>You want outlines of players waiting for a corner kick. Which method?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Background subtraction with a low learning rate, initialized on an empty pitch. Waiting players barely change between frames, but they differ from the empty pitch. Differencing would outline only the fidgeting edges.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">D. Tune it</span>
+      <p>Your differencing mask is speckled with white dots across the grass. What do you change?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Add or strengthen the erode-then-dilate step, which removes specks. Or raise T a little so small wobbles no longer pass. Check that the player does not disappear too. Lowering T is the wrong direction: it adds more dots.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">E. Against a model</span>
+      <p>A model holds 180 (snow) at one pixel. A skier (value 60) stops there. Using T = 25 and the illustrative update with a = 0.1, is the pixel marked now, and what is the model after one update?</p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Marked, since |60 - 180| = 120. The model becomes 0.9 &times; 180 + 0.1 &times; 60 = 168. "The model is now 60" would mean a = 1, which forgets the background at once.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary</h2>
+    <div class="box summary">
+      <ul>
+        <li>Differencing compares with the last frame: cheap and simple, but ghosts, holes, and stopped objects vanish.</li>
+        <li>Background subtraction compares with an updating model: fuller shapes, but needs setup, tuning and memory.</li>
+        <li>Both need a static camera.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> why does a player who stops disappear at once in one method and slowly in the other?</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://docs.opencv.org/4.13.0/d1/dc5/tutorial_background_subtraction.html">OpenCV background subtraction tutorial</a>, the official walkthrough.</p>
+    <ul>
+      <li><a href="https://medium.com/@itberrios6/introduction-to-motion-detection-part-1-e031b0bb9bb2">Introduction to motion detection, part 1</a>: frame differencing, with a different cleanup from the one above.</li>
+      <li><a href="https://medium.com/@abbessafa1998/motion-detection-techniques-with-code-on-opencv-18ed2c1acfaf">Motion detection techniques, with OpenCV code</a>: another walkthrough to compare.</li>
+    </ul>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat. When you want to check what stuck, ask me for a quiz on this lesson.</p>
+  </footer>
+
+</main>
+</body>
+</html>

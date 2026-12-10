@@ -1,0 +1,11 @@
+{
+  "id": "0001",
+  "items": [
+    {"id": "q1", "answer": 2, "tolerance": 0, "rationale": "The differences are 30, 20, 30, 25 and 0, and only values greater than 25 turn white."},
+    {"id": "q2", "answer": "b", "rationale": "Pixels 2 to 4 are covered in both frames and do not change; 0 and 1 were left and 5 and 6 were newly covered."},
+    {"id": "q3", "answer": "c", "rationale": "Erosion removes the lone pixel and shrinks the square to 18 by 18; dilation restores it to 20 by 20, and cannot bring back a vanished dot."},
+    {"id": "q4", "answer": 3, "tolerance": 0, "rationale": "The model goes 150, 175, 187.5, so the gap goes 50, 25, 12.5 and is first 20 or less after the third update."},
+    {"id": "q5", "answer": "d", "rationale": "THRESH_BINARY keeps only values strictly greater than 127."},
+    {"id": "q6", "answer": "b", "rationale": "1 is true because a still raccoon differs from the empty yard; 3 is true because differencing reports change. 2 is false because a high rate absorbs it sooner; 4 is false because differencing stores only a previous frame."}
+  ]
+}

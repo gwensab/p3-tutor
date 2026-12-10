@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You answered 3, which is what you get if a difference equal to the threshold counts. That is an easy assumption, but this threshold only turns a pixel white when the difference is greater than 25. The five differences are 30, 20, 30, 25 and 0. Only the two 30s are above 25, so 2 pixels turn white. The pixel going from 140 to 115 lands exactly on 25 and stays black. Next time, check any value that sits right on the cutoff."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: differencing marks what changed (pixels left behind and newly covered), while the overlap stays black."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You chose that the dot survives and the square ends at 18 by 18. The 18 by 18 is right after erosion, which takes one pixel off each side, but erosion also removes the lone dot completely. Dilation then grows what is left by one pixel per side, so the square returns to 20 by 20, and the dot cannot return because nothing is left to grow. Next time, write down the mask after each step."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You answered 12 updates, but the model closes half of the remaining gap every time, so it gets there much faster. Start at 100, a gap of 100 from 200. Update 1 gives 150 (gap 50). Update 2 gives 175 (gap 25, still above 20). Update 3 gives 187.5 (gap 12.5), so the answer is 3. The gap is already under 20 after update 3, so 12 is far past the first time. Next time, list each update number beside its gap."
+    },
+    {
+      "id": "q5",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You picked both the 127 and 255 pixels, as if a value equal to the threshold passes. This is tempting if you read the threshold as \"127 and up\". This threshold turns a pixel white only when its value is greater than the cutoff. So 0 is not above 127 (black), 127 is not above 127 (black), and 255 is above it (white). Only the 255 pixels come out white, which removes the shadows. Next time, test the boundary value itself, just as in question 1."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a background model can still see a sitting raccoon for a while, and frame differencing reports only moments of change."
+    }
+  ],
+  "summary": "What you have down: frame differencing marks change rather than the object's position (q2), and you can choose between differencing and background subtraction (q6).\nReview first: the threshold is strictly \"greater than\", so a value equal to the cutoff stays black (q1, q5).\nAlso review: working through steps one at a time, for erosion then dilation (q3) and repeated model updates (q4).\nNext step: redo q3 and q4 on paper, writing the result after every step. This will help when you tune the mask for your raccoon video."
+}

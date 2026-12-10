@@ -1,0 +1,19 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {"id": "q1", "verdict": "wrong", "misconception": null,
+     "feedback": "You answered 3, which is what you get if a difference equal to 25 counts.\n- The differences are 30, 20, 30, 25 and 0.\n- A pixel turns white only when its difference is greater than 25.\n- Only the two 30s pass, so the answer is 2. 140 to 115 lands exactly on 25 and stays black.\nNext time: check any value sitting right on the cutoff."},
+    {"id": "q2", "verdict": "correct", "misconception": null,
+     "feedback": "Correct: differencing marks what changed (pixels left behind and newly covered), while the overlap stays black."},
+    {"id": "q3", "verdict": "wrong", "misconception": null,
+     "feedback": "You had the square right for the moment after erosion (18 by 18), but dilation still has to run.\n- Erosion keeps a pixel white only if it and all 8 neighbors are white.\n- The lone dot has black neighbors, so it vanishes. The square loses its outer ring: 18 by 18.\n- Dilation grows what is left by one ring: 20 by 20. The dot cannot return.\nNext time: write down the mask after each step."},
+    {"id": "q4", "verdict": "wrong", "misconception": null,
+     "feedback": "You answered 12, but each update closes half of the remaining gap, so it gets there much faster.\n- Start: 100, gap 100.\n- Update 1: 150, gap 50.\n- Update 2: 175, gap 25 (still above 20).\n- Update 3: 187.5, gap 12.5.\nThe answer is 3 updates. The question asks for the number of updates, not the size of the gap.\nNext time: list each update number beside its gap."},
+    {"id": "q5", "verdict": "wrong", "misconception": null,
+     "feedback": "You were right that the 255 pixels come out white. The mistake was including 127.\n- 0 is not above 127: black.\n- 127 is equal to the cutoff, not greater: black.\n- 255 is above it: white.\nSo only the 255 pixels pass, which removes the shadows.\nNext time: test the boundary value itself, as in question 1."},
+    {"id": "q6", "verdict": "correct", "misconception": null,
+     "feedback": "Correct: a background model can still see a sitting raccoon for a while, and frame differencing reports only moments of change."}
+  ],
+  "summary": "You have these down: differencing marks change rather than position (q2), and you can choose between differencing and background subtraction (q6).\nReview first: the threshold is strictly \"greater than\" (q1, q5).\nAlso review: working through steps one at a time, for erosion then dilation (q3) and model updates (q4).\nNext step: redo q3 and q4 on paper. This will help when you tune the mask for your raccoon video."
+}

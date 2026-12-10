@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: motion detection</title>
+<style>
+  body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; line-height: 1.5; font-family: Georgia, serif; color: #1b1d2a; background: #fbfbff; }
+  h1, h2 { color: #2450b5; }
+  pre { background: #eff0f9; padding: .8rem; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>Motion detection (static camera)</h1>
+<h2>Frame differencing</h2>
+<pre>diff = cv.absdiff(gray, prev)
+_, mask = cv.threshold(diff, 25, 255, cv.THRESH_BINARY)
+mask = cv.dilate(cv.erode(mask, kernel), kernel)
+prev = gray</pre>
+<p>Cheap. Has ghosts and holes; stopped objects vanish.</p>
+<h2>Background subtraction</h2>
+<pre>sub = cv.createBackgroundSubtractorMOG2(history=500, varThreshold=16, detectShadows=True)
+mask = sub.apply(frame)
+_, solid = cv.threshold(mask, 254, 255, cv.THRESH_BINARY)  # drop gray shadows</pre>
+<p>Fuller shapes; stopped objects stay until absorbed. Needs more memory and tuning.</p>
+<p><a href="../lessons/0001-motion-detection.html">Back to the lesson</a></p>
+</body>
+</html>

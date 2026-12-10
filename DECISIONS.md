@@ -78,8 +78,22 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+Teach:
+final won 2 to 0 (p = 0.5) and i could tell in both.
+I prefered the flow of the lesson, definitions, diagrams, and color of the final version. This is the one I spent the most time fine tuning and I think it produced the best result. However the bench's facts-correct check scored final lower (0.83) on both runs than the baseline (1.0).  This is a mismatch between my rating because I gave technical correctness and facts a 5, even though the bench disagreed.
 
+Quiz:
+final won 2 to 0 (p = 0.5) and I could tell in one of the two.
+The question style is what improved overall, including numeric questions and which statements are correct. This agreed with my ratings.
+
+Grade:
+final won 18 to 6 (p = 0.023) and I could tell in 11 of the 24.
+On the baseline I liked the responses for partially correct answers better because their wording was a little more clear. Ultimately though, I prefered the example structure of incorrect answers and the brevity of correct ones. I rated grade a 5 on all fields but ended up picking the baseline 6 times. I believe this is due to the partially correct answers, of which I ultimately prefered the baseline better. 
+
+Tutor:
+final won 11 to 1 (p = 0.006) and I couldn't tell which was which in any.
+I liked the improved style of having short clear examples that clearly demonstrated the topics. This agreed with my ratings.
+ 
 ---
 
 ## 7. The test topic
@@ -88,7 +102,8 @@ You tuned the tutor on the shared topic only.
 On your test topic, did `final` still beat `c0-baseline`, and was the gain smaller, the same, or larger than on the shared topic?
 Give one number or one quote from each config's output on it.
 
-TODO: your answer to prompt 7.
+On my test topic, I think the final still performed better than the baseline. Behavior met went from 0.5 on the baseline to 0.75 on the final. On the shared topic it went from 0.44 to 0.67. In this case the gain was slightly larger for the test topic. The length ratio went from 0.59 on the baseline to 0.90 on the final for the computer vision topic. This is also a greater jump than on the shared topic, which went from 0.7 to 0.92. 
+
 
 ---
 
@@ -98,8 +113,23 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+final run:    20261208-153338-agent-architecture-m30-r1
+baseline run: 20261123-220017-agent-architecture-m30-r1
 
+| # | run      | scenario  | my label | judge | agree |
+|---|----------|-----------|----------|-------|-------|
+| 1 | final    | tutor-p01 |    met   |  met  |  yes  |
+| 2 | final    | tutor-p02 |    met   |  met  |   yes    |
+| 3 | final    | tutor-p03 |    met   |  met  |   yes    |
+| 4 | final    | tutor-p04 |    met   |  met  |   yes    |
+| 5 | final    | tutor-p05 |     not met     |   not met    |   yes    |
+| 6 | final    | tutor-p06 |     not met     |   not met    |   yes    |
+| 7 | baseline | tutor-p01 |     not met     |   not met    |   yes    |
+| 8 | baseline | tutor-p02 |     not met     |   not met    |   yes    |
+| 9 | baseline | tutor-p03 |     met     |   met   |   yes    |
+|10 | baseline | tutor-p04 |     met     |   met   |   yes    |
+
+All ten of these agree between my own judgement and the judge.
 ---
 
 ## 9. The stretch

@@ -119,22 +119,6 @@ I think that all of the different systems performed well and met expectations. O
 
 I ran teach, tutor, quiz, and grade. The lesson was very helpful and so was the tutor. Both of these behaved as expected. One thing I didnt love was the quiz. I think the questions were a bit too specific to the lesson and shouldve covered the topic more broadly. This is something I would change so that students can get a better understanding of topics in general before going into too much detail.
 
-### Session 2
-
-**Date:** TODO
-
-**Topic:** TODO
-
-TODO
-
-### Session 3
-
-**Date:** TODO
-
-**Topic:** TODO
-
-TODO
-
 ## Test topics
 
 ### computer-vision 
@@ -149,6 +133,4 @@ quiz: The wording directly referenced parts of the lesson. It was broken up even
 
 grade: The correct answers are graded well, they are a great length now. Wrong or partial answers are also a better length without sacrificing meaningful examples.
 
-### TODO: your second test topic's id
 
-TODO

@@ -1,0 +1,45 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Motion detection from a static camera",
+  "items": [
+    {"id": "q1", "type": "numeric", "objective": "O1",
+     "stem": "Five pixels change from the previous grayscale frame to the current one: 90 to 120, 90 to 110, 200 to 170, 140 to 115, and 40 to 40. With frame differencing and cv.THRESH_BINARY at threshold 25, how many of these pixels turn white?",
+     "unit": "pixels"},
+    {"id": "q2", "type": "mcq", "objective": "O1",
+     "stem": "In a one-row image, a plain bright raccoon on a dark background covers pixels 0 to 4, then pixels 2 to 6 in the next frame. Which pixels does two-frame differencing mark?",
+     "options": [
+       {"id": "a", "text": "Pixels 2 to 6"},
+       {"id": "b", "text": "Pixels 0, 1, 5 and 6"},
+       {"id": "c", "text": "Pixels 2, 3 and 4"},
+       {"id": "d", "text": "Pixels 0 to 6"}
+     ]},
+    {"id": "q3", "type": "mcq", "objective": "O1",
+     "stem": "A black mask holds one lone white pixel and a solid white 20 by 20 square. You erode it once, then dilate it once, both with a 3 by 3 square kernel. What remains?",
+     "options": [
+       {"id": "a", "text": "No dot, and no square"},
+       {"id": "b", "text": "The dot, and an 18 by 18 square"},
+       {"id": "c", "text": "No dot, and a 20 by 20 square"},
+       {"id": "d", "text": "A 3 by 3 dot, and a 22 by 22 square"}
+     ]},
+    {"id": "q4", "type": "numeric", "objective": "O1",
+     "stem": "A background pixel model starts at 100. A raccoon of value 200 sits there. Each frame updates B_new = 0.5 * B_old + 0.5 * 200. After how many updates is the gap between 200 and the model first 20 or less?",
+     "unit": "updates"},
+    {"id": "q5", "type": "mcq", "objective": "O1",
+     "stem": "A MOG2 mask holds 0 for background, 127 for shadow and 255 for foreground. You apply cv.THRESH_BINARY with a threshold of 127. Which pixels come out white?",
+     "options": [
+       {"id": "a", "text": "The 127 and 255 pixels"},
+       {"id": "b", "text": "Only the 127 pixels"},
+       {"id": "c", "text": "The 0 and 127 pixels"},
+       {"id": "d", "text": "Only the 255 pixels"}
+     ]},
+    {"id": "q6", "type": "mcq", "objective": "O1",
+     "stem": "A fixed camera films a yard that starts empty. You are choosing a method to follow a raccoon that often sits completely still.\n1. Background subtraction fits better, since a sitting raccoon still differs from a model learned on the empty yard, at least for a while.\n2. A high learning rate is the best way to keep the sitting raccoon marked.\n3. Frame differencing would be reasonable if only moments of movement mattered.\n4. Frame differencing needs more memory than MOG2, so it suits small boards poorly.\nWhich statements are correct?",
+     "options": [
+       {"id": "a", "text": "1 and 2 only"},
+       {"id": "b", "text": "1 and 3 only"},
+       {"id": "c", "text": "2 and 4 only"},
+       {"id": "d", "text": "3 and 4 only"}
+     ]}
+  ]
+}
